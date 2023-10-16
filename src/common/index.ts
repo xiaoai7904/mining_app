@@ -60,6 +60,8 @@ export enum RouterNameEnum {
   WITHDRAW = 'witdraw',
   // 投注订单
   BETORDER = 'betOrder',
+  // 搜索
+  SEARCH = 'search',
 }
 
 // 语言标识
@@ -89,6 +91,8 @@ export const XA_MATCH_SELECT_BASKETTBALL =
   'XA_MATCH_SELECT_XA_MATCH_SELECT_BASKETTBALL';
 // 删除投注数据
 export const XA_DEL_BET = 'XA_DEL_BET';
+// 搜索历史
+export const XA_SEARCH_HISTORY = 'XA_SEARCH_HISTORY';
 
 export enum ERROR_CODES {
   'INSUFFICIENT_BALANCE' = 1013,

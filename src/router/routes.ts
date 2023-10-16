@@ -260,7 +260,7 @@ const routes: RouteRecordRaw[] = [
     component: () => import('src/pages/user/userOrder/userOrder.vue'),
     meta: {
       title: '',
-      depth: 2,
+      depth: 3,
     },
   },
   {
@@ -279,6 +279,15 @@ const routes: RouteRecordRaw[] = [
     meta: {
       title: '赛事-篮球',
       depth: 2,
+    },
+  },
+  {
+    path: '/search',
+    name: RouterNameEnum.SEARCH,
+    component: () => import('src/pages/search/searchPage.vue'),
+    meta: {
+      title: '搜索',
+      depth: 3,
     },
   },
   {

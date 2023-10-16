@@ -15,7 +15,7 @@
     </div>
     <div class="l-con">
       <span>[竞猜{{ data.betType === 1 ? '足球' : '篮球' }}]</span>
-      竞彩比赛精选方案！
+      {{ data.cdesc }}
     </div>
     <div class="l-footer">
       <div class="tab">

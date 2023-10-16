@@ -7,7 +7,7 @@
       </template>
     </Headers>
     <div class="search">
-      <div class="left">大神搜索</div>
+      <div class="left" @click="gotoByPath('/search')">大神搜索</div>
       <div class="right" @click="gotoByPath('/myFocus')"><span>我的关注</span></div>
     </div>
     <div class="content-box">
@@ -45,7 +45,7 @@
       </div>
       <PageList ref="pageListRef" isInit :requestApi="getFollowOrderList" :list="privateRecordStore.followOrder.list"
         :total="privateRecordStore.followOrder.total" :pages=privateRecordStore.followOrder.pages
-        v-model:current="privateRecordStore.followOrder.pageNum" v-slot="slotProps">
+        v-model:current="privateRecordStore.followOrder.pageNum" :requestParams="requestParams" v-slot="slotProps">
         <OrderItemPage v-for="(item, index) in slotProps.list" :data="item" :key="index" />
       </PageList>
     </div>
@@ -101,16 +101,19 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, reactive, watch, onMounted } from 'vue';
+import { defineComponent, reactive, watch, onMounted, ref } from 'vue';
 import { useRecord, useCustomRouter, gotoByPath } from 'src/hook';
 import OrderItemPage from './orderItemPage.vue';
 import { RouterNameEnum } from 'src/common';
+import { computed } from 'vue';
 
 export default defineComponent({
   components: { OrderItemPage },
   setup() {
     const router = useCustomRouter();
     const { privateRecordStore, getHotUserList, getFollowOrderList } = useRecord();
+
+    const pageListRef = ref<any>(null)
 
     const model = reactive({
       navList: [] as any[],
@@ -125,8 +128,21 @@ export default defineComponent({
       show: false,
     });
 
+    const requestParams = computed(() => {
+      if (model.active === 0) return {};
+      if (model.active === 1) return { orders: ['followUsers desc'] }
+      if (model.active === 2) return { orders: ['hitRate desc'] }
+      return {
+        myFocus: 1
+      }
+    })
+
     const changeTab = (item: any, i: number) => {
       model.active = i;
+
+      setTimeout(() => {
+        pageListRef?.value?.refreshList?.();
+      }, 500)
     };
 
     const gotoUserDetails = (id: any) => {
@@ -152,7 +168,7 @@ export default defineComponent({
       getHotUserList();
     })
 
-    return { privateRecordStore, model, changeTab, getFollowOrderList, gotoUserDetails, gotoByPath };
+    return { pageListRef, privateRecordStore, model, requestParams, changeTab, getFollowOrderList, gotoUserDetails, gotoByPath };
   },
 });
 </script>

@@ -7,6 +7,7 @@
     </div>
     <span>{{ props.title }}</span>
     <slot name="title"></slot>
+    <slot name="content"></slot>
     <div class="right">
       <slot name="right"></slot>
     </div>

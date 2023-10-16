@@ -34,7 +34,8 @@
     </div>
 
     <div v-else class="gods_box">
-      <div class="item" v-for="(item, i) in privateHomeStore.redList" :key="i" @click="() => router.push('/userOrder')">
+      <div class="item" v-for="(item, i) in privateHomeStore.redList" :key="i"
+        @click="() => router.push({ path: '/userOrder', query: { id: item.uid } })">
         <span>{{ i + 1 }}</span>
         <img :src="item.avatar" />
         <span class="name">{{ item.nikeName }}</span>

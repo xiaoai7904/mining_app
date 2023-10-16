@@ -23,6 +23,7 @@ import {
   Field,
   RadioGroup,
   Radio,
+  Search,
 } from 'vant';
 import 'vant/lib/index.css';
 import Header from 'src/components/Header/Header.vue';
@@ -52,6 +53,7 @@ export default boot(({ app }) => {
   app.use(Field);
   app.use(RadioGroup);
   app.use(Radio);
+  app.use(Search);
 
   app.component('Headers', Header);
   app.component('PageList', PageList);
