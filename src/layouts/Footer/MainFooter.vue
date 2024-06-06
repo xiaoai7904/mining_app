@@ -26,33 +26,27 @@ const routerActive = ref<string>(route.path as string);
 
 const footer = ref([
   {
-    name: '首页',
+    name: '',
     icon: `img:${require('./assets/home.svg')}`,
-    activeIcon: `img:${require('./assets/homeActive.svg')}`,
+    activeIcon: `img:${require('./assets/home.svg')}`,
     path: '/',
   },
   {
-    name: '比分',
-    icon: `img:${require('./assets/score.svg')}`,
-    activeIcon: `img:${require('./assets/scoreActive.svg')}`,
+    name: '',
+    icon: `img:${require('./assets/money.svg')}`,
+    activeIcon: `img:${require('./assets/money.svg')}`,
     path: '/score',
   },
   {
     name: '',
-    icon: '',
-    activeIcon: '',
-    path: '/orders',
-  },
-  {
-    name: '发现',
-    icon: `img:${require('./assets/find.svg')}`,
-    activeIcon: `img:${require('./assets/findActive.svg')}`,
+    icon: `img:${require('./assets/share.svg')}`,
+    activeIcon: `img:${require('./assets/share.svg')}`,
     path: '/find',
   },
   {
-    name: '我的',
+    name: '',
     icon: `img:${require('./assets/my.svg')}`,
-    activeIcon: `img:${require('./assets/myActive.svg')}`,
+    activeIcon: `img:${require('./assets/my.svg')}`,
     path: '/my',
   },
 ]);
@@ -71,16 +65,21 @@ onMounted(() => {
 <style scoped lang="scss">
 .footer {
   width: 100%;
-  height: 120px;
+  height: 55px;
+  line-height: 55px;
   max-width: 375px;
+  border-radius: 24px;
   display: flex;
   justify-content: space-between;
   position: fixed;
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
-  background: url('./assets/tabbar_bg.png') no-repeat;
-  background-size: 100% 100%;
+  background: #fff;
+  padding: 0 30px;
+  margin: 0 25px 30px 25px;
+  // background: url('./assets/tabbar_bg.png') no-repeat;
+  // background-size: 100% 100%;
 
   .q-tabs {
     width: 100%;
