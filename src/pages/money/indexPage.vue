@@ -30,8 +30,8 @@
             </div>
           </div>
           <div class="coin-info-wrap mt-70">
-            <div class="flex-center"><img src="https://h5.cuckooger.com/assets/icon-usdt-16e8aeed.png" alt=""
-                class="w-64 mr-28">
+            <div class="flex-center">
+              <img src="https://h5.cuckooger.com/assets/icon-usdt-16e8aeed.png" alt="" class="w-64 mr-28"/>
               <div>
                 <div class="font-bold">USDT</div>
                 <div class="text-gray mt-8">Tether</div>
@@ -43,9 +43,10 @@
             </div>
           </div>
           <div class="coin-info-wrap mt-70">
-            <div class="flex-center"><img
+            <div class="flex-center">
+              <img
                 src="data:image/png;base64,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"
-                alt="" class="w-64 mr-28">
+                alt="" class="w-64 mr-28"/>
               <div>
                 <div class="font-bold">BNB</div>
                 <div class="text-gray mt-8">Binance Coin</div>

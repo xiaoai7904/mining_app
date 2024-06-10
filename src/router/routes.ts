@@ -27,7 +27,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: '/share',
         name: RouterNameEnum.SHARE,
-        component: () => import('src/pages/home/IndexPage.vue'),
+        component: () => import('src/pages/invite/indexPage.vue'),
         meta: {
           title: '分享',
           depth: 1,

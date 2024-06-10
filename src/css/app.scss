@@ -100,23 +100,8 @@ body {
   flex-direction: column;
 }
 
-.mb-16 {
-  margin-bottom: 8px;
-}
-.mb-8 {
-  margin-bottom: 8px;
-}
-.mr-10 {
-  margin-right: 5px;
-}
 .mt-106 {
   margin-top: 53px;
-}
-.mr-42 {
-  margin-right: 21px;
-}
-.mr-28 {
-  margin-right: 14px;
 }
 .mt-26 {
   margin-top: 13px;
@@ -124,9 +109,46 @@ body {
 .mt-121 {
   margin-top: 60px;
 }
+.mt-124 {
+  margin-top: 62px;
+}
+.mt-68 {
+  margin-top: 34px;
+}
 .mt-70 {
   margin-top: 35px;
 }
+.mt-84 {
+  margin-top: 42px;
+}
+
+.mb-16 {
+  margin-bottom: 8px;
+}
+.mb-8 {
+  margin-bottom: 8px;
+}
+.mb-20 {
+  margin-bottom: 10px;
+}
+
+.mr-10 {
+  margin-right: 5px;
+}
+.mr-42 {
+  margin-right: 21px;
+}
+.mr-28 {
+  margin-right: 14px;
+}
+
+.ml-10 {
+  margin-left: 5px;
+}
+.ml-50 {
+  margin-left: 25px;
+}
+
 .w-64 {
   width: 32px;
 }
@@ -139,6 +161,11 @@ body {
 .w-32 {
   width: 16px;
 }
+
+.h-88 {
+  height: 44px;
+}
+
 .text-24 {
   font-size: 12px;
 }
@@ -151,8 +178,83 @@ body {
 .text-72 {
   font-size: 36px;
 }
+.w-full {
+  width: 100%;
+}
+.px-32 {
+  padding-left: 16px;
+  padding-right: 16px;
+}
+.px-58 {
+  padding-left: 29px;
+  padding-right: 29px;
+}
 .font-bold {
   font-weight: 700;
+}
+
+.bp-load-wrapper {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #00000083;
+
+  .bp-load-wrap {
+    width: 30px;
+    height: 30px;
+    font-size: 0;
+    color: #fff;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+
+    > div {
+      top: 50%;
+      left: 50%;
+      border-radius: 100%;
+      display: inline-block;
+      float: none;
+      border: 0 solid currentColor;
+
+      &:first-child {
+        position: absolute;
+        width: 30px;
+        height: 30px;
+        background: transparent;
+        border-style: solid;
+        border-width: 2px;
+        border-right-color: transparent;
+        border-left-color: transparent;
+        -webkit-animation: ball-clip-rotate-pulse-rotate1s
+          cubic-bezier(0.09, 0.57, 0.49, 0.9) infinite;
+        -moz-animation: ball-clip-rotate-pulse-rotate1s
+          cubic-bezier(0.09, 0.57, 0.49, 0.9) infinite;
+        -o-animation: ball-clip-rotate-pulse-rotate1s
+          cubic-bezier(0.09, 0.57, 0.49, 0.9) infinite;
+        animation: ball-clip-rotate-pulse-rotate1s
+          cubic-bezier(0.09, 0.57, 0.49, 0.9) infinite;
+      }
+
+      &:last-child {
+        width: calc(30px / 2);
+        height: calc(30px / 2);
+        -webkit-animation: ball-clip-rotate-pulse-scale 1s
+          cubic-bezier(0.09, 0.57, 0.49, 0.9) infinite;
+        -moz-animation: ball-clip-rotate-pulse-scale 1s
+          cubic-bezier(0.09, 0.57, 0.49, 0.9) infinite;
+        -o-animation: ball-clip-rotate-pulse-scale 1s
+          cubic-bezier(0.09, 0.57, 0.49, 0.9) infinite;
+        animation: ball-clip-rotate-pulse-scale 1s
+          cubic-bezier(0.09, 0.57, 0.49, 0.9) infinite;
+      }
+    }
+  }
 }
 
 :root {
@@ -160,6 +262,48 @@ body {
   --animate-delay: 1s;
   --animate-repeat: 1;
   --van-primary-color: #fff120;
+}
+
+@keyframes ball-clip-rotate-pulse-scale {
+  0%,
+  to {
+    opacity: 1;
+    -webkit-transform: translate(-50%, -50%) scale(1);
+    -moz-transform: translate(-50%, -50%) scale(1);
+    -o-transform: translate(-50%, -50%) scale(1);
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  30% {
+    opacity: 0.3;
+    -webkit-transform: translate(-50%, -50%) scale(0.15);
+    -moz-transform: translate(-50%, -50%) scale(0.15);
+    -o-transform: translate(-50%, -50%) scale(0.15);
+    transform: translate(-50%, -50%) scale(0.15);
+  }
+}
+
+@keyframes ball-clip-rotate-pulse-rotate {
+  0% {
+    -webkit-transform: translate(-50%, -50%) rotate(0deg);
+    -moz-transform: translate(-50%, -50%) rotate(0deg);
+    -o-transform: translate(-50%, -50%) rotate(0deg);
+    transform: translate(-50%, -50%) rotate(0);
+  }
+
+  50% {
+    -webkit-transform: translate(-50%, -50%) rotate(180deg);
+    -moz-transform: translate(-50%, -50%) rotate(180deg);
+    -o-transform: translate(-50%, -50%) rotate(180deg);
+    transform: translate(-50%, -50%) rotate(180deg);
+  }
+
+  to {
+    -webkit-transform: translate(-50%, -50%) rotate(360deg);
+    -moz-transform: translate(-50%, -50%) rotate(360deg);
+    -o-transform: translate(-50%, -50%) rotate(360deg);
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
 }
 
 @keyframes shakeX {
