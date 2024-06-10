@@ -71,13 +71,13 @@ onMounted(() => {
   border-radius: 24px;
   display: flex;
   justify-content: space-between;
-  position: fixed;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
+  // position: fixed;
+  // bottom: 0;
+  // left: 50%;
+  // transform: translateX(-50%);
   background: #fff;
   padding: 0 30px;
-  margin: 0 0 30px 0;
+  margin: 30px auto 0 auto;
 
   .q-tabs {
     width: 100%;

@@ -21,6 +21,7 @@
     "build:apksinger:release": "cd ./src-cordova && apksigner sign --ks my-release-key.keystore --ks-key-alias  apk --v1-signing-enabled true --v2-signing-enabled true ./platforms/android/app/build/outputs/apk/release/eed_release_0.2.8.apk"
   },
   "dependencies": {
+    "@iconify/vue": "^4.1.2",
     "@quasar/extras": "^1.0.0",
     "axios": "^1.2.1",
     "big.js": "^6.2.1",

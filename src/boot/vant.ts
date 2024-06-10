@@ -1,5 +1,6 @@
 import { boot } from 'quasar/wrappers';
 import {
+  NoticeBar,
   Swipe,
   SwipeItem,
   Button,
@@ -30,6 +31,8 @@ import Header from 'src/components/Header/Header.vue';
 import PageList from 'src/components/PageList/PageList.vue';
 
 export default boot(({ app }) => {
+  app.use(NoticeBar);
+
   app.use(Swipe);
   app.use(SwipeItem);
   app.use(Button);

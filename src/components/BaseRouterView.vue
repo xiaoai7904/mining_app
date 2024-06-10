@@ -109,6 +109,7 @@ router.afterEach(() => {
 .app-router-footer {
   // background: #fffef5 url('../css/common/body.png') no-repeat top;
   // background-size: 390px 100%;
+  padding: 0 0 30px 0;
 }
 
 .q-btn--fab {

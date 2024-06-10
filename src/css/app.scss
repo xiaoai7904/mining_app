@@ -34,7 +34,7 @@ body {
     rgb(233, 246, 248) 86.08%
   );
   #q-app {
-    height: 100vh;
+    min-height: 100vh;
   }
 }
 
@@ -95,6 +95,44 @@ body {
   display: flex;
   justify-content: space-around;
   align-items: center;
+}
+
+.mb-16 {
+  margin-bottom: 8px;
+}
+
+.mr-10 {
+  margin-right: 5px;
+}
+.mt-106 {
+  margin-top: 53px;
+}
+.mr-42 {
+  margin-right: 21px;
+}
+.mt-26 {
+  margin-top: 13px;
+}
+.w-64 {
+  width: 32px;
+}
+.w-28 {
+  width: 14px;
+}
+.w-32 {
+  width: 16px;
+}
+.text-24 {
+  font-size: 12px;
+}
+.text-28 {
+  font-size: 14px;
+}
+.text-32 {
+  font-size: 16px;
+}
+.font-bold {
+  font-weight: 700;
 }
 
 :root {
