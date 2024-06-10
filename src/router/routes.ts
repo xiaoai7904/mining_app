@@ -17,7 +17,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: '/money',
         name: RouterNameEnum.MONEY,
-        component: () => import('src/pages/home/IndexPage.vue'),
+        component: () => import('src/pages/money/indexPage.vue'),
         meta: {
           title: '金额',
           depth: 1,
