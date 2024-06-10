@@ -28,7 +28,14 @@
 
 body {
   font-family: 'PingFang SC', Arial, sans-serif;
-  background-color: #f8f9fc;
+  background: linear-gradient(
+    0deg,
+    rgb(153, 171, 249) 0%,
+    rgb(233, 246, 248) 86.08%
+  );
+  #q-app {
+    height: 100vh;
+  }
 }
 
 ::-webkit-scrollbar {

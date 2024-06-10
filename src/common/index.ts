@@ -12,24 +12,14 @@ export enum RouterNameEnum {
   LOGIN = 'Login',
   // 注册
   REGISTER = 'Register',
-  // 忘记密码
-  FORGETPASSWORD = 'forgetPassword',
-  // 比分
-  SCORE = 'score',
-  // 发现
-  FIND = 'find',
+  // 金额
+  MONEY = 'money',
+  // 分享
+  SHARE = 'share',
   // 我的
   MY = 'my',
-  // 跟单
-  ORDER = 'order',
-  // banner详情
-  SLIDER = 'slider',
-  // 商店详情
-  SHOP = 'shop',
-  // 用户详情
-  USERDETAIL = 'userDetail',
-  // 用户下单详情
-  USERORDER = 'userOrder',
+  // 忘记密码
+  FORGETPASSWORD = 'forgetPassword',
   // 设置
   SETTING = 'setting',
   // 登录密码
@@ -42,26 +32,6 @@ export enum RouterNameEnum {
   ADDBANK = 'addBank',
   // 实名认证
   REALNAME = 'realName',
-  // 赛事-足球
-  FOOTBALL = 'footBall',
-  // 赛事-篮球
-  BASKETBALL = 'basketball',
-  // 账户明细
-  ACCOUNTDETAILS = 'accountDetails',
-  // 购彩记录
-  BUYLOTTERY = 'buyLottery',
-  // 我的关注
-  MYFOCUS = 'myFocus',
-  // 我的粉丝
-  MYFAN = 'myFan',
-  // 充值
-  RECHARGE = 'recharge',
-  // 提现
-  WITHDRAW = 'witdraw',
-  // 投注订单
-  BETORDER = 'betOrder',
-  // 搜索
-  SEARCH = 'search',
 }
 
 // 语言标识

@@ -28,25 +28,25 @@ const footer = ref([
   {
     name: '',
     icon: `img:${require('./assets/home.svg')}`,
-    activeIcon: `img:${require('./assets/home.svg')}`,
+    activeIcon: `img:${require('./assets/homeActive.svg')}`,
     path: '/',
   },
   {
     name: '',
     icon: `img:${require('./assets/money.svg')}`,
-    activeIcon: `img:${require('./assets/money.svg')}`,
-    path: '/score',
+    activeIcon: `img:${require('./assets/moneyActive.svg')}`,
+    path: '/money',
   },
   {
     name: '',
     icon: `img:${require('./assets/share.svg')}`,
-    activeIcon: `img:${require('./assets/share.svg')}`,
-    path: '/find',
+    activeIcon: `img:${require('./assets/shareActive.svg')}`,
+    path: '/share',
   },
   {
     name: '',
     icon: `img:${require('./assets/my.svg')}`,
-    activeIcon: `img:${require('./assets/my.svg')}`,
+    activeIcon: `img:${require('./assets/myActive.svg')}`,
     path: '/my',
   },
 ]);
@@ -67,7 +67,7 @@ onMounted(() => {
   width: 100%;
   height: 55px;
   line-height: 55px;
-  max-width: 375px;
+  max-width: 329px;
   border-radius: 24px;
   display: flex;
   justify-content: space-between;
@@ -77,9 +77,7 @@ onMounted(() => {
   transform: translateX(-50%);
   background: #fff;
   padding: 0 30px;
-  margin: 0 25px 30px 25px;
-  // background: url('./assets/tabbar_bg.png') no-repeat;
-  // background-size: 100% 100%;
+  margin: 0 0 30px 0;
 
   .q-tabs {
     width: 100%;
@@ -88,26 +86,33 @@ onMounted(() => {
       font-size: 12px;
       color: rgba(0, 0, 0, 0.4);
       font-family: inter-medium;
+      padding: 0;
     }
 
     .routerActive {
       :deep(.q-tab__label) {
         color: $primary;
       }
+
+      :deep(.q-tab__icon) {
+        padding: 8px;
+        border-radius: 8px;
+        background: rgb(245, 249, 254);
+
+      }
+    }
+
+    :deep(.q-tabs__content) {
+      justify-content: space-between;
     }
 
     :deep(.q-tab__icon) {
-      width: 26px;
-      height: 26px;
+      width: 21px;
+      height: 21px;
     }
 
     :deep(.q-tab__label) {
       font-size: 14px;
-    }
-
-    :deep(.q-tab__content) {
-      justify-content: flex-end;
-      padding-bottom: 25px;
     }
 
     :deep(.q-ripple) {

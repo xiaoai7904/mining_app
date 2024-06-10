@@ -1,11 +1,11 @@
 <template>
   <!-- <q-layout view="lhh LpR lff" container style="height: 100vh"> -->
-  <div :class="route.meta.isFooter ? 'app-rpouter-footer app-router' : 'app-router'">
+  <div :class="route.meta.isFooter ? 'app-router-footer app-router' : 'app-router'">
     <!-- <Headers v-if="route.meta.isHeader" /> -->
     <router-view class="view" :class="{
-      paddingBottom: route.meta.isFooter,
-      // paddingTop: route.meta.isHeader,
-    }" v-slot="{ Component }">
+    paddingBottom: route.meta.isFooter,
+    // paddingTop: route.meta.isHeader,
+  }" v-slot="{ Component }">
       <transition :name="(route.meta.transitionName as string)" :mode="transitionMode">
         <component :is="Component" />
       </transition>
@@ -106,9 +106,9 @@ router.afterEach(() => {
 
 </script>
 <style lang="scss" scoped>
-.app-rpouter-footer {
-  background: #fffef5 url('../css/common/body.png') no-repeat top;
-  background-size: 390px 100%;
+.app-router-footer {
+  // background: #fffef5 url('../css/common/body.png') no-repeat top;
+  // background-size: 390px 100%;
 }
 
 .q-btn--fab {
