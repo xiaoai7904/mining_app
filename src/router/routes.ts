@@ -77,6 +77,17 @@ const routes: RouteRecordRaw[] = [
     },
   },
   {
+    path: '/kyc',
+    name: RouterNameEnum.KYC,
+    component: () => import('pages/my/MyKey.vue'),
+    meta: {
+      title: 'kyc验证',
+      depth: 2,
+      isFooter: false,
+    },
+  },
+
+  {
     path: '/setting',
     name: RouterNameEnum.SETTING,
     component: () => import('pages/setting/settingPage.vue'),

@@ -18,6 +18,8 @@ export enum RouterNameEnum {
   SHARE = 'share',
   // 我的
   MY = 'my',
+  // KYC
+  KYC = 'kyc',
   // 忘记密码
   FORGETPASSWORD = 'forgetPassword',
   // 设置
