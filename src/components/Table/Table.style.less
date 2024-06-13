@@ -1,0 +1,131 @@
+// .table-com {
+//   font-size: var(--font-size-md);
+//   overflow-x: auto;
+
+//   .van-cell,
+//   .van-cell__value,
+//   .van-pull-refresh {
+//     overflow: initial;
+//   }
+
+//   &-theader {
+//     background-color: #fff;
+//     padding: 0;
+//     font-weight: 700;
+//     color: var(--color-title);
+//     padding: 10px 0;
+//     background-color: #fff;
+//     span {
+//       display: inline-block;
+//       text-align: center;
+//       overflow: hidden;
+//       text-overflow: ellipsis;
+//       white-space: nowrap;
+//     }
+
+//     // .van-cell__value {
+//     //   display: flex;
+//     //   justify-content: space-between;
+//     //   align-items: center;
+//     //   font-weight: 700;
+//     //   color: var(--color-title);
+//     //   padding: 10px 0;
+//     //   background-color: #fff;
+//     //   span {
+//     //     display: block;
+//     //     flex: 1;
+//     //     text-align: center;
+//     //     overflow: hidden;
+//     //     text-overflow: ellipsis;
+//     //     white-space: nowrap;
+//     //   }
+//     // }
+//   }
+
+//   &-tbody {
+//     background-color: #fff;
+//     &-item {
+//       // padding: 0;
+//       background-color: #fff;
+//       padding: 0;
+//       font-weight: 700;
+//       color: var(--color-title);
+//       padding: 10px 0;
+//       background-color: #fff;
+//       span {
+//         display: inline-block;
+//         text-align: center;
+//         overflow: hidden;
+//         text-overflow: ellipsis;
+//         white-space: nowrap;
+//       }
+//       // .van-cell__value {
+//       //   display: flex;
+//       //   justify-content: space-between;
+//       //   align-items: center;
+//       //   padding: 10px 0;
+//       //   background-color: #fff;
+//       //   span {
+//       //     display: block;
+//       //     flex: 1;
+//       //     text-align: center;
+//       //     overflow: hidden;
+//       //     text-overflow: ellipsis;
+//       //     white-space: nowrap;
+//       //   }
+//       // }
+//     }
+//   }
+// }
+
+.table-com-record {
+  // width: calc(100% - 20px);
+  margin: 0 auto 100px;
+  // height: calc(100vh - 240px);
+  overflow-x: scroll;
+  overflow-y: hidden;
+  background-color: var(--color-main-bg);
+  &-table {
+    width: 100%;
+    tr {
+      display: inline-flex;
+      font-size: var(--font-size-md);
+      width: 100%;
+
+      td {
+        text-align: center;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+    }
+    &-tbody {
+      // height: calc(100vh - 250px);
+      // overflow: auto;
+      td {
+        width: 80px;
+        padding: 13px 0;
+      }
+      tr {
+        background-color: var(--color-main-bg);
+        border-bottom: 1px solid var(--color-cell-border);
+        color: var(--color-title);
+      }
+    }
+    &-thead {
+      font-weight: bold;
+      background: var(--color-submain-bg);
+      color: rgba(255, 255, 255, 0.50);
+
+      th {
+        width: 80px;
+        padding: 0 10px;
+        font-size: var(--font-size-md);
+      }
+      tr {
+        font-weight: 500;
+        padding: 8px 0;
+      }
+    }
+  }
+}
