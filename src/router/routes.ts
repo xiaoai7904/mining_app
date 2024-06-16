@@ -86,7 +86,36 @@ const routes: RouteRecordRaw[] = [
       isFooter: false,
     },
   },
-
+  {
+    path: '/team',
+    name: RouterNameEnum.TEAM,
+    component: () => import('pages/my/MyTeam.vue'),
+    meta: {
+      title: '团队',
+      depth: 2,
+      isFooter: false,
+    },
+  },
+  {
+    path: '/about',
+    name: RouterNameEnum.ABOUT,
+    component: () => import('pages/my/MyAbout.vue'),
+    meta: {
+      title: '关于我们',
+      depth: 2,
+      isFooter: false,
+    },
+  },
+  {
+    path: '/pool',
+    name: RouterNameEnum.POOL,
+    component: () => import('pages/pool/indexPage.vue'),
+    meta: {
+      title: '矿池详情',
+      depth: 2,
+      isFooter: false,
+    },
+  },
   {
     path: '/setting',
     name: RouterNameEnum.SETTING,

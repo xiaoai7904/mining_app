@@ -6,14 +6,22 @@
         <template v-slot:prepend>
           <span class="inter-bold login-sms">+86</span>
         </template>
-      </q-input> -->
-      <q-input placeholder="请输入用户名" v-model="loginStore.form.username" lazy-rules
-        :rules="[(val) => (val && val.length > 0) || '请输入用户名']" />
-      <q-input type="password" placeholder="请输入密码" v-model="loginStore.form.password" lazy-rules
-        :rules="[(val) => (val && val.length > 0) || '请输入密码']" />
+</q-input> -->
+      <div class="login-item">
+        <h2>账号</h2>
+        <q-input rounded outlined placeholder="请输入用户名" v-model="loginStore.form.username" lazy-rules
+          :rules="[(val) => (val && val.length > 0) || '请输入用户名']" />
+      </div>
+
+      <div class="login-item">
+        <h2>密码</h2>
+        <q-input rounded outlined type="password" placeholder="请输入密码" v-model="loginStore.form.password" lazy-rules
+          :rules="[(val) => (val && val.length > 0) || '请输入密码']" />
+        <div class="forget inter-regular" @click="forgetPassword">忘记密码?</div>
+      </div>
       <q-btn label="登 录" type="submit" color="primary" />
     </q-form>
-    <div class="forget inter-regular" @click="forgetPassword">忘记密码?</div>
+
   </div>
 </template>
 
@@ -60,15 +68,26 @@ export default defineComponent({
 .login {
   .forget {
     width: 100%;
-    text-align: center;
-    margin-top: 60px;
-    color: $tips;
-    font-size: 16px;
+    text-align: right;
+    margin-bottom: 16px;
+    color: $primary;
+    font-size: 14px;
   }
 
   &-sms {
     font-size: 18px;
     color: $title;
+  }
+
+  &-item {
+
+    >h2 {
+      font-family: inter-medium;
+      margin-bottom: 8px;
+      color: #333;
+      font-weight: 600;
+      font-size: 16px;
+    }
   }
 
   ::v-deep(.q-form) {
@@ -78,12 +97,17 @@ export default defineComponent({
 
     .q-field__control,
     .q-field--auto-height .q-field__native {
-      height: 40px;
-      min-height: 40px !important;
+      height: 44px;
+      min-height: 44px !important;
+      background: #f5f7f7;
+    }
+
+    .q-field--outlined .q-field__control:before {
+      border: none;
     }
 
     .q-field__marginal {
-      height: 40px !important;
+      height: 44px !important;
     }
 
     .q-field__native {
@@ -92,7 +116,7 @@ export default defineComponent({
       color: #1c2a51;
 
       &>span {
-        width: 40px;
+        width: 44px;
         font-size: 18px;
         font-family: inter-bold;
         color: $title;

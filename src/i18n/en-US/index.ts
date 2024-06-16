@@ -3,4 +3,5 @@
 
 export default {
   kyc_authentication: 'KYC authentication',
+  pool_details_title: 'Pool details',
 };

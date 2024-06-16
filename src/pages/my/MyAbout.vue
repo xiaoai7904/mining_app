@@ -1,0 +1,85 @@
+<template>
+  <div class="about-us">
+    <MainHeader title="About us" />
+    <div class="about-us-content">
+      <div class="about-us-wrap pt-34 px-32">
+        <img src="https://h5.cuckooger.com/logo.png" alt="" class="logo">
+        <div class="text-40 text-center mb-140 title">Cuckoo</div>
+        <section class="about-us-content">
+          <div class="flex-between">
+            <div class="text-28">Official website</div>
+            <div class="flex-center">
+              <div class="text-link text-24">www.cuckooger.com</div><img
+                src="https://h5.cuckooger.com/assets/icon-arrow-996d073d.svg" alt="" class="icon-arrow" />
+            </div>
+          </div>
+
+          <div class="flex-between">
+            <div class="text-28">Twitter</div>
+            <div class="flex-center">
+              <div class="text-link text-24">@cuckooger</div>
+              <img src="https://h5.cuckooger.com/assets/icon-arrow-996d073d.svg" alt="" class="icon-arrow" />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <div class="text-28">Telegram</div>
+            <div class="flex-center">
+              <div class="text-link text-24">@cuckooger</div><img
+                src="https://h5.cuckooger.com/assets/icon-arrow-996d073d.svg" alt="" class="icon-arrow" />
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import MainHeader from 'src/layouts/Header/MainHeader.vue';
+
+
+</script>
+
+<style scoped lang="scss">
+.about-us {
+  background-color: #fff;
+  min-height: 100vh;
+
+  &-content {
+    // padding: 20px 20px 0 20px;
+
+    >div {
+      margin-bottom: 30px;
+    }
+
+    .logo {
+      width: 80px;
+      height: 80px;
+      margin: 60px auto 30px auto;
+    }
+  }
+
+  &-wrap {
+    text-align: center;
+
+    .text-40 {
+      font-size: 20px;
+    }
+
+    .icon-arrow {
+      width: 16px;
+      transform: rotate(-90deg);
+      margin-left: 14px;
+    }
+
+    .title {
+      margin-bottom: 70px;
+    }
+
+    .text-link {
+      color: #878b94;
+    }
+  }
+}
+</style>

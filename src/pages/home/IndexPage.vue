@@ -3,7 +3,7 @@
     <div class="home-message">
       <van-notice-bar scrollable text="米袋虽空——樱花开哉！" />
     </div>
-    <div class="home-record flex-end">
+    <div class="home-record flex-end" @click="gotoPoolDetails">
       <img
         src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAAAKlSURBVHic7Z3dcdwwDITXmfRlupRUYqSTdCK7k3TiPESXH88QokSQS4r7zWB055NO4K4k0MTDAUIIQeOp4ti0b18/vV+FNwDv+2vrfXID8KH4L6xCz1NsHQYza9h1Wcsw8gBniO2quEfYAIObJaxU1DNF+OPEvgJ4we9C7fKl8MvM+ez7frKnxeJlH3sXDJW32o3ZUFELSu+A58zf3wqPvzNVd0FpDcg9/2v+kbsTl/UpvQNEI2QAGRlARgaQkQFkZAAZGUBGBpCRAWRkABkZQKaXAQZ+k6RZU6UHuSRLMOf40cNa69NjNXT2TlrNGLUaOjo9DOjWtmvAMLnX1ABgzjpgJ8Y3dA1YAdWAWZEBZGQAGRlARgaQkQFkZAAZGUBGBpCRAWRkABkZQEYGkJEBZNSUj+kHNKemIWPO8aOHtdZHTflj1JS/M2rK+wyTe00NAOasA3ZifEPXgBVQDZgVGUBGBpCRAWRkABkZQEYGkJEBZGQAGRlARgaQ+cpOYBDSvn399H4YaldDR8bQbkU1jLsasKHtknYYzH6ABeQfndNUBtjJpHuYEJHTUfyITLjGgOGupsCccrEF53srA8w5h2HAGRBwr0dQLp/Ic4RTe1Wa8x09xQfyM58UfJ4iVmzKDzUWLUWQ0VLEeRL+Pq6s10l7TA17ETmhCJ9u5pABlb+UkUM1oIwNjWZJMsAn4Vj8d+ezMFZ8BCVnX9WACkrGYs5+3cWHk8SMHI3FnH1oyxarGGDO5zTx4SQzI94jZUjx4SSXWAlVcCRyLhIh1z/kDOhaiII4K/yGAS60BP+2TKS8rnBW/CFIuH7rzhrDiP/AwBelV1iIYg3YwBdnWfEfGPgiLSv+AwNfrOhIgfoUU9sHtX37jLlmQv/yE8A36MephRDr8QsL2o7BUGm9zQAAAABJRU5ErkJggg=="
         alt="">
@@ -112,11 +112,14 @@
 </template>
 
 <script lang="ts" setup>
-import { defineComponent, reactive } from 'vue';
-import { useHome, useCustomRouter } from 'src/hook'
-import { onMounted } from 'vue';
-import { Icon } from '@iconify/vue';
+import { useCustomRouter } from 'src/hook';
+import { RouterNameEnum } from 'src/common';
 
+const router = useCustomRouter();
+
+const gotoPoolDetails = () => {
+  router.push({ name: RouterNameEnum.POOL })
+}
 
 </script>
 <style scoped lang="scss">

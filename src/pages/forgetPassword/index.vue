@@ -7,8 +7,8 @@
                 <q-form ref="myForm" @submit="onSubmit" class="q-gutter-y-md column">
                     <div class="forget-password-content-item">
                         <h2>手机号</h2>
-                        <q-input placeholder="请输入手机号" v-model="registerStore.forgetPassword.phone" outlined :maxlength="11"
-                            lazy-rules :rules="[(val) => (val && val.length > 0) || '请输入手机号']">
+                        <q-input placeholder="请输入手机号" v-model="registerStore.forgetPassword.phone" outlined
+                            :maxlength="11" lazy-rules :rules="[(val) => (val && val.length > 0) || '请输入手机号']">
                             <template v-slot:prepend>
                                 <span class="inter-bold register-sms">+86</span>
                                 <span class="line"></span>
@@ -18,8 +18,8 @@
 
                     <div class="forget-password-content-item">
                         <h2>验证码</h2>
-                        <q-input placeholder="请输入验证码" v-model="registerStore.forgetPassword.smscode" outlined :maxlength="6"
-                            lazy-rules :rules="[(val) => (val && val.length > 0) || '请输入验证码']">
+                        <q-input placeholder="请输入验证码" v-model="registerStore.forgetPassword.smscode" outlined
+                            :maxlength="6" lazy-rules :rules="[(val) => (val && val.length > 0) || '请输入验证码']">
                             <template v-slot:append>
                                 <div :class="{ send: true, disbale: count }" @click.stop="sendSmsCode">
                                     {{ count > 0 ? count + ' 秒' : '发送验证码' }}
@@ -74,7 +74,7 @@ export default defineComponent({
 <style lang="scss" scoped>
 .forget-password {
     &-content {
-        padding: 2px 0;
+        padding: 16px 16px 16px 16px;
 
         >div {
             width: 100%;
@@ -91,14 +91,21 @@ export default defineComponent({
                 font-size: 16px;
                 color: $title;
                 margin-bottom: 8px;
+                font-weight: 600;
             }
 
             :deep(.q-field__control) {
-                height: 48px;
+                height: 44px;
                 font-size: 16px;
+                border-radius: 30px;
+                background: #f5f7f7;
+
+                &::before {
+                    border: none;
+                }
 
                 .q-field__marginal {
-                    height: 48px;
+                    height: 44px;
 
                     .register-sms {
                         font-size: 18px;
@@ -124,7 +131,7 @@ export default defineComponent({
                 color: #fff;
                 font-family: inter-medium;
                 font-size: 13px;
-                border-radius: 4px;
+                border-radius: 20px;
             }
         }
 

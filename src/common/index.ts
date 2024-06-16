@@ -20,6 +20,12 @@ export enum RouterNameEnum {
   MY = 'my',
   // KYC
   KYC = 'kyc',
+  // team
+  TEAM = 'team',
+  // about
+  ABOUT = 'about',
+  // pool
+  POOL = 'pool',
   // 忘记密码
   FORGETPASSWORD = 'forgetPassword',
   // 设置

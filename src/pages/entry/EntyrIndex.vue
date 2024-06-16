@@ -1,16 +1,16 @@
 <template>
   <div class="entry">
     <div class="logoCon">
-      <img class="close" @click="goHome" src="./assets/close.png" alt="" />
-      <img class="logo" src="./assets/logo.png" alt="" />
-      <div class="title inter-bold">如意助手</div>
+      <img src="https://h5.cuckooger.com/logo.png" alt="" class="w-162 mb-28 mx-auto logo">
+      <div class="title inter-bold">Cuckoo</div>
     </div>
+
     <div class="q-pa-md">
       <div class="q-gutter-y-md">
         <q-card>
-          <q-tabs v-model="tab" align="justify" no-caps narrow-indicator indicator-color="transparent">
-            <q-tab name="Login" label="登录" />
-            <q-tab name="Register" label="注册" />
+          <q-tabs v-model="tab" align="justify" narrow-indicator>
+            <q-tab class="login-tab" name="Login" label="登录" :ripple="false" />
+            <q-tab class="register-tab" name="Register" label="注册" :ripple="false" />
           </q-tabs>
 
           <q-tab-panels v-model="tab" animated>
@@ -70,9 +70,7 @@ export default defineComponent({
 <style lang="scss" scoped>
 .entry {
   min-height: calc(100vh);
-  background: url('./assets/bg.png') no-repeat;
-  background-color: white;
-  background-size: 100% auto;
+  background: #dcecfc;
 
   .logoCon {
     width: 100%;
@@ -104,23 +102,80 @@ export default defineComponent({
   ::v-deep(.q-pa-md) {
     margin-top: 30px;
 
+    .q-tabs {
+      background-color: #f2f7fa;
+      height: 58px;
+    }
+
     .q-card {
       box-shadow: none;
+      border-radius: 12px;
+      padding: 0 0 30px 0;
     }
 
     .q-tab {
       .q-tab__label {
-        font-size: 18px !important;
+        font-size: 16px !important;
         font-family: inter-regular;
         color: rgba(28, 42, 81, 0.5);
       }
 
       &[aria-selected='true'] {
+        // background: #fff;
+
+
         .q-tab__label {
-          font-size: 20px !important;
+          font-size: 16px !important;
           font-family: inter-bold;
           color: $title;
         }
+      }
+    }
+
+    .q-tab--active {
+      .q-tab__indicator {
+        background: linear-gradient(90deg, rgb(65, 167, 250) 0%, rgb(180, 145, 250) 100%);
+        height: 4px;
+        bottom: 8px;
+      }
+    }
+
+    .login-tab.q-tab--active {
+      position: relative;
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: -40px;
+        left: 0;
+        right: -30px;
+        transform-origin: bottom left;
+        // bottom: 0;
+        // z-index: -1;
+        border-top-left-radius: 5px;
+        border-top-right-radius: 5px;
+        transform: perspective(2em) rotateX(10deg);
+        height: 100px;
+        background-color: #fff;
+      }
+    }
+
+    .register-tab.q-tab--active {
+      position: relative;
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: -40px;
+        left: -30px;
+        right: 0;
+        transform-origin: bottom right;
+        // z-index: -1;
+        border-top-left-radius: 5px;
+        border-top-right-radius: 5px;
+        transform: perspective(2em) rotateX(10deg);
+        height: 100px;
+        background-color: #fff;
       }
     }
 
