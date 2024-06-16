@@ -1,229 +1,148 @@
 import { reactive, computed } from 'vue';
-import { showSuccessToast } from 'vant';
+import { useI18n } from 'vue-i18n';
 import {
-  GetUserInfoRequest,
-  UpdateUserAvatarRequest,
-  UpdateUserLoginPasswordRequest,
-  UserIdentityInfoRequest,
-  SaveUserIdentityInfoRequest,
-  UserBankInfoRequest,
-  SaveUserBankRequest,
-  CustomerListRequest,
-  IsFocusRequest,
-  UpdateNikeNameRequest,
   XA_TOKEN,
-  UserInfoType,
-  BankItemType,
-  CertificationInfoType,
-  AddCertificationInfoType,
-  MyFocusItemType,
-  CustomItemType,
+  RestPasswordRequest,
+  UpdatePasswordRequest,
+  AddIdentityRequest,
+  GetBalanceRequest,
+  getUserInfoRequest,
 } from 'src/common';
-import { useLocalStorage, useCustomRouter } from 'src/hook';
+import { useLocalStorage } from 'src/hook';
+import { showToast } from 'vant';
 
 const userStore = reactive({
-  loading: false,
-  userInfo: {} as UserInfoType,
+  userInfo: {} as any,
 });
 
 /**
  * 用户相关
  */
 export function useUser() {
-  const router = useCustomRouter();
+  const { t } = useI18n();
   const { localStore } = useLocalStorage();
   const isLogin = computed(() => !!localStore.get(XA_TOKEN));
   const userInfo = computed(() => userStore.userInfo);
-  const customerService = computed(
-    () => privateUserStore.customerList?.[0] ?? {}
-  );
+  const store = reactive({
+    loading: false,
+    password: '',
+    newPassword: '',
 
-  const privateUserStore = reactive({
-    bankLoading: false,
-    flowLoading: false,
-    realeNameLoading: false,
-    bankList: [] as BankItemType[],
-    nikeName: '',
-    loginPassword: {
-      oldPassword: '',
-      newPassword: '',
-      newPassword1: '',
-      code: '',
-    },
-    bank: {
+    userTodayIncome: {},
+
+    safetyPwd: '',
+    loginPwd: '',
+
+    useAuth: {
       name: '',
-      openingBank: '',
-      branchName: '',
-      cardNumber: '',
-      province: '',
-      city: '',
-      phone: '',
-      code: '',
-      password: '',
-    },
-    certificationInfo: {
-      // 真实姓名
-      realName: '',
-      // 身份号码
-      idCard: '',
-      // 手机号
-      phone: '',
-    } as CertificationInfoType,
-    addCertificationInfo: {
-      // 真实姓名
-      realName: '',
-      // 身份号码
-      idCard: '',
-      // 手机号
-      phone: '',
+      country: '',
       image1: '',
       image2: '',
     },
-    customerList: [] as CustomItemType[],
+
+    restPessword: {
+      password: '',
+      password2: '',
+      mobile: '',
+      code: '',
+    },
   });
+
   /**
    *获取用户信息
    */
   const getUserInfo = async () => {
     try {
       if (!isLogin.value) return;
-      const data = await GetUserInfoRequest<object, UserInfoType>();
-
-      userStore.userInfo = { ...data };
-    } catch (error) {}
+      store.loading = true;
+      const { data } = await getUserInfoRequest<any, any>();
+      userStore.userInfo = data;
+      await getUserBalance();
+    } catch (error) {
+    } finally {
+      store.loading = false;
+    }
   };
 
   /**
-   *修改用户登录密码
+   *获取用户余额
    */
-  const updateLoginPassword = async () => {
+  const getUserBalance = async () => {
     try {
       if (!isLogin.value) return;
-      await UpdateUserLoginPasswordRequest<object, any>(
-        privateUserStore.loginPassword
-      );
-      showSuccessToast('密码修改成功');
-      router.back();
-    } catch (error) {}
+      store.loading = true;
+      const { data } = await GetBalanceRequest<any, any>();
+      userStore.userInfo.balance = data.balance;
+    } catch (error) {
+    } finally {
+      setTimeout(() => {
+        store.loading = false;
+      }, 2000);
+    }
   };
 
   /**
-   *修改用户昵称
+   *修改用户密码
    */
-  const updateNickName = async () => {
+  const updateUserPassword = async () => {
     try {
-      if (!isLogin.value) return;
-      await UpdateNikeNameRequest<object, any>({
-        nikeName: privateUserStore.nikeName,
+      store.loading = true;
+      await UpdatePasswordRequest({
+        password: store.password,
+        newPassword: store.newPassword,
       });
-      await getUserInfo();
-      showSuccessToast('修改成功');
-      router.back();
-    } catch (error) {}
-  };
-
-  /**
-   * 更新玩家头像
-   */
-  const updateUserAvatar = async (param = {}) => {
-    try {
-      await UpdateUserAvatarRequest<object, any>(param);
-      await getUserInfo();
-    } catch (error) {}
-  };
-
-  /**
-   * 获取玩家绑定银行卡列表
-   */
-  const getUserBindBankList = async () => {
-    try {
-      privateUserStore.bankLoading = true;
-      const data = await UserBankInfoRequest<object, BankItemType[]>();
-      privateUserStore.bankList = [...data];
+      showToast(t('common.updateSuccess'));
+      return Promise.resolve();
     } catch (error) {
+      return Promise.reject();
     } finally {
-      privateUserStore.bankLoading = false;
+      store.loading = false;
     }
   };
 
   /**
-   * 增加银行卡
+   *修改用户密码
    */
-  const addUserBank = async () => {
+  const reseteUserPassword = async () => {
     try {
-      privateUserStore.bankLoading = true;
-      await SaveUserBankRequest(privateUserStore.bank);
-      showSuccessToast('添加成功');
-      router.back();
+      store.loading = true;
+      await RestPasswordRequest({
+        ...store.restPessword,
+        ...{ mobile: '84' + store.restPessword.mobile },
+      });
+      showToast(t('common.updateSuccess'));
+      return Promise.resolve();
     } catch (error) {
+      return Promise.reject();
     } finally {
-      privateUserStore.bankLoading = false;
+      store.loading = false;
     }
   };
 
   /**
-   * 实名认证信息
+   *用户认证
    */
-  const getCertificationInfo = async () => {
+  const userAuthentication = async () => {
     try {
-      privateUserStore.realeNameLoading = true;
-      const data = await UserIdentityInfoRequest<any, CertificationInfoType>();
-      privateUserStore.certificationInfo = { ...data };
-      return Promise.resolve(data);
+      store.loading = true;
+      await AddIdentityRequest(store.useAuth);
+      return Promise.resolve();
     } catch (error) {
+      return Promise.reject();
     } finally {
-      privateUserStore.realeNameLoading = false;
+      store.loading = false;
     }
-  };
-
-  /**
-   * 添加实名认证
-   */
-  const addCertificationInfo = async () => {
-    try {
-      await SaveUserIdentityInfoRequest<AddCertificationInfoType, any>(
-        privateUserStore.addCertificationInfo
-      );
-      showSuccessToast('添加成功');
-      router.back();
-    } catch (error) {}
-  };
-
-  /**
-   * 客服信息
-   */
-  const getCustomList = async () => {
-    try {
-      const data = await CustomerListRequest<any, any>();
-      privateUserStore.customerList = [...data];
-    } catch (error) {}
-  };
-
-  /**
-   * 是否关注
-   */
-  const getFoucsStatus = async (params = {}) => {
-    try {
-      const data = await IsFocusRequest<any, any>(params);
-      return Promise.resolve(data);
-    } catch (error) {}
   };
 
   return {
     userStore,
-    privateUserStore,
     isLogin,
     userInfo,
-    customerService,
+    store,
     getUserInfo,
-    updateLoginPassword,
-    updateNickName,
-    getUserBindBankList,
-    addUserBank,
-    getCertificationInfo,
-    addCertificationInfo,
-    getCustomList,
-    updateUserAvatar,
-    getFoucsStatus,
+    getUserBalance,
+    updateUserPassword,
+    userAuthentication,
+    reseteUserPassword,
   };
 }

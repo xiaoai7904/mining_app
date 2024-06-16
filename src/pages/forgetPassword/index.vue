@@ -7,8 +7,8 @@
                 <q-form ref="myForm" @submit="onSubmit" class="q-gutter-y-md column">
                     <div class="forget-password-content-item">
                         <h2>手机号</h2>
-                        <q-input placeholder="请输入手机号" v-model="registerStore.forgetPassword.phone" outlined
-                            :maxlength="11" lazy-rules :rules="[(val) => (val && val.length > 0) || '请输入手机号']">
+                        <q-input placeholder="请输入手机号" v-model="store.restPessword.mobile" outlined :maxlength="11"
+                            lazy-rules :rules="[(val) => (val && val.length > 0) || '请输入手机号']">
                             <template v-slot:prepend>
                                 <span class="inter-bold register-sms">+86</span>
                                 <span class="line"></span>
@@ -18,8 +18,8 @@
 
                     <div class="forget-password-content-item">
                         <h2>验证码</h2>
-                        <q-input placeholder="请输入验证码" v-model="registerStore.forgetPassword.smscode" outlined
-                            :maxlength="6" lazy-rules :rules="[(val) => (val && val.length > 0) || '请输入验证码']">
+                        <q-input placeholder="请输入验证码" v-model="store.restPessword.code" outlined :maxlength="6"
+                            lazy-rules :rules="[(val) => (val && val.length > 0) || '请输入验证码']">
                             <template v-slot:append>
                                 <div :class="{ send: true, disbale: count }" @click.stop="sendSmsCode">
                                     {{ count > 0 ? count + ' 秒' : '发送验证码' }}
@@ -30,8 +30,8 @@
 
                     <div class="forget-password-content-item">
                         <h2>新密码</h2>
-                        <q-input type="password" placeholder="请输入新密码" v-model="registerStore.forgetPassword.password"
-                            outlined lazy-rules :rules="[(val) => (val && val.length > 0) || '请输入新密码']" />
+                        <q-input type="password" placeholder="请输入新密码" v-model="store.restPessword.password" outlined
+                            lazy-rules :rules="[(val) => (val && val.length > 0) || '请输入新密码']" />
                     </div>
 
                     <q-btn label="提 交" type="submit" color="primary" />
@@ -44,29 +44,30 @@
 <script lang="ts">
 import { defineComponent } from 'vue'
 import MainHeader from 'src/layouts/Header/MainHeader.vue';
-import { useRegister, useCountDown, useNotify } from 'src/hook'
+import { useRegister, useCountDown, useNotify, useUser } from 'src/hook'
 
 export default defineComponent({
     components: { MainHeader },
     setup() {
         const { count, start } = useCountDown();
         const { errorNotify } = useNotify()
-        const { registerStore, sendCode, forgetPassword } = useRegister()
+        const { store, reseteUserPassword } = useUser()
+        const { sendCode } = useRegister()
         const onSubmit = async () => {
-            await forgetPassword()
+            await reseteUserPassword()
         }
 
         const sendSmsCode = async () => {
-            if (!registerStore.forgetPassword.phone) {
+            if (!store.restPessword.mobile) {
                 errorNotify('请输入手机号');
                 return;
             }
 
-            await sendCode({ phone: registerStore.forgetPassword.phone })
+            await sendCode(store.restPessword.mobile)
             start(60);
         }
 
-        return { registerStore, count, start, sendSmsCode, onSubmit }
+        return { store, count, start, sendSmsCode, onSubmit }
     }
 })
 </script>

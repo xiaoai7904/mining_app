@@ -9,7 +9,7 @@
 </q-input> -->
       <div class="login-item">
         <h2>账号</h2>
-        <q-input rounded outlined placeholder="请输入用户名" v-model="loginStore.form.username" lazy-rules
+        <q-input rounded outlined placeholder="请输入用户名" v-model="loginStore.form.userName" lazy-rules
           :rules="[(val) => (val && val.length > 0) || '请输入用户名']" />
       </div>
 
@@ -19,7 +19,7 @@
           :rules="[(val) => (val && val.length > 0) || '请输入密码']" />
         <div class="forget inter-regular" @click="forgetPassword">忘记密码?</div>
       </div>
-      <q-btn label="登 录" type="submit" color="primary" />
+      <q-btn label="登 录" type="submit" color="primary" :loading="loginStore.loading" />
     </q-form>
 
   </div>
@@ -114,6 +114,7 @@ export default defineComponent({
       font-family: inter-bold, inter-v;
       font-size: 18px;
       color: #1c2a51;
+      padding: 0 0 0 10px;
 
       &>span {
         width: 44px;

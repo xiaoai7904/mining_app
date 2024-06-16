@@ -1,95 +1,116 @@
 import { reactive } from 'vue';
+import { showToast } from 'vant';
+import { useCountDown } from '@vant/use';
+import { useI18n } from 'vue-i18n';
 import {
   RegisterRequest,
   SendCodeRequest,
-  // ForgetPasswordRequest,
-  RegisterStoreType,
-  RouterNameEnum,
-  XA_TOKEN,
+  GetIdentityStatusRequest,
 } from 'src/common';
-import { useNotify, useCustomRouter, useUser, useLocalStorage } from 'src/hook';
-
+import { useCustomRouter, useNotify } from 'src/hook';
 /**
  * 注册逻辑
  */
 export function useRegister() {
-  const registerStore = reactive<RegisterStoreType>({
-    loading: false,
-    form: {
-      username: '',
-      phone: '',
-      code: '',
-      password: '',
-      password1: '',
-      shareCode: '',
-    },
-    forgetPassword: {
-      phone: '',
-      smscode: '',
-      password: '',
-      comfirmPassword: '',
+  const { successNotify } = useNotify();
+
+  const countDown = useCountDown({
+    // 倒计时 60s
+    time: 60 * 1000,
+    onFinish() {
+      registerStore.codeCountEnd = true;
+      countDown.reset();
     },
   });
+  const registerStore = reactive<any>({
+    registerLoading: false,
+    form: {
+      userName: '',
+      mobile: '',
+      password: '',
+      userSalt: '',
+      email: '',
+      realName: '',
+      inviteCode: '',
+      remark: '',
+      code: '',
+      areacode: '+84',
+    },
+    check: false,
+    checkError: false,
+    codeCountEnd: true,
+    identityStatus: false,
+    sendCodeLoading: false,
+  });
+  const { t } = useI18n();
   const router = useCustomRouter();
-  const { successNotify } = useNotify();
-  const { getUserInfo } = useUser();
-  const { localStore } = useLocalStorage();
-
+  const checkField = (errorInfo: any) => {
+    if (errorInfo.errors?.length) {
+      showToast(errorInfo.errors[0].message);
+    }
+  };
   const register = async () => {
     try {
-      registerStore.loading = true;
-      const data = await RegisterRequest(registerStore.form);
-      console.log(data);
-      localStore.set(XA_TOKEN, data);
-      successNotify('Successful registration');
-      await getUserInfo();
-      setTimeout(() => {
-        router.push({ name: RouterNameEnum.HOME });
-      }, 300);
-      // clearRegisterForm();
-      // setTimeout(() => router.push({ name: RouterNameEnum.LOGIN }), 500);
+      // if (!registerStore.check) {
+      //   registerStore.checkError = true;
+      //   setTimeout(() => {
+      //     registerStore.checkError = false;
+      //   }, 500);
+      //   return;
+      // }
+
+      // if (!registerStore.form.inviteCode) {
+      //   registerStore.form.inviteCode = "BSxcGpNCmG";
+      // }
+
+      registerStore.registerLoading = true;
+      await RegisterRequest({
+        ...registerStore.form,
+        ...{
+          mobile: '84' + registerStore.form.mobile,
+          userName: '84' + registerStore.form.mobile,
+        },
+      });
+      successNotify(t('register_success'));
     } finally {
-      registerStore.loading = false;
+      registerStore.registerLoading = false;
     }
   };
 
-  const sendCode = async (params = {}) => {
+  const sendCode = async (mobile?: string) => {
     try {
-      await SendCodeRequest(params);
-      successNotify('Verification Code Sent Successfully');
+      registerStore.sendCodeLoading = true;
+      await SendCodeRequest(
+        Object.assign({
+          mobile: '84' + (mobile || registerStore.form.mobile),
+        })
+      );
+
+      registerStore.codeCountEnd = false;
+      countDown.start();
+      showToast(t('sms_code_success'));
       return Promise.resolve();
-    } catch (e) {
-      return Promise.reject();
+    } catch (error) {
+      return Promise.reject(error);
     } finally {
+      registerStore.sendCodeLoading = false;
     }
   };
 
-  const forgetPassword = async () => {
+  const getIdentityStatus = async () => {
     try {
-      registerStore.loading = true;
-      // await ForgetPasswordRequest(registerStore.forgetPassword);
-      successNotify('Password changed successfully, please log in again');
-      setTimeout(() => router.push({ name: RouterNameEnum.LOGIN }), 500);
+      const { data } = await GetIdentityStatusRequest<any, any>();
+      registerStore.identityStatus = +data.data === 1;
     } finally {
-      registerStore.loading = false;
     }
   };
 
-  const clearRegisterForm = () => {
-    registerStore.form = {
-      username: '',
-      phone: '',
-      code: '',
-      password: '',
-      password1: '',
-      shareCode: '',
-    };
-  };
   return {
     registerStore,
+    countDown,
+    getIdentityStatus,
     register,
+    checkField,
     sendCode,
-    clearRegisterForm,
-    forgetPassword,
   };
 }

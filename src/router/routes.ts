@@ -117,36 +117,6 @@ const routes: RouteRecordRaw[] = [
     },
   },
   {
-    path: '/setting',
-    name: RouterNameEnum.SETTING,
-    component: () => import('pages/setting/settingPage.vue'),
-    meta: {
-      title: '设置',
-      depth: 3,
-      isFooter: false,
-    },
-  },
-  {
-    path: '/settingPassword',
-    name: RouterNameEnum.LOGINPASSWORD,
-    component: () => import('pages/setting/settingPasswordPage.vue'),
-    meta: {
-      title: '修改登录密码',
-      depth: 4,
-      isFooter: false,
-    },
-  },
-  {
-    path: '/settingNickName',
-    name: RouterNameEnum.NICKNAME,
-    component: () => import('pages/setting/settingNickNamePage.vue'),
-    meta: {
-      title: '修改昵称',
-      depth: 4,
-      isFooter: false,
-    },
-  },
-  {
     path: '/:catchAll(.*)*',
     component: () => import('pages/ErrorNotFound.vue'),
   },

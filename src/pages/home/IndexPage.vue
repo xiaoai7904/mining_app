@@ -1,7 +1,7 @@
 <template>
   <div class="home">
     <div class="home-message">
-      <van-notice-bar scrollable text="米袋虽空——樱花开哉！" />
+      <van-notice-bar scrollable :text="hotText" />
     </div>
     <div class="home-record flex-end" @click="gotoPoolDetails">
       <img
@@ -112,14 +112,20 @@
 </template>
 
 <script lang="ts" setup>
-import { useCustomRouter } from 'src/hook';
+import { useCustomRouter, useInfoMessage } from 'src/hook';
 import { RouterNameEnum } from 'src/common';
+import { onBeforeMount } from 'vue';
 
+const { hotText, getHotInfoList } = useInfoMessage();
 const router = useCustomRouter();
 
 const gotoPoolDetails = () => {
   router.push({ name: RouterNameEnum.POOL })
 }
+
+onBeforeMount(() => {
+  getHotInfoList()
+})
 
 </script>
 <style scoped lang="scss">

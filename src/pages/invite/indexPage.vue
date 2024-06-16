@@ -1,12 +1,14 @@
 <template>
   <div class="invite">
     <div class="invite-wrap">
-      <div class="h-88 flex-center">Invite friends</div><!---->
-      <div class="mt-124"><canvas id="canvas" height="150" width="150" style="height: 150px; width: 150px;"></canvas>
+      <div class="h-88 flex-center title">Invite friends</div><!---->
+      <div class="mt-124 mb-20 flex-center">
+        <QrcodeVue :value="userInfo.inviteCode" :size="150" level="H" />
       </div>
       <div class="text-32 flex-center mt-24">
-        <div>TH8m2a5K</div><img data-clipboard-text="TH8m2a5K"
-          src="https://h5.cuckooger.com/assets/icon-cpy-9bf641d9.svg" alt="" class="copy-btn w-28 ml-10">
+        <div>{{ userInfo.inviteCode }}</div>
+        <img data-clipboard-text="TH8m2a5K" src="https://h5.cuckooger.com/assets/icon-cpy-9bf641d9.svg" alt=""
+          class="copy-btn w-28 ml-10" />
       </div>
       <section class="w-full px-32 mt-84" form-wrap="inviteForm">
         <div class="mb-20 text-28">Bind referral code</div>
@@ -25,14 +27,18 @@
               fill-rule="evenodd" fill="#242831"></path>
           </svg>
         </div>
-        <button class="btn w-full mt-121" style="position: relative;">Confirm
+        <!-- <button class="btn w-full mt-121" style="position: relative;">Confirm
           <div class="bp-load-wrapper light" data-v-app="" style="border-radius: 50px; display: none;">
             <div class="bp-load-wrap light" style="--2218763b: 30px;">
               <div></div>
               <div></div>
             </div>
           </div>
-        </button>
+        </button> -->
+        <div class="btn">
+          <q-btn label="Confirm" color="primary" />
+        </div>
+
       </section>
       <div class="tips px-58 text-24 text-red mt-68">
         <li>When you invite 1 real KYC user, accelerate your mining time by 10 minutes.</li>
@@ -45,10 +51,23 @@
   </div>
 </template>
 
+<script lang="ts" setup>
+import QrcodeVue from 'qrcode.vue';
+import { useUser } from 'src/hook'
+
+const { userInfo } = useUser();
+</script>
+
 <style lang="scss">
 .invite {
   font-size: 14px;
   padding-bottom: 20px !important;
+
+  .title {
+    font-size: 18px;
+    font-family: Inter V-Regular, Inter V;
+    font-weight: 500;
+  }
 
   .inp-container {
     display: flex;
@@ -88,15 +107,14 @@
   }
 
   .btn {
-    color: #fff;
-    background-color: rgba(152, 170, 250, 1);
-    height: 50px;
-    font-size: 18px;
-    border-radius: 50px;
-    position: relative;
-    border: none;
-    cursor: pointer;
-    outline: none;
+    margin-top: 30px;
+
+    .q-btn {
+      width: 100%;
+      height: 50px;
+      font-size: 16px;
+      font-weight: 600;
+    }
   }
 
   .tips {

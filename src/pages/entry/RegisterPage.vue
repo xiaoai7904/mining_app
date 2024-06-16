@@ -3,7 +3,7 @@
     <q-form ref="myForm" @submit="onSubmit" class="q-gutter-y-md column">
       <div class="register-item">
         <h2>用户名</h2>
-        <q-input rounded outlined placeholder="请输入用户名" v-model="registerStore.form.username" lazy-rules
+        <q-input rounded outlined placeholder="请输入用户名" v-model="registerStore.form.userName" lazy-rules
           :rules="[(val) => (val && val.length > 0) || '请输入用户名']" />
       </div>
 
@@ -12,9 +12,9 @@
         <q-input rounded outlined placeholder="请输入手机号" v-model="registerStore.form.phone" :maxlength="11" lazy-rules
           :rules="[(val) => (val && val.length > 0) || '请输入手机号']">
           <template v-slot:prepend>
-            <span class="inter-bold register-sms">+86</span>
-            <!-- <q-select behavior="menu" v-model="formbase.areacode" :options="arealist" transition-show="scale"
-            transition-hide="scale" style="width: 40px" /> -->
+            <!-- <span class="inter-bold register-sms">+86</span> -->
+            <q-select class="area-code" behavior="menu" v-model="registerStore.form.areacode" :options="arealist"
+              transition-show="scale" transition-hide="scale" style="width: 40px" />
           </template>
         </q-input>
       </div>
@@ -24,8 +24,8 @@
         <q-input rounded outlined placeholder="验证码" v-model="registerStore.form.code" :maxlength="6" lazy-rules
           :rules="[(val) => (val && val.length > 0) || '请输入验证码']">
           <template v-slot:append>
-            <div :class="{ send: true, disbale: count }" @click.stop="sendSmsCode">
-              {{ count > 0 ? count + ' 秒' : '发送验证码' }}
+            <div :class="{ send: true, disbale: !registerStore.codeCountEnd }" @click.stop="sendSmsCode">
+              {{ registerStore.codeCountEnd ? '发送验证码' : countDown.current.value.seconds + ' s' }}
             </div>
           </template>
         </q-input>
@@ -44,31 +44,26 @@
           :rules="[(val) => (val && val.length > 0) || '请再次输入密码', (val) => val === registerStore.form.password || '两次密码不一致']" />
       </div>
 
-      <q-btn label="注 册" type="submit" color="primary" />
+      <q-btn label="注 册" type="submit" color="primary" :loading="registerStore.registerLoading" />
     </q-form>
   </div>
 </template>
 
 <script lang="ts">
 import { defineComponent, ref } from 'vue';
-import { useCountDown, useRegister, useNotify } from 'src/hook';
+import { useRegister, useNotify } from 'src/hook';
 export default defineComponent({
   emits: ['registerSuccess'],
   setup(_, { emit }) {
     const myForm = ref();
-    const { count, start } = useCountDown();
-    const { registerStore, register, sendCode } = useRegister()
+    const { registerStore, countDown, register, sendCode } = useRegister()
     const { errorNotify } = useNotify()
     const arealist = [
-      '+91',
+      '+84',
+      '+1',
       '+86',
       '+12',
       '+91',
-      '+86',
-      '+12',
-      '+91',
-      '+86',
-      '+12',
     ];
     const onSubmit = () => {
       myForm.value.validate().then(async (success: any) => {
@@ -85,18 +80,16 @@ export default defineComponent({
         return;
       }
 
-      await sendCode({ phone: registerStore.form.phone })
-      start(60);
+      await sendCode(registerStore.form.phone)
     }
 
     return {
       myForm,
       arealist,
-      count,
       onSubmit,
-      start,
       registerStore,
-      sendSmsCode
+      sendSmsCode,
+      countDown
     };
   },
 });
@@ -123,6 +116,12 @@ export default defineComponent({
       color: #333;
       font-weight: 600;
       font-size: 16px;
+    }
+
+    .area-code {
+      :deep(.q-field__control) {
+        padding: 0 !important;
+      }
     }
   }
 
@@ -158,6 +157,10 @@ export default defineComponent({
       border: none;
     }
 
+    .q-field__control:after {
+      // display: none;
+    }
+
     .q-field__marginal {
       height: 44px !important;
     }
@@ -166,6 +169,7 @@ export default defineComponent({
       font-family: inter-bold, inter-v;
       font-size: 18px;
       color: #1c2a51;
+      padding-left: 10px !important;
 
       &>span {
         width: 44px;

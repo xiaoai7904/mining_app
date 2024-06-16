@@ -1,14 +1,14 @@
 import { boot } from 'quasar/wrappers';
 import axios, { AxiosInstance, AxiosResponse } from 'axios';
-import { XA_TOKEN, XA_LOGIN_EXPIRED } from 'src/common';
+import { XA_TOKEN, XA_LOGIN_EXPIRED, XA_LANG } from 'src/common';
 import { LoadingBar } from 'quasar';
 import { useLocalStorage, useNotify } from 'src/hook';
 
-export const BASE_URL = 'http://103.54.118.3:8802';
+export const BASE_URL = 'http://103.54.118.28:9302';
 
 const { localStore } = useLocalStorage();
 const { errorNotify } = useNotify();
-const codes = [1013];
+const noTipsCode = [1013];
 declare module '@vue/runtime-core' {
   interface ComponentCustomProperties {
     $axios: AxiosInstance;
@@ -31,6 +31,10 @@ api.interceptors.request.use(
     if (token) {
       config.headers['Authorization'] = `Bearer ${token}`;
     }
+    config.headers['Language'] = `${
+      window.localStorage.getItem(XA_LANG) || 'en'
+    }`;
+
     return config;
   },
   (error: any) => {
@@ -43,12 +47,8 @@ api.interceptors.request.use(
 api.interceptors.response.use(
   (response: AxiosResponse) => {
     LoadingBar.stop();
-    if (
-      response.status === 200 &&
-      response.data &&
-      response.data.code === 200
-    ) {
-      return Promise.resolve(response.data.data);
+    if (response.status === 200 && response.data && response.data.code === 0) {
+      return Promise.resolve(response.data);
     }
     if (response.data && response.data.code === 401) {
       localStore.remove(XA_TOKEN);
@@ -59,15 +59,9 @@ api.interceptors.response.use(
     if (
       response.data &&
       response.data.code &&
-      !codes.includes(response.data.code)
+      !noTipsCode.includes(response.data.code)
     ) {
-      errorNotify(response.data.msg);
-      // Notify.create({
-      //   message: response.data.errorMsg,
-      //   timeout: 1000,
-      //   position: 'top',
-      // });
-
+      errorNotify(response.data.message);
       return Promise.reject(response);
     }
     if (response.data && response.data.status) {
