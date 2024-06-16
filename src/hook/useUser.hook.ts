@@ -35,9 +35,11 @@ export function useUser() {
 
     useAuth: {
       name: '',
+      idNumber: '',
       country: '',
       image1: '',
       image2: '',
+      image3: '',
     },
 
     restPessword: {

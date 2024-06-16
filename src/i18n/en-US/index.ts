@@ -2,7 +2,14 @@
 // so you can safely delete all default props below
 
 export default {
+  submit: 'Submit',
   kyc_authentication: 'KYC authentication',
+  kyc_name: 'Name',
+  key_name_placeholder: 'Please enter name',
+  kyc_id_number: 'ID Number',
+  key_id_number_placeholder: 'Please enter ID Number',
+  kyc_upload_tips:
+    'Only supports uploading jpg, jpeg, png format images, image size within 10M',
   pool_details_title: 'Pool details',
   sms_code_success: 'Verification code sent successfully',
   register_success: 'Successful registration',

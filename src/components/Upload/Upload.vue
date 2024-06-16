@@ -1,7 +1,7 @@
 <template>
     <div>
-        <van-uploader :max-size="2 * 1024 * 1024" :show-upload="false" :after-read="afterRead" :before-read="beforeRead"
-            @oversize="onOversize">
+        <van-uploader :max-size="2 * 1024 * 1024" capture="camera" :show-upload="false" :after-read="afterRead"
+            :before-read="beforeRead" @oversize="onOversize">
             <slot></slot>
         </van-uploader>
     </div>

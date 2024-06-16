@@ -1,9 +1,7 @@
 import { api } from 'src/boot/axios';
 
-export const uploadApi = '/api/common/upload';
-
 export function UploadRequest<T, R>(params = {} as T, config: any) {
-  return api.post<T, R>(uploadApi, params, config);
+  return api.post<T, R>('/api/v1/singleImg', params, config);
 }
 /**
  * 登录
