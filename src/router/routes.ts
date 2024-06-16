@@ -77,6 +77,16 @@ const routes: RouteRecordRaw[] = [
     },
   },
   {
+    path: '/changePassword',
+    name: RouterNameEnum.CHANGEPASSWORD,
+    component: () => import('pages/my/MyPassword.vue'),
+    meta: {
+      title: '修改密码',
+      depth: 3,
+      isFooter: false,
+    },
+  },
+  {
     path: '/kyc',
     name: RouterNameEnum.KYC,
     component: () => import('pages/my/MyKey.vue'),
@@ -93,6 +103,16 @@ const routes: RouteRecordRaw[] = [
     meta: {
       title: '团队',
       depth: 2,
+      isFooter: false,
+    },
+  },
+  {
+    path: '/changeLang',
+    name: RouterNameEnum.CHANGELANG,
+    component: () => import('pages/my/MyLang.vue'),
+    meta: {
+      title: '修改语言',
+      depth: 3,
       isFooter: false,
     },
   },

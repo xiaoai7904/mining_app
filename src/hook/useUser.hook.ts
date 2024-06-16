@@ -93,7 +93,7 @@ export function useUser() {
         password: store.password,
         newPassword: store.newPassword,
       });
-      showToast(t('common.updateSuccess'));
+      showToast(t('success'));
       return Promise.resolve();
     } catch (error) {
       return Promise.reject();

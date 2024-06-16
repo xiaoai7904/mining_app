@@ -26,7 +26,7 @@
               <img src="https://h5.cuckooger.com/assets/icon-arrow-996d073d.svg" alt="" class="icon-arrow" />
             </div>
           </div>
-          <div class="info-item" style="position: relative;">
+          <div class="info-item" style="position: relative;" @click="gotoChangePassword">
             <div><img
                 src="data:image/png;base64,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"
                 alt="" class="w-44 mr-28">
@@ -68,7 +68,7 @@
           </div>
         </section>
         <section class="my-info mt-48">
-          <div class="info-item">
+          <div class="info-item" @click="gotoLang">
             <div><img
                 src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAAATUSURBVHic7V1LcuowEGyJ3CtmGSoXCJW7GN+FIhegyBJzsFhvEYsIY3tGfxle7wKxLXfmp9HMRCAz3j9VBQBdhwoAlMKr/k6I62dt//PFvFZKtMe9aJMsdAIi9QM1YT8/qDVBAdAAwOkgdoHux0YSAiORNgql0AqBSyrpjErg+6eqUpBGoIkpmVEILIQ4E9FUPCiBBRI3RHBpDEbg24c6F0zcEMGI9Cbw/VNVXYdziMWkhpRY+zoa6XPxZqt2SyUPALoO581W7Xzu4SyB/YNrn4cXBGeVdpLAtw91RrnkNQ7X1K6SaC2BpTuL00EIwE1DlEL7/SXWNtdYEVg6ecAfgRq2RNqSyFbhzVbtSicPI+rb2za2WguBqjdRLLAIXLrDOB3ETkqsdVaHghCouDaRVOElkTdU3zFYvg/pnWclsM+iLII8MNXUUqVrnUmawiyBCwqSreI4GxIpDiYJ9I3QE8IpCLYhcc6pTNqMzVYp20WlgJneD5E05YZmU/vmUQJLcBxKoV2t0KTIKnNInIoP71S4BPIANN9fwjtTwsVqRauyEKjGHIpXNiYSoqbgx3Dci1ZKkLuPn597wbohsATpk5IX7IbGcS9aKtAek8KhBOZWXeQ85+Wo8lAKrwRSAeMzwEUKrwTqyoBnB0cKTVwJNEsqnhkcKTTV+ErgAlJVyUBJoanGEihq2+aSjg8OjhRqFBUH5gphXKDVWBOYfdsW4ow2JDhqDAAixcF4yn1tSFAJFSmxfqHCF10uBkcpdTnpKgX9u1dzv0PaQCFwsT2YGV7vcl0JoNbedajYTsSVxBxVo6HAcWokgeZNfCTxEaEUXqXtDsSWxEffY5MSOOY5bUgcy6E9EgTlqufOWrn5Q+3Jl2gPKX68COwfsEP+PGITqyqfjAWpPR9lwwpxLHXX4Rza3lL3UwptkL1wISRmsbfBkgklkJg6JScELpITbXNvWAKJIcF59+DprEcjkYKktisuqf5nIpGTTKhcbvwgJM46JSnRSk7s5BoeLJlEzjHHcS9+wxibUyhbLJlEAg3QqzA3fe2KhZLIEhq2F/aN8hdK4iT0vl4C9ofJvg8tHZT9M7m6SqDNYXLJCLTGWWExNx9WgfQScnu+a+R4XzN2vklVcUpdfc9vU9Re++QfOeszU3wv5herFRpq/9f/hVvbhaVELwTVZqtqgE8os8TlxtTdqDC3Ps6nloZbcxISPaH1ZqvU1NqZieG78uM7G8isjyM7eArGVG+wk+28I5BbmeRaDmJbwBgJNyQyuzNHi99HvTD3JW3aQjVsSsciowb4bbxT9nOUQO5LutrD7y/Bbj2NCYvRBZMCRZ24cUMOp96OQk70SMydTM4G0pzmkx5OQxtOB7HrF1eCXRwFxUHQBmXfUrYCJdKv4Rqwy6L0NnEy1qJQWIkvyyyxp3Y4TOxwtYsltNmy155i7IkVkbkJtDVDqQbvsOf35SQw+uAdDU9jPyuRuQh0dYA5h4/9HsoMqqoyEejco+w1PzBk2OHbDeABrwbv/wMYPWsKg40ALTAInkTI3pXgU3xLJjJGx1SUMcjGTqQIImO2mkUdxJ1bGlP06CUbBd91qJTCa4pR8DohvPhR8FMIreKpSTORhUATWjrNz3RR5/DfYfSfXYC/zE3uFtp/jCHXyahEYekAAAAASUVORK5CYII="
                 alt="" class="w-44 mr-28">
@@ -114,6 +114,14 @@ const gotoAbout = () => {
 
 const gotoInvite = () => {
   router.push({ name: RouterNameEnum.SHARE })
+}
+
+const gotoChangePassword = () => {
+  router.push({ name: RouterNameEnum.CHANGEPASSWORD })
+}
+
+const gotoLang = () => {
+  router.push({ name: RouterNameEnum.CHANGELANG })
 }
 
 onBeforeMount(() => {

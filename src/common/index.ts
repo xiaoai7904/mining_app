@@ -28,6 +28,10 @@ export enum RouterNameEnum {
   POOL = 'pool',
   // 忘记密码
   FORGETPASSWORD = 'forgetPassword',
+  // 修改密码
+  CHANGEPASSWORD = 'changePassword',
+  // 修改语言
+  CHANGELANG = 'changeLang',
   // 设置
   SETTING = 'setting',
   // 登录密码

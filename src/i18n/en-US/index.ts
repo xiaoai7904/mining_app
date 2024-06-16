@@ -3,6 +3,7 @@
 
 export default {
   submit: 'Submit',
+  success: 'Successful operation',
   kyc_authentication: 'KYC authentication',
   kyc_name: 'Name',
   key_name_placeholder: 'Please enter name',
@@ -21,5 +22,10 @@ export default {
   user_agent: 'Agent',
   user_lange_setting: 'Language setting',
   user_about_us: 'About us',
+  user_old_password: 'Old Password',
+  user_new_password: 'New Password',
+  user_old_password_tips: 'Please enter old password',
+  user_new_password_tips: 'Please enter new password',
+  user_change_lang: 'Change Language',
   logout: 'Logout',
 };
