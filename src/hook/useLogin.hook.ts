@@ -33,7 +33,6 @@ export function useLogin() {
       loginStore.loading = true;
       const { data } = await LoginRequest<any, any>({
         ...loginStore.form,
-        ...{ username: '84' + loginStore.form.username },
       });
       setLocalStore(data);
       await getUserInfo();

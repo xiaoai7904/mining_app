@@ -101,6 +101,49 @@ export function AddIdentityRequest<T, R>(params = {} as T) {
 }
 
 /**
+ * 绑定推广码
+ */
+export function UpdateUserRequest<T, R>(params = {} as T) {
+  return api.post<T, R>('/api/v1/user/updateUser', params);
+}
+
+/**
+ * 三方客服链接
+ * @param params {}
+ * @returns
+ */
+export function ThreePartyConfigRequest<T, R>(params = {} as T) {
+  return api.get<T, R>('/api/v1/config/getThreeParty', { params });
+}
+
+/**
+ * 挖矿信息
+ * @param params {}
+ * @returns
+ */
+export function GetMiningInfoRequest<T, R>(params = {} as T) {
+  return api.post<T, R>('/api/v1/user/getMining', params);
+}
+
+/**
+ * 开始挖矿
+ * @param params {}
+ * @returns
+ */
+export function StartMiningRequest<T, R>(params = {} as T) {
+  return api.post<T, R>('/api/v1/user/startMining', params);
+}
+
+/**
+ * 停止挖矿
+ * @param params {}
+ * @returns
+ */
+export function StopMiningRequest<T, R>(params = {} as T) {
+  return api.post<T, R>('/api/v1/user/stopMining', params);
+}
+
+/**
  * app版本号
  * @param params {}
  * @returns Promise<any>

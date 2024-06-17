@@ -32,8 +32,9 @@ export const setI18nLanguage = (i18n: any, locale: string) => {
 };
 
 export default boot(({ app }) => {
+  const lang = window.localStorage.getItem(XA_LANG);
   const i18n = createI18n<{ message: MessageSchema }, MessageLanguages>({
-    locale: 'en-US',
+    locale: lang || 'en-US',
     legacy: false,
     messages,
   });

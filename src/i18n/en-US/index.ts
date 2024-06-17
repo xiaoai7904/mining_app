@@ -2,6 +2,7 @@
 // so you can safely delete all default props below
 
 export default {
+  info: 'INFO',
   submit: 'Submit',
   success: 'Successful operation',
   kyc_authentication: 'KYC authentication',
@@ -11,6 +12,7 @@ export default {
   key_id_number_placeholder: 'Please enter ID Number',
   kyc_upload_tips:
     'Only supports uploading jpg, jpeg, png format images, image size within 10M',
+  kyc_unverified_tips: 'KYC not verified, do you want to verify it now?',
   pool_details_title: 'Pool details',
   sms_code_success: 'Verification code sent successfully',
   register_success: 'Successful registration',
@@ -27,5 +29,6 @@ export default {
   user_old_password_tips: 'Please enter old password',
   user_new_password_tips: 'Please enter new password',
   user_change_lang: 'Change Language',
+  user_invite_code_empty: 'Invitation code cannot be empty',
   logout: 'Logout',
 };

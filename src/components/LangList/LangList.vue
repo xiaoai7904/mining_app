@@ -18,7 +18,7 @@
 <script lang="ts" setup>
 import { XA_LANG } from 'src/common'
 import RadioCircle from './components/RadioCircle.vue';
-
+import { setI18nLanguage } from 'src/boot/i18n'
 const currentLang = localStorage.getItem(XA_LANG) || 'en-US'
 
 const langListMap = [

@@ -9,7 +9,7 @@
 
       <div class="register-item">
         <h2>手机号</h2>
-        <q-input rounded outlined placeholder="请输入手机号" v-model="registerStore.form.phone" :maxlength="11" lazy-rules
+        <q-input rounded outlined placeholder="请输入手机号" v-model="registerStore.form.mobile" :maxlength="11" lazy-rules
           :rules="[(val) => (val && val.length > 0) || '请输入手机号']">
           <template v-slot:prepend>
             <!-- <span class="inter-bold register-sms">+86</span> -->
@@ -75,12 +75,12 @@ export default defineComponent({
     };
 
     const sendSmsCode = async () => {
-      if (!registerStore.form.phone) {
+      if (!registerStore.form.mobile) {
         errorNotify('请输入手机号码');
         return;
       }
 
-      await sendCode(registerStore.form.phone)
+      await sendCode(registerStore.form.mobile)
     }
 
     return {

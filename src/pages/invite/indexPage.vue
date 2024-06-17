@@ -14,7 +14,8 @@
         <div class="mb-20 text-28">Bind referral code</div>
         <div class="inp-container">
           <div class="inp-comp-wrap inv-inp" data-same="inviteForm">
-            <div class="w-full relative"><input type="text" placeholder="Please enter referral code" class="inp"><!---->
+            <div class="w-full relative">
+              <input v-model="inviteCode" type="text" placeholder="Please enter referral code" class="inp" />
             </div>
             <div class="form-inp-tips text-red absolute text-22" style="display: none;">Cannot be
               empty</div>
@@ -36,7 +37,7 @@
           </div>
         </button> -->
         <div class="btn">
-          <q-btn label="Confirm" color="primary" />
+          <q-btn label="Confirm" color="primary" :loading="store.loading" @click="() => bindUserCode(inviteCode)" />
         </div>
 
       </section>
@@ -52,10 +53,13 @@
 </template>
 
 <script lang="ts" setup>
+import { ref } from 'vue'
 import QrcodeVue from 'qrcode.vue';
 import { useUser } from 'src/hook'
 
-const { userInfo } = useUser();
+const { userInfo, store, bindUserCode } = useUser();
+const inviteCode = ref('')
+
 </script>
 
 <style lang="scss">

@@ -12,7 +12,7 @@
 
         <div class="kyc-content-item">
           <h2>{{ $t("kyc_id_number") }}</h2>
-          <q-input :placeholder="$t('key_id_number_placeholder')" v-model="store.useAuth.idNumber" outlined lazy-rules
+          <q-input :placeholder="$t('key_id_number_placeholder')" v-model="store.useAuth.code" outlined lazy-rules
             :rules="[(val) => (val && val.length > 0) || $t('key_id_number_placeholder')]" />
         </div>
 
@@ -76,7 +76,7 @@ const uploadSuccess3 = (data: any) => {
 }
 
 const isDisabled = computed(() => {
-  if (!store.useAuth.idNumber || !store.useAuth.name || !store.useAuth.image1 || !store.useAuth.image2 || !store.useAuth.image3) {
+  if (!store.useAuth.code || !store.useAuth.name || !store.useAuth.image1 || !store.useAuth.image2 || !store.useAuth.image3) {
     return true
   }
 

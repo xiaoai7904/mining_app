@@ -67,8 +67,10 @@ export function useRegister() {
       await RegisterRequest({
         ...registerStore.form,
         ...{
-          mobile: '84' + registerStore.form.mobile,
-          userName: '84' + registerStore.form.mobile,
+          mobile:
+            registerStore.form.areacode.replace('+', '') +
+            registerStore.form.mobile,
+          // userName: '84' + registerStore.form.mobile,
         },
       });
       successNotify(t('register_success'));
@@ -82,7 +84,9 @@ export function useRegister() {
       registerStore.sendCodeLoading = true;
       await SendCodeRequest(
         Object.assign({
-          mobile: '84' + (mobile || registerStore.form.mobile),
+          mobile:
+            registerStore.form.areacode.replace('+', '') +
+            (mobile || registerStore.form.mobile),
         })
       );
 

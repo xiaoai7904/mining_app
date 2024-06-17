@@ -17,3 +17,5 @@ export * from './useInAppBrowser.hook';
 export * from './useRecord.hook';
 export * from './useHome.hook';
 export * from './useInfoMessage.hook';
+export * from './useCommon.hook';
+export * from './useMining.hook';

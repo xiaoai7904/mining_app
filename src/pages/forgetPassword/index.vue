@@ -9,9 +9,15 @@
                         <h2>手机号</h2>
                         <q-input placeholder="请输入手机号" v-model="store.restPessword.mobile" outlined :maxlength="11"
                             lazy-rules :rules="[(val) => (val && val.length > 0) || '请输入手机号']">
-                            <template v-slot:prepend>
+                            <!-- <template v-slot:prepend>
                                 <span class="inter-bold register-sms">+86</span>
                                 <span class="line"></span>
+                            </template> -->
+                            <template v-slot:prepend>
+                                <!-- <span class="inter-bold register-sms">+86</span> -->
+                                <q-select class="area-code" behavior="menu" v-model="store.restPessword.areacode"
+                                    :options="arealist" transition-show="scale" transition-hide="scale"
+                                    style="width: 40px" />
                             </template>
                         </q-input>
                     </div>
@@ -49,6 +55,14 @@ import { useRegister, useCountDown, useNotify, useUser } from 'src/hook'
 export default defineComponent({
     components: { MainHeader },
     setup() {
+        const arealist = [
+            '+84',
+            '+1',
+            '+86',
+            '+12',
+            '+91',
+        ];
+
         const { count, start } = useCountDown();
         const { errorNotify } = useNotify()
         const { store, reseteUserPassword } = useUser()
@@ -67,7 +81,7 @@ export default defineComponent({
             start(60);
         }
 
-        return { store, count, start, sendSmsCode, onSubmit }
+        return { arealist, store, count, start, sendSmsCode, onSubmit }
     }
 })
 </script>

@@ -7,8 +7,9 @@ import {
   AddIdentityRequest,
   GetBalanceRequest,
   getUserInfoRequest,
+  UpdateUserRequest,
 } from 'src/common';
-import { useLocalStorage } from 'src/hook';
+import { useLocalStorage, useCustomRouter } from 'src/hook';
 import { showToast } from 'vant';
 
 const userStore = reactive({
@@ -20,6 +21,7 @@ const userStore = reactive({
  */
 export function useUser() {
   const { t } = useI18n();
+  const router = useCustomRouter();
   const { localStore } = useLocalStorage();
   const isLogin = computed(() => !!localStore.get(XA_TOKEN));
   const userInfo = computed(() => userStore.userInfo);
@@ -35,8 +37,8 @@ export function useUser() {
 
     useAuth: {
       name: '',
-      idNumber: '',
-      country: '',
+      code: '',
+      // country: '',
       image1: '',
       image2: '',
       image3: '',
@@ -47,7 +49,10 @@ export function useUser() {
       password2: '',
       mobile: '',
       code: '',
+      areacode: '+84',
     },
+
+    userBalanceList: [] as any,
   });
 
   /**
@@ -59,7 +64,7 @@ export function useUser() {
       store.loading = true;
       const { data } = await getUserInfoRequest<any, any>();
       userStore.userInfo = data;
-      await getUserBalance();
+      // await getUserBalance();
     } catch (error) {
     } finally {
       store.loading = false;
@@ -74,7 +79,9 @@ export function useUser() {
       if (!isLogin.value) return;
       store.loading = true;
       const { data } = await GetBalanceRequest<any, any>();
-      userStore.userInfo.balance = data.balance;
+      console.log(data);
+      // userStore.userInfo.balance = data.balance;
+      store.userBalanceList = data.list;
     } catch (error) {
     } finally {
       setTimeout(() => {
@@ -94,6 +101,13 @@ export function useUser() {
         newPassword: store.newPassword,
       });
       showToast(t('success'));
+      router.back();
+
+      setTimeout(() => {
+        store.password = '';
+        store.newPassword = '';
+      }, 300);
+
       return Promise.resolve();
     } catch (error) {
       return Promise.reject();
@@ -112,7 +126,7 @@ export function useUser() {
         ...store.restPessword,
         ...{ mobile: '84' + store.restPessword.mobile },
       });
-      showToast(t('common.updateSuccess'));
+      showToast(t('success'));
       return Promise.resolve();
     } catch (error) {
       return Promise.reject();
@@ -136,6 +150,26 @@ export function useUser() {
     }
   };
 
+  /**
+   *绑定推广码
+   */
+  const bindUserCode = async (inviteCode: string) => {
+    try {
+      if (!inviteCode) {
+        showToast(t('user_invite_code_empty'));
+        return;
+      }
+
+      store.loading = true;
+      await UpdateUserRequest({ inviteCode });
+      return Promise.resolve();
+    } catch (error) {
+      return Promise.reject();
+    } finally {
+      store.loading = false;
+    }
+  };
+
   return {
     userStore,
     isLogin,
@@ -146,5 +180,6 @@ export function useUser() {
     updateUserPassword,
     userAuthentication,
     reseteUserPassword,
+    bindUserCode,
   };
 }

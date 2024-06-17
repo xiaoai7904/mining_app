@@ -202,6 +202,9 @@ body {
   padding-left: 29px;
   padding-right: 29px;
 }
+.border-radius-50 {
+  border-radius: 25px;
+}
 .font-bold {
   font-weight: 700;
 }
@@ -244,19 +247,21 @@ body {
         border-width: 2px;
         border-right-color: transparent;
         border-left-color: transparent;
-        -webkit-animation: ball-clip-rotate-pulse-rotate1s
+        -webkit-animation: ball-clip-rotate-pulse-rotate 1s
           cubic-bezier(0.09, 0.57, 0.49, 0.9) infinite;
-        -moz-animation: ball-clip-rotate-pulse-rotate1s
+        -moz-animation: ball-clip-rotate-pulse-rotate 1s
           cubic-bezier(0.09, 0.57, 0.49, 0.9) infinite;
-        -o-animation: ball-clip-rotate-pulse-rotate1s
+        -o-animation: ball-clip-rotate-pulse-rotate 1s
           cubic-bezier(0.09, 0.57, 0.49, 0.9) infinite;
-        animation: ball-clip-rotate-pulse-rotate1s
+        animation: ball-clip-rotate-pulse-rotate 1s
           cubic-bezier(0.09, 0.57, 0.49, 0.9) infinite;
       }
 
       &:last-child {
         width: calc(30px / 2);
         height: calc(30px / 2);
+        position: absolute;
+        background-color: #e4e6eb;
         -webkit-animation: ball-clip-rotate-pulse-scale 1s
           cubic-bezier(0.09, 0.57, 0.49, 0.9) infinite;
         -moz-animation: ball-clip-rotate-pulse-scale 1s
