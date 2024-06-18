@@ -61,7 +61,7 @@ export function SendCodeRequest<T, R>(params = {} as T) {
  * 获取是否身份验证
  */
 export function GetIdentityStatusRequest<T, R>(params = {} as T) {
-  return api.get<T, R>('/api/v1/home/getIdentity', { params });
+  return api.get<T, R>('/api/v1/user/getIdentity', { params });
 }
 
 /**

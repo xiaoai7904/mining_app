@@ -9,24 +9,24 @@
           <div class="flex-between">
             <div class="text-28">Official website</div>
             <div class="flex-center">
-              <div class="text-link text-24">www.cuckooger.com</div><img
-                src="https://h5.cuckooger.com/assets/icon-arrow-996d073d.svg" alt="" class="icon-arrow" />
+              <div class="text-link text-24">www.cuckooger.com</div><img src="~assets/icons/arrow.svg" alt=""
+                class="icon-arrow" />
             </div>
           </div>
 
-          <div class="flex-between">
+          <div class="flex-between" @click="gotoLink('twitter')">
             <div class="text-28">Twitter</div>
             <div class="flex-center">
               <div class="text-link text-24">@cuckooger</div>
-              <img src="https://h5.cuckooger.com/assets/icon-arrow-996d073d.svg" alt="" class="icon-arrow" />
+              <img src="~assets/icons/arrow.svg" alt="" class="icon-arrow" />
             </div>
           </div>
 
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between" @click="gotoLink('telegram')">
             <div class="text-28">Telegram</div>
             <div class="flex-center">
-              <div class="text-link text-24">@cuckooger</div><img
-                src="https://h5.cuckooger.com/assets/icon-arrow-996d073d.svg" alt="" class="icon-arrow" />
+              <div class="text-link text-24">@cuckooger</div><img src="~assets/icons/arrow.svg" alt=""
+                class="icon-arrow" />
             </div>
           </div>
         </section>
@@ -36,8 +36,24 @@
 </template>
 
 <script lang="ts" setup>
+import { useCommon } from 'src/hook'
 import MainHeader from 'src/layouts/Header/MainHeader.vue';
+import { onBeforeMount } from 'vue';
 
+const { commonStroe, getThreePartyConfig } = useCommon();
+
+const gotoLink = (code: string) => {
+  if (commonStroe.threePartyConfigList.length) {
+    const current = commonStroe.threePartyConfigList.find((item: any) => item.code === code)
+    if (current) {
+      window.open(current.mark)
+    }
+  }
+}
+
+onBeforeMount(() => {
+  getThreePartyConfig();
+})
 
 </script>
 

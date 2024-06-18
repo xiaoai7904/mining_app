@@ -3,6 +3,7 @@ import Observer from './observer/Observer';
 import api from '../boot/axios';
 export * from './request';
 export * from './types';
+export * from './utils/Utils';
 
 export { Utils, Observer, api };
 export enum RouterNameEnum {

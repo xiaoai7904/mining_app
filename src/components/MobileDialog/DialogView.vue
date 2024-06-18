@@ -128,6 +128,12 @@ export default defineComponent({
     font-size: 16px;
     font-family: inter-bold;
     flex: 1;
+
+    &:first-child {
+      border: 1px solid;
+      border-radius: 50px;
+      margin-right: 10px;
+    }
   }
 
 

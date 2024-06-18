@@ -97,7 +97,9 @@ const submit = async () => {
 
 <style lang="scss" scoped>
 .kyc {
+
   &-content {
+    min-height: 100vh;
     background-color: #fff;
     padding: 30px 15px 0 15px;
 

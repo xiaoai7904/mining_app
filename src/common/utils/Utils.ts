@@ -1,6 +1,9 @@
 import MD5 from 'js-md5';
 import dayjs from 'dayjs';
 import Big from 'big.js';
+
+export { dayjs };
+
 export default class Utils {
   static throttle = (fn: (...arg: any[]) => void, ms: number) => {
     let startTime = 0;
