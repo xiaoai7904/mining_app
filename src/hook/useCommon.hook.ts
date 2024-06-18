@@ -1,12 +1,22 @@
-import { reactive } from 'vue';
-import { ThreePartyConfigRequest } from 'src/common';
+import { reactive, computed } from 'vue';
+import { ThreePartyConfigRequest, GetCurrencyRateRequest } from 'src/common';
 
 const commonStroe = reactive({
   commonLoading: false,
   threePartyConfigList: [] as any,
+  currencyRateList: [] as any,
 });
 
 export function useCommon() {
+  const rateMap = computed(() => {
+    const rate: any = {};
+    commonStroe.currencyRateList.forEach((item: any) => {
+      rate[item.currency] = item.rate;
+    });
+
+    return rate;
+  });
+
   const getThreePartyConfig = async () => {
     try {
       if (commonStroe.threePartyConfigList.length) return;
@@ -19,5 +29,17 @@ export function useCommon() {
     }
   };
 
-  return { commonStroe, getThreePartyConfig };
+  const getCurrencyRate = async () => {
+    try {
+      if (commonStroe.currencyRateList.length) return;
+      commonStroe.commonLoading = true;
+      const { data } = await GetCurrencyRateRequest<any, any>();
+      commonStroe.currencyRateList = data.list;
+    } catch (error) {
+    } finally {
+      commonStroe.commonLoading = false;
+    }
+  };
+
+  return { commonStroe, rateMap, getThreePartyConfig, getCurrencyRate };
 }

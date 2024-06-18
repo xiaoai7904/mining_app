@@ -153,6 +153,15 @@ export function StopMiningRequest<T, R>(params = {} as T) {
 }
 
 /**
+ * 获取汇率
+ * @param params {}
+ * @returns Promise<any>
+ */
+export function GetCurrencyRateRequest<T, R>(params = {} as T) {
+  return api.get<T, R>('/api/v1/currency/rate', { params });
+}
+
+/**
  * app版本号
  * @param params {}
  * @returns Promise<any>

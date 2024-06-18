@@ -1,7 +1,7 @@
 <template>
   <div class="money">
     <div class="wallet-wrap px-32 pt-80">
-      <div class="text-72">$52.2</div>
+      <div class="text-72">${{ totalAmount }}</div>
       <div class="mt-121 flex-around">
         <!-- <div class="flex-center flex-col"><img
             src="data:image/png;base64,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"
@@ -45,7 +45,7 @@
           </div>
           <div class="text-right">
             <div>{{ item.balance }}</div>
-            <div class="text-gray mt-8">$ 0</div>
+            <div class="text-gray mt-8">$ {{ getUAmount(item) }}</div>
           </div>
         </div>
         <!-- <div class="coin-info-wrap mt-70">
@@ -70,11 +70,27 @@
 </template>
 
 <script lang="ts" setup>
-import { useUser } from 'src/hook'
+import { useUser, useCommon } from 'src/hook'
+import { Utils } from 'src/common'
 import { onBeforeMount } from 'vue';
 import { Icon } from '@iconify/vue';
+import { computed } from 'vue';
 
 const { store, getUserBalance } = useUser();
+const { commonStroe, rateMap } = useCommon();
+
+const totalAmount = computed(() => {
+  let total = 0
+  commonStroe.currencyRateList.forEach((item: any) => {
+    total += Utils.mathTimes(item.balance || 0, rateMap.value[item.currency])
+  })
+
+  return total;
+})
+
+const getUAmount = (data: any) => {
+  return Utils.mathTimes(data.balance || 0, rateMap.value?.[data.currency] ?? 1)
+}
 
 onBeforeMount(() => {
   getUserBalance()
