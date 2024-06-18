@@ -61,7 +61,7 @@ export function SendCodeRequest<T, R>(params = {} as T) {
  * 获取是否身份验证
  */
 export function GetIdentityStatusRequest<T, R>(params = {} as T) {
-  return api.get<T, R>('/api/v1/home/getIdentityStatus', { params });
+  return api.get<T, R>('/api/v1/home/getIdentity', { params });
 }
 
 /**
@@ -123,6 +123,15 @@ export function ThreePartyConfigRequest<T, R>(params = {} as T) {
  */
 export function GetMiningInfoRequest<T, R>(params = {} as T) {
   return api.post<T, R>('/api/v1/user/getMining', params);
+}
+
+/**
+ * 挖矿明细
+ * @param params {}
+ * @returns
+ */
+export function GetMiningListRequest<T, R>(params = {} as T) {
+  return api.post<T, R>('/api/v1/walletLog/miningList', params);
 }
 
 /**

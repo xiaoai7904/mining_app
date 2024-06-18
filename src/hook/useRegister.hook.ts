@@ -39,7 +39,7 @@ export function useRegister() {
     check: false,
     checkError: false,
     codeCountEnd: true,
-    identityStatus: false,
+    identityStatus: 0,
     sendCodeLoading: false,
   });
   const { t } = useI18n();
@@ -104,7 +104,7 @@ export function useRegister() {
   const getIdentityStatus = async () => {
     try {
       const { data } = await GetIdentityStatusRequest<any, any>();
-      registerStore.identityStatus = +data.data === 1;
+      registerStore.identityStatus = data.status;
     } finally {
     }
   };
