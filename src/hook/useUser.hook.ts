@@ -45,6 +45,7 @@ export function useUser() {
     },
 
     restPessword: {
+      email: '',
       password: '',
       password2: '',
       mobile: '',

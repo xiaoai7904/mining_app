@@ -1,67 +1,48 @@
-import { showLoadingToast, showSuccessToast } from 'vant';
-import type { MyFocusItemType } from 'src/common';
 import { reactive } from 'vue';
-import { useNotify } from 'src/hook';
+import { MyTeamRequest } from 'src/common';
 
 export function useRecord() {
-  const { showComfirmDialog } = useNotify();
-  const privateRecordStore = reactive({
+  const teamStore = reactive({
     loading: false,
-    followOrder: {
-      pageNum: 1,
-      total: 10,
-      pageSize: 1,
-      pages: 0,
-      list: [] as any[],
-      isLoadEnd: false,
-      beginTime: '',
-      endTime: '',
-      details: {} as any,
-    },
+    pageNum: 1,
+    total: 10,
+    pageSize: 1,
+    pages: 0,
+    list: [] as any[],
+    isLoadEnd: false,
   });
 
-  // /**
-  //  * 跟单列表
-  //  * @param params {}
-  //  */
-  // const getFollowOrderList = async (params = {}) => {
-  //   try {
-  //     privateRecordStore.loading = true;
-  //     const data = await FollowOrderListRequest<any, any>(
-  //       Object.assign(
-  //         {
-  //           pageNum: privateRecordStore.followOrder.pageNum,
-  //           ...params,
-  //         },
-  //         privateRecordStore.followOrder.beginTime
-  //           ? {
-  //               beginTime: privateRecordStore.followOrder.beginTime,
-  //               endTime: privateRecordStore.followOrder.endTime,
-  //             }
-  //           : {}
-  //       )
-  //     );
+  /**
+   * 团队列表
+   * @param params {}
+   */
+  const getTeamList = async (params = {}) => {
+    try {
+      teamStore.loading = true;
+      const data = await MyTeamRequest<any, any>(
+        Object.assign({
+          pageNum: teamStore.pageNum,
+          ...params,
+        })
+      );
 
-  //     if (privateRecordStore.followOrder.pageNum === 1) {
-  //       privateRecordStore.followOrder.list = [...data.records];
-  //     } else {
-  //       privateRecordStore.followOrder.list = [
-  //         ...privateRecordStore.followOrder.list,
-  //         ...data.records,
-  //       ];
-  //     }
+      if (teamStore.pageNum === 1) {
+        teamStore.list = [...data.records];
+      } else {
+        teamStore.list = [...teamStore.list, ...data.records];
+      }
 
-  //     privateRecordStore.followOrder.total = data.total;
-  //     privateRecordStore.followOrder.isLoadEnd =
-  //       privateRecordStore.followOrder.list.length >= data.total;
-  //     privateRecordStore.followOrder.pageSize = data.pageSize;
-  //     privateRecordStore.followOrder.pages = data.pages;
-  //   } finally {
-  //     privateRecordStore.loading = false;
-  //   }
-  // };
+      teamStore.total = data.total;
+      teamStore.isLoadEnd = teamStore.list.length >= data.total;
+      teamStore.pageSize = data.pageSize;
+      teamStore.pages = data.pages;
+    } finally {
+      teamStore.loading = false;
+    }
+  };
 
   return {
-    privateRecordStore,
+    teamStore,
+    getTeamList,
   };
 }

@@ -1,44 +1,38 @@
 <template>
   <div class="team">
-    <MainHeader title="My team" />
+    <MainHeader :title="$t('user_team')" />
     <div class="team-content">
-      <TableView :header="tableHeader" :pageInfo="store.pageInfo" :getApi="() => { }"></TableView>
+      <TableView :header="tableHeader" :pageInfo="teamStore" :getApi="getTeamList"></TableView>
     </div>
   </div>
 </template>
 
 <script lang="ts" setup>
-import { reactive } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { useRecord } from 'src/hook'
 import MainHeader from 'src/layouts/Header/MainHeader.vue';
 import TableView from 'src/components/Table/Table.vue';
 
-const store = reactive({
-  pageInfo: {
-    list: [{ username: 1, up: '111', xj_count: '1111' }, { username: 1, up: '111', xj_count: '1111' }] as any[],
-    page: 1,
-    limit: 20,
-    pages: 1,
-    total: 2,
-  },
-});
+const { t } = useI18n()
+const { teamStore, getTeamList } = useRecord()
+
 const tableHeader = [
   {
-    name: 'level',
-    key: 'username',
+    name: t('user_team_level'),
+    key: 'level',
     width: '33.33%'
   },
   {
-    name: 'Subset',
-    key: 'up',
+    name: t('user_team_subNum'),
+    key: 'subNum',
     width: '33.33%'
   },
   {
-    name: 'KYC',
-    key: 'xj_count',
+    name: t('user_team_kycNum'),
+    key: 'kycNum',
     width: '33.33%'
   }
 ];
-
 </script>
 
 <style scoped lang="scss">

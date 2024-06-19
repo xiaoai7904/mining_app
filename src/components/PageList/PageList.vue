@@ -1,9 +1,9 @@
 <template>
-  <van-pull-refresh v-model="state.refreshLoading" @Refresh="refreshList" loosingText="释放即可刷新" pullingText="松开刷新..."
-    loadingText="加载中">
+  <van-pull-refresh v-model="state.refreshLoading" @Refresh="refreshList" :loosingText="$t('loosing_refresh')"
+    :pullingText="$t('pull_refresh')" :loadingText="$t('loading')">
     <div :style="contentStyle">
-      <van-list v-if="!isEmpty" finished-text="- 已加载全部内容 -" :finished="state.finished" :immediate-check="false"
-        :offset="200" v-model:loading="state.httpLoading" @load="onLoadList" loadingText="正在加载中...">
+      <van-list v-if="!isEmpty" finished-text="" :finished="state.finished" :immediate-check="false" :offset="200"
+        v-model:loading="state.httpLoading" @load="onLoadList" :loadingText="$t('loading')">
         <slot :list="list"></slot>
       </van-list>
       <div v-if="isEmpty && !state.httpLoading" class="empty-image flex-center">

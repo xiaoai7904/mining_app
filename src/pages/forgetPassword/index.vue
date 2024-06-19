@@ -6,21 +6,23 @@
             <div>
                 <q-form ref="myForm" @submit="onSubmit" class="q-gutter-y-md column">
                     <div class="forget-password-content-item">
+                        <h2>邮箱</h2>
+                        <q-input rounded outlined placeholder="请输入邮箱账号" v-model="store.restPessword.email"
+                            :maxlength="11" lazy-rules :rules="[(val) => (val && val.length > 0) || '请输入邮箱账号']">
+                        </q-input>
+                    </div>
+
+                    <!-- <div class="forget-password-content-item">
                         <h2>手机号</h2>
                         <q-input placeholder="请输入手机号" v-model="store.restPessword.mobile" outlined :maxlength="11"
                             lazy-rules :rules="[(val) => (val && val.length > 0) || '请输入手机号']">
-                            <!-- <template v-slot:prepend>
-                                <span class="inter-bold register-sms">+86</span>
-                                <span class="line"></span>
-                            </template> -->
                             <template v-slot:prepend>
-                                <!-- <span class="inter-bold register-sms">+86</span> -->
                                 <q-select class="area-code" behavior="menu" v-model="store.restPessword.areacode"
                                     :options="arealist" transition-show="scale" transition-hide="scale"
                                     style="width: 40px" />
                             </template>
-                        </q-input>
-                    </div>
+</q-input>
+</div> -->
 
                     <div class="forget-password-content-item">
                         <h2>验证码</h2>

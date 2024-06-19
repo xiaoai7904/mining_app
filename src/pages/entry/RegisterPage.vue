@@ -7,15 +7,21 @@
           :rules="[(val) => (val && val.length > 0) || '请输入用户名']" />
       </div>
 
-      <div class="register-item">
+      <!-- <div class="register-item">
         <h2>手机号</h2>
         <q-input rounded outlined placeholder="请输入手机号" v-model="registerStore.form.mobile" :maxlength="11" lazy-rules
           :rules="[(val) => (val && val.length > 0) || '请输入手机号']">
           <template v-slot:prepend>
-            <!-- <span class="inter-bold register-sms">+86</span> -->
             <q-select class="area-code" behavior="menu" v-model="registerStore.form.areacode" :options="arealist"
               transition-show="scale" transition-hide="scale" style="width: 40px" />
           </template>
+</q-input>
+</div> -->
+
+      <div class="register-item">
+        <h2>邮箱</h2>
+        <q-input rounded outlined placeholder="请输入邮箱账号" v-model="registerStore.form.email" :maxlength="11" lazy-rules
+          :rules="[(val) => (val && val.length > 0) || '请输入邮箱账号']">
         </q-input>
       </div>
 
@@ -24,9 +30,10 @@
         <q-input rounded outlined placeholder="验证码" v-model="registerStore.form.code" :maxlength="6" lazy-rules
           :rules="[(val) => (val && val.length > 0) || '请输入验证码']">
           <template v-slot:append>
-            <div :class="{ send: true, disbale: !registerStore.codeCountEnd }" @click.stop="sendSmsCode">
+            <!-- <div :class="{ send: true, disbale: !registerStore.codeCountEnd }" @click.stop="sendSmsCode">
               {{ registerStore.codeCountEnd ? '发送验证码' : countDown.current.value.seconds + ' s' }}
-            </div>
+            </div> -->
+            <img src="/api/v1/get" alt="">
           </template>
         </q-input>
       </div>

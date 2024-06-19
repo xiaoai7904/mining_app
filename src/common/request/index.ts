@@ -162,6 +162,15 @@ export function GetCurrencyRateRequest<T, R>(params = {} as T) {
 }
 
 /**
+ * 我的团队
+ * @param params {}
+ * @returns
+ */
+export function MyTeamRequest<T, R>(params = {} as T) {
+  return api.post<T, R>('/api/v1/user/getMyTeam', params);
+}
+
+/**
  * app版本号
  * @param params {}
  * @returns Promise<any>

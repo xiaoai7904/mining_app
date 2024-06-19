@@ -7,7 +7,7 @@
         <div class="text-40 text-center mb-140 title">Cuckoo</div>
         <section class="about-us-content">
           <div class="flex-between">
-            <div class="text-28">Official website</div>
+            <div class="text-28">{{ $t('about_official_website') }}</div>
             <div class="flex-center">
               <div class="text-link text-24">www.cuckooger.com</div><img src="~assets/icons/arrow.svg" alt=""
                 class="icon-arrow" />
