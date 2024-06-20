@@ -62,4 +62,8 @@ export default {
   invite_tips1:
     'Apabila anda menjemput 1 pengguna KYC sebenar, masa perlombongan anda akan dipercepatkan sebanyak 10 minit.',
   invite_tips2: 'Mekanisme ganjaran perlombongan:',
+  pool_type_120: 'Daftar percuma',
+  pool_type_121: 'Hantar',
+  pool_type_122: 'Pertukaran',
+  pool_type_124: 'Perlombongan',
 };

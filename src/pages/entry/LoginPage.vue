@@ -9,39 +9,21 @@
 </q-input> -->
       <div class="login-item">
         <h2>{{ $t('regiter_email') }}</h2>
-        <q-input
-          rounded
-          outlined
-          :placeholder="$t('register_email_tips')"
-          v-model="loginStore.form.userName"
-          lazy-rules
+        <q-input rounded outlined :placeholder="$t('register_email_tips')" v-model="loginStore.form.userName" lazy-rules
           :rules="[
-            (val) => (val && val.length > 0) || $t('register_email_tips'),
-          ]"
-        />
+      (val) => (val && val.length > 0) || $t('register_email_tips'),
+    ]" />
       </div>
 
       <div class="login-item">
         <h2>{{ $t('regiter_password') }}</h2>
-        <q-input
-          rounded
-          outlined
-          type="password"
-          :placeholder="$t('regiter_password_tips')"
-          v-model="loginStore.form.password"
-          lazy-rules
-          :rules="[
-            (val) => (val && val.length > 0) || $t('regiter_password_tips'),
-          ]"
-        />
-        <div class="forget inter-regular">{{ $t('forget_password') }}?</div>
+        <q-input rounded outlined type="password" :placeholder="$t('regiter_password_tips')"
+          v-model="loginStore.form.password" lazy-rules :rules="[
+      (val) => (val && val.length > 0) || $t('regiter_password_tips'),
+    ]" />
+        <!-- <div class="forget inter-regular">{{ $t('forget_password') }}?</div> -->
       </div>
-      <q-btn
-        :label="$t('login')"
-        type="submit"
-        color="primary"
-        :loading="loginStore.loading"
-      />
+      <q-btn :label="$t('login')" type="submit" color="primary" :loading="loginStore.loading" />
     </q-form>
   </div>
 </template>
@@ -101,7 +83,7 @@ export default defineComponent({
   }
 
   &-item {
-    > h2 {
+    >h2 {
       font-family: inter-medium;
       margin-bottom: 8px;
       color: #333;
@@ -136,7 +118,7 @@ export default defineComponent({
       color: #1c2a51;
       padding: 0 0 0 10px;
 
-      & > span {
+      &>span {
         width: 44px;
         font-size: 18px;
         font-family: inter-bold;

@@ -62,4 +62,8 @@ export default {
   invite_tips1:
     'Khi bạn mời 1 người dùng KYC thực, thời gian khai thác của bạn sẽ được tăng thêm 10 phút.',
   invite_tips2: 'Cơ chế phần thưởng khai thác:',
+  pool_type_120: 'Đăng ký miễn phí',
+  pool_type_121: 'Gửi',
+  pool_type_122: 'Trao đổi',
+  pool_type_124: 'Khai thác',
 };

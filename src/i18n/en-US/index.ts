@@ -61,4 +61,8 @@ export default {
   invite_tips1:
     'When you invite 1 real KYC user, accelerate your mining time by 10 minutes.',
   invite_tips2: 'Mining reward mechanism:',
+  pool_type_120: 'Register for free',
+  pool_type_121: 'Send',
+  pool_type_122: 'Exchange',
+  pool_type_124: 'Mining',
 };

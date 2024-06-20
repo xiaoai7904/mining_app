@@ -15,10 +15,10 @@
         <template v-slot="{ list }">
           <div v-for="(item, index) in list" :key="index" class="pool-item flex-between">
             <div>
-              <p class="title">任務獎勵</p>
-              <span class="time">2024-06-06 12:48:14</span>
+              <p class="title">{{ typeMap[item.type] }}</p>
+              <span class="time">{{ item.createdAt }}</span>
             </div>
-            <span class="amount">+10000 CK</span>
+            <span class="amount">{{ item.amount }} {{ item.currency }}</span>
           </div>
         </template>
       </PageList>
@@ -28,13 +28,24 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
+import { useI18n } from 'vue-i18n'
 import { useMining } from 'src/hook';
 import MainHeader from 'src/layouts/Header/MainHeader.vue';
 import PageList from 'src/components/PageList/PageList.vue';
 
+const { t } = useI18n();
 const pageListRef = ref<any>(null);
 
 const { miningStroe, getMiningList } = useMining();
+
+
+const typeMap: any = {
+  120: t('pool_type_120'),
+  121: t('pool_type_121'),
+  122: t('pool_type_122'),
+  124: t('pool_type_124'),
+}
+
 </script>
 
 <style lang="scss" scoped>

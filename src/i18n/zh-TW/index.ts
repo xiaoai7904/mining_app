@@ -59,4 +59,8 @@ export default {
   invite_input_placehoder: '請輸入推薦碼',
   invite_tips1: '當您邀請1位真實KYC用戶時，您的挖礦時間將加快10分鐘。',
   invite_tips2: '挖礦獎勵機制：',
+  pool_type_120: '免費註冊',
+  pool_type_121: '發送',
+  pool_type_122: '交換',
+  pool_type_124: '挖礦',
 };

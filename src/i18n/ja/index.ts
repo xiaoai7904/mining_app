@@ -61,4 +61,8 @@ export default {
   invite_tips1:
     '1人の実際のKYCユーザーを招待すると、マイニング時間が10分短縮されます。',
   invite_tips2: 'マイニング報酬メカニズム:',
+  pool_type_120: '無料で登録',
+  pool_type_121: '送信',
+  pool_type_122: '交換',
+  pool_type_124: 'マイニング',
 };

@@ -3,15 +3,17 @@
     <div class="wallet-wrap px-32 pt-80">
       <div class="text-72">${{ totalAmount }}</div>
       <div class="mt-121 flex-around">
-        <div class="flex-center flex-col"><img
+        <div class="flex-center flex-col" @click="dev">
+          <img
             src="data:image/png;base64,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"
-            alt="" class="w-52 mb-8">
-          <div class="text-32">Send</div>
+            alt="" class="w-52 mb-8" />
+          <div class="text-32">{{ $t('pool_type_121') }}</div>
         </div>
-        <div class="flex-center flex-col"><img
+        <div class="flex-center flex-col" @click="dev">
+          <img
             src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGgAAABoCAYAAAAdHLWhAAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAAAStSURBVHic7Z1bluogEEVPsu68mh6QYzAZgwOSHpn3BxQjRB4FFEntH7t9RM22igokMGEgbuqhzJ8KwM/mYYVPtPP3n73voif9+VSeTL0/QAhHxhX+nU/Bam7ZSmMlyEi5mn9Vh4+wAsBFT0uH9/bSXRADKSFWMIisboIcMarXZ4ika1Q1FzSQGB9ra1HNBA0uZkszUdUFHUyMSxNJVQXd1GPBqwA4KlVFVRF04KgJoS96+q2xYXJBRs6deruDQB5NM+XGTEo7qxwAuJp9QAZZBN3U447zpLRvkEUSiSCR44WkXSoWJHJ2KZZUJEjkxHHRU/Z+zi4SRE48Zl9lkSXIGasR4lC5kkpT3ILj9xRQktwmFR0HmVJy/fY84YlKPU6iKrMXSCSl8Bs7EEh5oLpAJKUQJYmsq0fSXTJRP2bSvjiRlERUe1RruGGBpLtYdlPdbgTd1GPJqd8lkpLY/SEHBTlRkHWQJZKiUXsH/v8SNnJPPci66Gm5qQeQnu6anz2zpXFX1hXvpyk/8UZQoA1pGUnkA18pdOhnDEZRKMWFfvGHl9SxE9i7zz8EReyUw0rq3EPvjSJfBG0v6wht7FCSmAyffESRT5CK3NhhJDGRA3ii6E1Qxk4YXhIjOZa3KNpGUM7R/7CSGMr54Cmo8IsPJ4mxnLc0R9lZOowkxnIsz0w2++4sYBhJozAD5CeBsJdkuqx06usa8kxzNoJUhTcQSQSQDthtEEllXIGXoJjegxxEUj4KqJfi3t5IJOUzNbzgKutE8szh86zxJIbl9++Mdh9IIimDmkWCD5GUhmotCBBJKfzMqFfB7SGSIukRQRaRFEFPQYBI+krLKi6ESArTpUjwIZICcBEEiCQvnAQBIumDueWbRSKSXmhuEWQRSQauggCRBIC3IEAkYcZrRnaunFnSH8ciwcdpJXFPcS5nlKQnALipx4Nwo7U5zcjsRU/TSBFkOVUkWUEkG2vIGSRp4CVoxKuxs6pPI0knvqyHpD9grCLBpegq8Mwd11qSBpyZRhiechSC7BL9zO/cpHCw02iOFkGk8ycwjqRnkzP77mRKlcktGEsCsJlMiXGaqz7zCKd0584SPEKKazItDKNIestkW0Hc0lzTOXs4SNp+33nzoPa9qBNdJlTqLOkjQHwpjkMUdZ3tikMkWbwzLjIuFkYgu3DwdQKHBCmcex2gUsgygLeKY9YWjQjZFAF7ZTaHtmhkSCQFBUkUkVAs6duBqkRROUWSdgWZKBJJ5WRLiprYXMpuMpKru9i+OIkiGpIjKXppADk2IiV6eZro3mxpj8hYY+UAGYtrSHtURHIblLX6iUjKIuuEy+zlaURSGrlrqZauAjnSKcO9KFqNuHQVyAnSHbRH36WiLZLuvJAstk5y0oj5IFKCvyCRA8gqkDVYqeQAFRYZzLwO5yhE9xDEUmUVSOB07RJZSttS7cTFE7VLpCltS7UIcjlo2tNI7FfLoYkg4FCSNBqIsTQTZBlYlEZDMZbmgizOwBV3WRodxFi6CbKYgUAFfqI0OoqxdBfk0jmqtLntLsWFlSAXJ7KAOsK0uV2B54gxO9gK8rGR5s73rbbPhb+XnbUMH/8BULc+0I4tMYQAAAAASUVORK5CYII="
-            alt="" class="w-52 mb-8">
-          <div class="text-32">Exchange</div>
+            alt="" class="w-52 mb-8" />
+          <div class="text-32">{{ $t('pool_type_122') }}</div>
         </div>
       </div>
       <section class="wallet-content">
@@ -70,15 +72,18 @@
 </template>
 
 <script lang="ts" setup>
-import { useUser, useCommon } from 'src/hook'
+import { useI18n } from 'vue-i18n'
+import { useUser, useCommon, useNotify } from 'src/hook'
 import { Utils } from 'src/common'
 import { onBeforeMount } from 'vue';
 import { Icon } from '@iconify/vue';
 import { computed } from 'vue';
 
+const { t } = useI18n()
+
 const { store, getUserBalance } = useUser();
 const { commonStroe, rateMap } = useCommon();
-
+const { showComfirmDialog } = useNotify()
 const totalAmount = computed(() => {
   let total = 0
   commonStroe.currencyRateList.forEach((item: any) => {
@@ -90,6 +95,13 @@ const totalAmount = computed(() => {
 
 const getUAmount = (data: any) => {
   return Utils.mathTimes(data.balance || 0, rateMap.value?.[data.currency] ?? 1)
+}
+
+const dev = () => {
+  showComfirmDialog({
+    title: t('INFO'),
+    content: 'Under development...',
+  });
 }
 
 onBeforeMount(() => {

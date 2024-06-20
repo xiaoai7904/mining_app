@@ -1,34 +1,21 @@
 <template>
   <div class="home">
-    <van-pull-refresh
-      v-model="state.refreshLoading"
-      @Refresh="refreshList"
-      loosingText="释放即可刷新"
-      pullingText="松开刷新..."
-      loadingText="加载中"
-    >
+    <van-pull-refresh v-model="state.refreshLoading" @Refresh="refreshList" loosingText="释放即可刷新" pullingText="松开刷新..."
+      loadingText="加载中">
       <div class="home-message">
         <van-notice-bar scrollable :text="hotText" />
       </div>
       <div class="home-record flex-end" @click="gotoPoolDetails">
         <img
           src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAAAKlSURBVHic7Z3dcdwwDITXmfRlupRUYqSTdCK7k3TiPESXH88QokSQS4r7zWB055NO4K4k0MTDAUIIQeOp4ti0b18/vV+FNwDv+2vrfXID8KH4L6xCz1NsHQYza9h1Wcsw8gBniO2quEfYAIObJaxU1DNF+OPEvgJ4we9C7fKl8MvM+ez7frKnxeJlH3sXDJW32o3ZUFELSu+A58zf3wqPvzNVd0FpDcg9/2v+kbsTl/UpvQNEI2QAGRlARgaQkQFkZAAZGUBGBpCRAWRkABkZQKaXAQZ+k6RZU6UHuSRLMOf40cNa69NjNXT2TlrNGLUaOjo9DOjWtmvAMLnX1ABgzjpgJ8Y3dA1YAdWAWZEBZGQAGRlARgaQkQFkZAAZGUBGBpCRAWRkABkZQEYGkJEBZNSUj+kHNKemIWPO8aOHtdZHTflj1JS/M2rK+wyTe00NAOasA3ZifEPXgBVQDZgVGUBGBpCRAWRkABkZQEYGkJEBZGQAGRlARgaQ+cpOYBDSvn399H4YaldDR8bQbkU1jLsasKHtknYYzH6ABeQfndNUBtjJpHuYEJHTUfyITLjGgOGupsCccrEF53srA8w5h2HAGRBwr0dQLp/Ic4RTe1Wa8x09xQfyM58UfJ4iVmzKDzUWLUWQ0VLEeRL+Pq6s10l7TA17ETmhCJ9u5pABlb+UkUM1oIwNjWZJMsAn4Vj8d+ezMFZ8BCVnX9WACkrGYs5+3cWHk8SMHI3FnH1oyxarGGDO5zTx4SQzI94jZUjx4SSXWAlVcCRyLhIh1z/kDOhaiII4K/yGAS60BP+2TKS8rnBW/CFIuH7rzhrDiP/AwBelV1iIYg3YwBdnWfEfGPgiLSv+AwNfrOhIgfoUU9sHtX37jLlmQv/yE8A36MephRDr8QsL2o7BUGm9zQAAAABJRU5ErkJggg=="
-          alt=""
-        />
+          alt="" />
       </div>
 
       <div class="home-circle">
         <div class="circle-wrap">
-          <button
-            v-show="!isMining"
-            class="deposit-btn"
-            @click="startMiningEvent"
-          >
+          <button v-show="!isMining" class="deposit-btn" @click="startMiningEvent">
             Start mining
-            <div
-              v-show="miningStroe.miningLoading"
-              class="bp-load-wrapper light border-radius-50"
-            >
+            <div v-show="miningStroe.miningLoading" class="bp-load-wrapper light border-radius-50">
               <div class="bp-load-wrap light">
                 <div></div>
                 <div></div>
@@ -37,40 +24,19 @@
           </button>
           <div class="circle-content">
             <img src="~assets/bg-ring.png" alt="" class="bg-ring" />
-            <img
-              v-show="isMining"
-              src="~assets/face-ring.png"
-              alt=""
-              class="w-full transform scale-[0.75]"
-            />
+            <img v-show="isMining" src="~assets/face-ring.png" alt="" class="w-full transform scale-[0.75]" />
           </div>
 
           <div class="shadow-ring"></div>
 
           <div class="ring-wrap">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              xmlns:xlink="http://www.w3.org/1999/xlink"
-              width="207"
-              height="212.99996948242188"
-              viewBox="0 0 207 212.99996948242188"
-              fill="none"
-            >
-              <path
-                stroke="url(#linear_border_56_1_0)"
-                stroke-width="11px"
-                stroke-linecap="round"
-                d="M106.5 207C50.9954 207 6 162.005 6 106.5C6 50.9954 50.9954 6 106.5 6"
-              ></path>
+            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="207"
+              height="212.99996948242188" viewBox="0 0 207 212.99996948242188" fill="none">
+              <path stroke="url(#linear_border_56_1_0)" stroke-width="11px" stroke-linecap="round"
+                d="M106.5 207C50.9954 207 6 162.005 6 106.5C6 50.9954 50.9954 6 106.5 6"></path>
               <defs>
-                <linearGradient
-                  id="linear_border_56_1_0"
-                  x1="34.5087890625"
-                  y1="186.5080223083496"
-                  x2="53.005859375"
-                  y2="15.006790161132812"
-                  gradientUnits="userSpaceOnUse"
-                >
+                <linearGradient id="linear_border_56_1_0" x1="34.5087890625" y1="186.5080223083496" x2="53.005859375"
+                  y2="15.006790161132812" gradientUnits="userSpaceOnUse">
                   <stop offset="0" stop-color="#E359FF" stop-opacity="0"></stop>
                   <stop offset="1" stop-color="#4A5AFF"></stop>
                 </linearGradient>
@@ -89,9 +55,7 @@
             <div class="pool-info-item">
               <img
                 src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAAAMZSURBVHic7ZpZkuMgDIb/WQ7SN4n6JnMTa05mcpOek2QeYtqEsEss6eqvinJihJCEDHgBvhkKA9iPo4UC54bxs7N+8v5fAues3KWzLUF6BoABbIL2Q7KiVwB2yJy3bJh0aUjYAdycwrinOHnnLO750LnbofMlYDwaHivstKGGNkvCKHOkNQBLB4FR7oQkADeEV5Fmei+DPdCYXD/RCABD2agMBMUs+K2lqJINso3PBsBoGPJDQcctL9IFDdtfcg6wkIYSaQBYw4iZ/GpsRwD+4H4dvynZUssbgH/H8WN054y6tbt3aeaV5wAVJDMpOUe7LP2VmVPUp+3rinMpNEHpAew47/5G3LERzq309HsDawRwBmIE7i22+N5AOgf0TvkURkOJJAAGk57jeRhJY2kAgHnXIWNuBn7CUFiPK1jy4QhjbABYS5nWRsgcR1LSV9rfUozYCxCUH4tpboWNoq4YNLCvaggdHlp67Fhs8vPpeRkwFpz9fRj9smB55y325oiU9BHG3muoYIPAQj2EF3s36MI4g8DC9i8L43Hryg1tvgSM59fdjHuKMx4frAx1XOXlQgWE83MYcs6b43jFFxp1TWi2ATUQ8kuhK5NLeS6Umw7h+fOY2PIVerZfKstaBmtBeHY89dKCKmQ5IrfMvoBR/0UHReQ4oD+ld3oQUqOeM5QDciUyywSh1PlYFsCr50z9UkGodT5mZCoAXKiTlHwqpsSwkiygRF1JP+zJU0CHOjmjarLA15WqiwWSEM7GHZ2WSonztlg44Viozh/5lEwsS0SUdFhSrFGpkdVwXj0IGs67RsUukZRz1plY29wl00zKqJElZQsQ32AlA1DyXuBSINMbk6izL0gpUr9JO5898u4oh1IdSGfpnnIulwGUqZ+NHf3UKF9TCnLfClONNZ0h3B2m47/BeWm8e7IbCm2f9bF0C4THuYAQH11yfrOk09TystpKECoi51cMgHWoJAhi51cMgOsYRQKxQ3HuinUyu9gguHY2OV3zXsB2emntrAPvEH4sIX0xQt7RconIlWAC565eXUjmmxb+A8AQL8FrEtMPAAAAAElFTkSuQmCC"
-                alt=""
-                class="w-32 mr-10"
-              />
+                alt="" class="w-32 mr-10" />
               <div>
                 <div class="text-28">My miners</div>
                 <div class="text-32 font-bold">
@@ -102,9 +66,7 @@
             <div class="pool-info-item">
               <img
                 src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAAALaSURBVHic7VtLdoMwDByT3it0GR53SnKnPrIsPVhQFwnvEdd/SzaUzKoNxEiDJY1sB9g5lOti19GlkB2iaBqMX19qNF37sH2p76mdJpzFrCqL0XahKWhENdjePuAgwPWl/wRrCAAAEUal0M7/D4Ny5oy1oOuI5r+J7NMf8ISAUvjRBr7kGFYCuo26Dzq8b/R0ou/lLABwHQZ1sdxeFU/nXxK3b9Z6CXhWg2/DpSvwKDHhJsrgfsdZe0kzvC8rKKZNzG4AQTM1OKltjITgMI3O6mslggjj4YBrbPlOLmvLUgPgWjoX6HGfWqKdOiAGpYVT11ELGBNfFHYhhV14E1DbgNpgIYAIR45xaiCZAF+TIY0l6Tm2sMwAiwwVxfKZvobHhWQCDodHLzCj76m13MoOzq6ULQlaGiYpvCjRHBGWTMBT+LzMgtOJxEkwvP1o+btE9gpPyfWClH7fh+wQ0HMBgLPEypGlCdOfHY1sAkyhAGYSbM5zzDS2RU4pIyWdBxgJAPiNlXYeYCYA4DO6hPOAAAGA2fimwWdoubIsxIpUF7GNDhMJMZq9VGkV3ekxaIQkSO5Iia4HcDgv3XUWC4GM6Q9sLQS2lATZQ8BWvmIalhLqcsZbCHENtGspLG3kqpuhUpI1N7HawJEExZ0HgOeYL4nxfs/fpM0iwLQ8JXl6ZBjUZaknlEKbWxmSQ8BUq0sdotJ2prNCIXkGTNNftZY6ViyaBp9sY3ENVPLglP62c3JBztYYy9ZUxvNZnplMANfWFAdyus7Nbo9zkb5ZArjwJqC2AbXBckqMCMeS2+MAME0840Qrt76n1nE2tzaipfj7qGzITRtzfgbPYWmb8/PZ3CTTGLHoSf7YGNIkhRBA2keb+cEEEcbbTTkbJ2cZLN3v50JfNAlZL3ASoB+AXLPzM3QbfYc4nTpAL3WGcFg9fOV6F0rQJdKsBJRWdrXgk8LVyxwH9vIr2CT8Am2BgYpl4Q8tAAAAAElFTkSuQmCC"
-                alt=""
-                class="w-32 mr-10"
-              />
+                alt="" class="w-32 mr-10" />
               <div class="text-#4A4AFFFF">
                 <div class="text-28">Countdown</div>
                 <div class="text-32 font-bold ml-[-15rem]">
@@ -115,9 +77,7 @@
             <div class="pool-info-item">
               <img
                 src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAAAJpSURBVHic7ZrrjdwwDIQnSCWpJExlmU5SijeVJT/OwhnakfWiZMfRBxi3sCRyhpa4PmCBxWKxWCz+W75eLSDCAPwC8G3//LpQy1QMwB9xbfvYozFo88fLLtI2hQ35Ajy6CGrbU9x/ZBEM7yYDFGOPK4Lh3SAP4xTjjyuCMsjDOBNzbKLGoRhWEYoMlsz5pyH0N0JuzmOKoN4HKOZRzLtVEQwfZo6GCG0mkHoZSsHEfGuX7UPurY4VayyTi43rhmAJMbnX2lbzAXaud8ESInJXr/kAneI0YYnk2z5mJwI9RadytMYrwhJJ46+unMhasYbPf5iYiZ/S0o2JZCUJlcha82eNVcUvjV2MElFTbTasOcsbFyHuLccxF3rMBwx1T8YSeZVRJu67oDr3sHO2YyJnzUUvIRTBrzIfmmBJAVxQya40f6Zr2tM3r+ACE/lSRVfaNk99KgG9gidobbQ2QgyFGI9YrMg3+rid4vX0KWIpTMwbfeSSKDEtUMQ5i1U7fxixkJatGMco3Ulq3fSjEIuoFRCvrz1Gar1VaugiFsCOta09ZMOFuyBOzsJ1hI954L0PTS0AG5LHazzeHS5rhkRdAeL5HuZrNbhiKK8+xdxe8xgQr1uAFc7zEBv3oEsKUNqFH2ke0MfAxDzis0DszKnMT21+MTPfyFLmbWDOLMSc7XhL84ERTe7Irc0DZb/kaI17e/MBwrcIqXi3NB8g0qKJfDEM5099w0TzXxrXEcDPzJwXgN/75++H+5ZZ86NR03SI9E5ouThTvCdEn/GpW34kRPkPnzfcxHhrD8hh0OZe0d/FYrFYLBbX8Re1n7/fcfN2EAAAAABJRU5ErkJggg=="
-                alt=""
-                class="w-32 mr-10"
-              />
+                alt="" class="w-32 mr-10" />
               <div>
                 <div class="text-28">My output</div>
                 <div class="text-32 font-bold">
@@ -130,28 +90,18 @@
       </div>
 
       <div class="home-chart mt-106">
-        <div
-          v-for="(item, index) in commonStroe.threePartyConfigList"
-          :key="index"
-          class="community-item-wrap mt-26"
-          style="position: relative"
-          @click="openWindow(item)"
-        >
+        <div v-for="(item, index) in commonStroe.threePartyConfigList" :key="index" class="community-item-wrap mt-26"
+          style="position: relative" @click="openWindow(item)">
           <div class="flex-center">
             <img :src="iconMap[item.code]" alt="" class="w-64 mr-42" />
             <div>
               <div class="text-28">
-                <span class="font-bold">Follow</span
-                ><span>&nbsp;{{ item.code }}</span>
+                <span class="font-bold">Follow</span><span>&nbsp;{{ item.code }}</span>
               </div>
               <div class="text-24 text">Gift10000CK</div>
             </div>
           </div>
-          <img
-            src="~assets/icons/arrow.svg"
-            alt=""
-            class="w-28 transform rotate-90deg"
-          />
+          <img src="~assets/icons/arrow.svg" alt="" class="w-28 transform rotate-90deg" />
         </div>
       </div>
     </van-pull-refresh>
@@ -199,7 +149,7 @@ const time = computed(() => {
   const currentTime = Utils.getDayjs();
 
   // 根据当前时间动态计算出目标时间点：当前小时数加一，分钟和秒数置零
-  let targetTime = currentTime.add(1, 'hour').minute(0).second(0);
+  let targetTime = currentTime.minute(0).second(0);
 
   // 如果当前分钟数大于 0，则将目标时间点的小时数再加一
   if (currentTime.minute() > 0) {
@@ -214,12 +164,12 @@ const time = computed(() => {
   // 计算当前时间到目标时间点的毫秒数差值
   const diffMilliseconds = targetTime.diff(currentTime);
 
-  console.log('diffMilliseconds', diffMilliseconds); // 输出结果
+  console.log('diffMilliseconds', diffMilliseconds, targetTime, targetTime.valueOf()); // 输出结果
 
   return (
-    diffMilliseconds -
+    targetTime.valueOf() -
     dayjs(miningStroe.info?.startDate).valueOf() -
-    10 * 60 * 1000
+    miningStroe.info?.speedTime * 60 * 1000
   );
 });
 
@@ -283,7 +233,7 @@ onBeforeMount(() => {
   &-record {
     padding: 10px 0 0 0;
 
-    > img {
+    >img {
       width: 20px;
       height: 20px;
     }
@@ -296,11 +246,9 @@ onBeforeMount(() => {
       margin: 25px auto;
       border-radius: 50%;
       position: relative;
-      background-image: linear-gradient(
-        180deg,
-        rgba(249, 250, 255, 0.4156862745),
-        rgba(194, 199, 245, 0.9019607843)
-      );
+      background-image: linear-gradient(180deg,
+          rgba(249, 250, 255, 0.4156862745),
+          rgba(194, 199, 245, 0.9019607843));
       box-shadow: 0 5px 5px 1px #abbeee95;
     }
 
@@ -358,7 +306,7 @@ onBeforeMount(() => {
       border-radius: 50%;
       transform: scale(0.92);
 
-      > svg {
+      >svg {
         width: 100%;
         height: 100%;
         position: relative;
