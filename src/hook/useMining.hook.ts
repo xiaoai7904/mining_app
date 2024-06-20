@@ -24,7 +24,6 @@ const miningStroe = reactive({
 
 export function useMining() {
   const { t } = useI18n();
-  const { showComfirmDialog, showDownloadDialog } = useNotify();
   const router = useCustomRouter();
   const isMining = computed(() => miningStroe.info?.isMining === 1);
 
@@ -41,14 +40,6 @@ export function useMining() {
 
   const startMining = async () => {
     try {
-      showComfirmDialog({
-        title: t('INFO'),
-        content: t('kyc_unverified_tips'),
-        confirm() {
-          router.push({ name: RouterNameEnum.KYC });
-        },
-      });
-
       miningStroe.miningLoading = true;
       await StartMiningRequest<any, any>();
       getMiningInfoConfig();

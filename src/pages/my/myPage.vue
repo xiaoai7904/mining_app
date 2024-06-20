@@ -27,9 +27,8 @@
             <div>
               <div class="text-28 text-gray">
                 {{
-                  userInfo.identityStatus === 0
-                    ? $t('user_unverified')
-                    : $t('user_verified')
+                  kycStatusText[registerDiskStore.identityStatus] ||
+                  $t('user_unverified')
                 }}
               </div>
               <img
@@ -183,12 +182,12 @@ import { onBeforeMount } from 'vue';
 const { t } = useI18n();
 const router = useCustomRouter();
 const { userInfo, getUserInfo } = useUser();
-const { registerStore, getIdentityStatus } = useRegister();
+const { registerDiskStore } = useRegister();
 const { showComfirmDialog } = useNotify();
 const { logout } = useLogin();
 
 const gotoKyc = () => {
-  if (userInfo.value.identityStatus === 1) return;
+  if (registerDiskStore.identityStatus === 1) return;
   router.push({ name: RouterNameEnum.KYC });
 };
 
@@ -226,13 +225,14 @@ const logoutClick = () => {
   });
 };
 
-const kycStatusText = {
-  0: t(''),
+const kycStatusText: Record<number, string> = {
+  0: t('user_unverified'),
+  1: t('user_verified'),
+  2: t('user_unverified'),
 };
 
 onBeforeMount(() => {
   getUserInfo();
-  getIdentityStatus();
 });
 </script>
 <style scoped lang="scss">

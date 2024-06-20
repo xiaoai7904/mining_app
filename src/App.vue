@@ -6,18 +6,25 @@
 import BaseRouterView from 'src/components/BaseRouterView.vue';
 import { onMounted } from 'vue';
 import { XA_LOGIN_EXPIRED, RouterNameEnum } from 'src/common';
-import { useCustomRouter, useHotUpdateApk, useUser, useCommon } from 'src/hook'
+import {
+  useCustomRouter,
+  useHotUpdateApk,
+  useUser,
+  useCommon,
+  useRegister,
+} from 'src/hook';
 // import VConsole from 'vconsole';
 
 // const vConsole = new VConsole({ theme: 'dark' });
 // vConsole.setSwitchPosition(10, 80);
-const { getCurrencyRate } = useCommon()
-const { getUserInfo } = useUser()
-const router = useCustomRouter()
+const { getCurrencyRate } = useCommon();
+const { getUserInfo } = useUser();
+const { getIdentityStatus } = useRegister();
+const router = useCustomRouter();
 // const route = useRoute()
-const { checkAppVersion } = useHotUpdateApk()
+const { checkAppVersion } = useHotUpdateApk();
 
-checkAppVersion()
+checkAppVersion();
 
 // const { setStatusBarColor, setStatusStyle, setOverlaysWebView } = useAndroid()
 
@@ -31,13 +38,14 @@ checkAppVersion()
 //   immediate: true
 // })
 
-
 onMounted(() => {
+  getIdentityStatus();
   getCurrencyRate();
-  getUserInfo()
+  getUserInfo();
   window.xaCustomEvent?.on(XA_LOGIN_EXPIRED, () => {
-    setTimeout(() => { router.push({ name: RouterNameEnum.LOGIN }); }, 500)
+    setTimeout(() => {
+      router.push({ name: RouterNameEnum.LOGIN });
+    }, 500);
   });
-})
-
+});
 </script>

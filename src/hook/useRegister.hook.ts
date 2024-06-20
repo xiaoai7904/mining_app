@@ -9,6 +9,10 @@ import {
   GetCodeRequest,
 } from 'src/common';
 import { useCustomRouter, useNotify } from 'src/hook';
+
+const registerDiskStore = reactive({
+  identityStatus: 0,
+});
 /**
  * 注册逻辑
  */
@@ -40,7 +44,6 @@ export function useRegister() {
     check: false,
     checkError: false,
     codeCountEnd: true,
-    identityStatus: 0,
     sendCodeLoading: false,
     codeSrc: '',
     codeKey: '',
@@ -114,13 +117,14 @@ export function useRegister() {
   const getIdentityStatus = async () => {
     try {
       const { data } = await GetIdentityStatusRequest<any, any>();
-      registerStore.identityStatus = data.status;
+      registerDiskStore.identityStatus = data.data.status;
     } finally {
     }
   };
 
   return {
     registerStore,
+    registerDiskStore,
     countDown,
     getIdentityStatus,
     register,
