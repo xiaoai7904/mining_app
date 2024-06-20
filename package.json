@@ -1,6 +1,6 @@
 {
   "name": "cordova-lottery-app",
-  "version": "0.2.8",
+  "version": "1.0.0",
   "description": "Cuckoo",
   "productName": "Cuckoo",
   "author": "major <major@gmail.com>",
@@ -17,8 +17,8 @@
     "apksinger": "cd ./src-cordova && apksigner sign --ks my-release-key.keystore --ks-key-alias  apk --v1-signing-enabled true --v2-signing-enabled true ./platforms/android/app/build/outputs/apk/debug/eed_release_0.1.6_align.apk",
     "build:android": "cd ./src-cordova && cordova build android --keystore=my-release-key.keystore --alias=apk --storePassword=xiaoai123 --password=xiaoai123",
     "build:android:release": "cd ./src-cordova && cordova build android --release --prod -- --packageType=apk",
-    "build:zipalign:release": "zipalign -f -v 4 ./src-cordova/platforms/android/app/build/outputs/apk/release/eed_release_0.2.8_unsigned.apk ./src-cordova/platforms/android/app/build/outputs/apk/release/eed_release_0.2.8.apk",
-    "build:apksinger:release": "cd ./src-cordova && apksigner sign --ks my-release-key.keystore --ks-key-alias  apk --v1-signing-enabled true --v2-signing-enabled true ./platforms/android/app/build/outputs/apk/release/eed_release_0.2.8.apk"
+    "build:zipalign:release": "zipalign -f -v 4 ./src-cordova/platforms/android/app/build/outputs/apk/release/cuckoo_release_1.0.0_unsigned.apk ./src-cordova/platforms/android/app/build/outputs/apk/release/cuckoo_release_1.0.0.apk",
+    "build:apksinger:release": "cd ./src-cordova && apksigner sign --ks my-release-key.keystore --ks-key-alias  apk --v1-signing-enabled true --v2-signing-enabled true ./platforms/android/app/build/outputs/apk/release/cuckoo_release_1.0.0.apk"
   },
   "dependencies": {
     "@iconify/vue": "^4.1.2",

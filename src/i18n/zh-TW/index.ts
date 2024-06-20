@@ -63,4 +63,8 @@ export default {
   pool_type_121: '發送',
   pool_type_122: '交換',
   pool_type_124: '挖礦',
+  agent_send: '發送金額',
+  agent_mining: '挖礦數量',
+  agent_rebate: '分享佣金',
+  agent_gift: '活動獎勵',
 };

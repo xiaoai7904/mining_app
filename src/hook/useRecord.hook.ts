@@ -12,7 +12,7 @@ export function useRecord() {
     isLoadEnd: false,
   });
 
-  const agentStore = ref({});
+  const agentStore = ref<any>({});
 
   /**
    * 团队列表

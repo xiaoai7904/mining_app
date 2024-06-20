@@ -2,9 +2,25 @@
   <div class="agent">
     <MainHeader :title="$t('user_agent')" />
     <div class="agent-content">
-      <div>
-        <span></span>
-        <span></span>
+      <div class="flex-between">
+        <span>{{ $t('agent_send') }}</span>
+        <span>{{ agentStore.send }}</span>
+      </div>
+      <div class="flex-between">
+        <span>{{ $t('agent_mining') }}</span>
+        <span>{{ agentStore.mining }}</span>
+      </div>
+      <div class="flex-between">
+        <span>{{ $t('user_team_subNum') }}</span>
+        <span>{{ agentStore.subNum }}</span>
+      </div>
+      <div class="flex-between">
+        <span>{{ $t('agent_rebate') }}</span>
+        <span>{{ agentStore.tebate }}</span>
+      </div>
+      <div class="flex-between">
+        <span>{{ $t('agent_gift') }}</span>
+        <span>{{ agentStore.gift }}</span>
       </div>
     </div>
   </div>
@@ -31,7 +47,20 @@ onBeforeMount(() => {
   min-height: 100vh;
 
   &-content {
-    padding: 20px 0 0 0;
+    padding: 20px 10px 0 10px;
+
+    >div {
+      border-bottom: 1px solid #ebedf0;
+      padding: 15px 10px;
+      font-size: 14px;
+      color: #333;
+
+      >span {
+        &:last-child {
+          font-weight: 500;
+        }
+      }
+    }
   }
 }
 </style>

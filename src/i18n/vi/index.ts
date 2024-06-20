@@ -66,4 +66,8 @@ export default {
   pool_type_121: 'Gửi',
   pool_type_122: 'Trao đổi',
   pool_type_124: 'Khai thác',
+  agent_send: 'Gửi số tiền',
+  agent_mining: 'Số lượng khai thác',
+  agent_rebate: 'Hoa hồng cổ phiếu',
+  agent_gift: 'Tiền thưởng hoạt động',
 };
