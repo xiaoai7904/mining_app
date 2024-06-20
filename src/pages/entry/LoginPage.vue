@@ -8,57 +8,78 @@
         </template>
 </q-input> -->
       <div class="login-item">
-        <h2>账号</h2>
-        <q-input rounded outlined placeholder="请输入用户名" v-model="loginStore.form.userName" lazy-rules
-          :rules="[(val) => (val && val.length > 0) || '请输入用户名']" />
+        <h2>{{ $t('regiter_email') }}</h2>
+        <q-input
+          rounded
+          outlined
+          :placeholder="$t('register_email_tips')"
+          v-model="loginStore.form.userName"
+          lazy-rules
+          :rules="[
+            (val) => (val && val.length > 0) || $t('register_email_tips'),
+          ]"
+        />
       </div>
 
       <div class="login-item">
-        <h2>密码</h2>
-        <q-input rounded outlined type="password" placeholder="请输入密码" v-model="loginStore.form.password" lazy-rules
-          :rules="[(val) => (val && val.length > 0) || '请输入密码']" />
-        <div class="forget inter-regular" @click="forgetPassword">忘记密码?</div>
+        <h2>{{ $t('regiter_password') }}</h2>
+        <q-input
+          rounded
+          outlined
+          type="password"
+          :placeholder="$t('regiter_password_tips')"
+          v-model="loginStore.form.password"
+          lazy-rules
+          :rules="[
+            (val) => (val && val.length > 0) || $t('regiter_password_tips'),
+          ]"
+        />
+        <div class="forget inter-regular">{{ $t('forget_password') }}?</div>
       </div>
-      <q-btn label="登 录" type="submit" color="primary" :loading="loginStore.loading" />
+      <q-btn
+        :label="$t('login')"
+        type="submit"
+        color="primary"
+        :loading="loginStore.loading"
+      />
     </q-form>
-
   </div>
 </template>
 
 <script lang="ts">
 import { defineComponent, ref } from 'vue';
-import { useLogin, useCustomRouter } from 'src/hook'
+import { useLogin, useCustomRouter } from 'src/hook';
 import { RouterNameEnum } from 'src/common';
 export default defineComponent({
   setup() {
     const myForm = ref();
-    const router = useCustomRouter()
-    const { loginStore, login } = useLogin()
-    const arealist = [
-      '+91',
-      '+86',
-      '+12',
-      '+91',
-      '+86',
-      '+12',
-      '+91',
-      '+86',
-      '+12',
-    ];
+    const router = useCustomRouter();
+    const { loginStore, login } = useLogin();
+    // const arealist = [
+    //   '+91',
+    //   '+86',
+    //   '+12',
+    //   '+91',
+    //   '+86',
+    //   '+12',
+    //   '+91',
+    //   '+86',
+    //   '+12',
+    // ];
     const onSubmit = () => {
       myForm.value.validate().then((success: any) => {
         if (success) {
-          login()
+          login();
         }
       });
     };
-    const forgetPassword = () => router.push({ name: RouterNameEnum.FORGETPASSWORD })
+    const forgetPassword = () =>
+      router.push({ name: RouterNameEnum.FORGETPASSWORD });
     return {
       myForm,
-      arealist,
       onSubmit,
       loginStore,
-      forgetPassword
+      forgetPassword,
     };
   },
 });
@@ -80,8 +101,7 @@ export default defineComponent({
   }
 
   &-item {
-
-    >h2 {
+    > h2 {
       font-family: inter-medium;
       margin-bottom: 8px;
       color: #333;
@@ -116,7 +136,7 @@ export default defineComponent({
       color: #1c2a51;
       padding: 0 0 0 10px;
 
-      &>span {
+      & > span {
         width: 44px;
         font-size: 18px;
         font-family: inter-bold;
@@ -128,7 +148,7 @@ export default defineComponent({
 
     .q-field__native::placeholder {
       font-size: 16px;
-      color: #1C2A51;
+      color: #1c2a51;
       font-family: Inter V-Regular, Inter V;
     }
 

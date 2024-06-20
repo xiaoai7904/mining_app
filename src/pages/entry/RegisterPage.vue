@@ -1,11 +1,19 @@
 <template>
   <div class="register">
     <q-form ref="myForm" @submit="onSubmit" class="q-gutter-y-md column">
-      <div class="register-item">
-        <h2>用户名</h2>
-        <q-input rounded outlined placeholder="请输入用户名" v-model="registerStore.form.userName" lazy-rules
-          :rules="[(val) => (val && val.length > 0) || '请输入用户名']" />
-      </div>
+      <!-- <div class="register-item">
+        <h2>{{ $t('register_username') }}</h2>
+        <q-input
+          rounded
+          outlined
+          :placeholder="$t('register_username_tips')"
+          v-model="registerStore.form.userName"
+          lazy-rules
+          :rules="[
+            (val) => (val && val.length > 0) || $t('register_username_tips'),
+          ]"
+        />
+      </div> -->
 
       <!-- <div class="register-item">
         <h2>手机号</h2>
@@ -19,39 +27,84 @@
 </div> -->
 
       <div class="register-item">
-        <h2>邮箱</h2>
-        <q-input rounded outlined placeholder="请输入邮箱账号" v-model="registerStore.form.email" :maxlength="11" lazy-rules
-          :rules="[(val) => (val && val.length > 0) || '请输入邮箱账号']">
+        <h2>{{ $t('regiter_email') }}</h2>
+        <q-input
+          rounded
+          outlined
+          :placeholder="$t('register_email_tips')"
+          v-model="registerStore.form.email"
+          lazy-rules
+          :rules="[
+            (val) => (val && val.length > 0) || $t('register_email_tips'),
+          ]"
+        >
         </q-input>
       </div>
 
       <div class="register-item">
-        <h2>验证码</h2>
-        <q-input rounded outlined placeholder="验证码" v-model="registerStore.form.code" :maxlength="6" lazy-rules
-          :rules="[(val) => (val && val.length > 0) || '请输入验证码']">
+        <h2>{{ $t('regiter_code') }}</h2>
+        <q-input
+          rounded
+          outlined
+          :placeholder="$t('regiter_code_tips')"
+          v-model="registerStore.form.code"
+          :maxlength="6"
+          lazy-rules
+          :rules="[(val) => (val && val.length > 0) || $t('regiter_code_tips')]"
+        >
           <template v-slot:append>
             <!-- <div :class="{ send: true, disbale: !registerStore.codeCountEnd }" @click.stop="sendSmsCode">
               {{ registerStore.codeCountEnd ? '发送验证码' : countDown.current.value.seconds + ' s' }}
             </div> -->
-            <img src="/api/v1/get" alt="">
+            <img
+              class="code"
+              :src="registerStore.codeSrc"
+              alt=""
+              @click="getCode"
+            />
           </template>
         </q-input>
       </div>
 
       <div class="register-item">
-        <h2>密码</h2>
-        <q-input rounded outlined type="password" placeholder="请输入密码" v-model="registerStore.form.password" lazy-rules
-          :rules="[(val) => (val && val.length > 0) || '请输入密码']" />
+        <h2>{{ $t('regiter_password') }}</h2>
+        <q-input
+          rounded
+          outlined
+          type="password"
+          :placeholder="$t('regiter_password_tips')"
+          v-model="registerStore.form.password"
+          lazy-rules
+          :rules="[
+            (val) => (val && val.length > 0) || $t('regiter_password_tips'),
+          ]"
+        />
       </div>
 
       <div class="register-item">
-        <h2>确认密码</h2>
-        <q-input rounded outlined type="password" placeholder="请再次输入密码" v-model="registerStore.form.password1"
+        <h2>{{ $t('regiter_password1') }}</h2>
+        <q-input
+          rounded
+          outlined
+          type="password"
+          :placeholder="$t('regiter_password1_tips')"
+          v-model="registerStore.form.password1"
           lazy-rules
-          :rules="[(val) => (val && val.length > 0) || '请再次输入密码', (val) => val === registerStore.form.password || '两次密码不一致']" />
+          :rules="[
+            (val) => (val && val.length > 0) || $t('regiter_password1_tips'),
+            (val) =>
+              val === registerStore.form.password ||
+              $t('regiter_password2_tips'),
+          ]"
+        />
       </div>
 
-      <q-btn label="注 册" type="submit" color="primary" :loading="registerStore.registerLoading" />
+      <q-btn
+        :label="$t('register')"
+        type="submit"
+        color="primary"
+        :loading="registerStore.registerLoading"
+      />
     </q-form>
   </div>
 </template>
@@ -63,40 +116,36 @@ export default defineComponent({
   emits: ['registerSuccess'],
   setup(_, { emit }) {
     const myForm = ref();
-    const { registerStore, countDown, register, sendCode } = useRegister()
-    const { errorNotify } = useNotify()
-    const arealist = [
-      '+84',
-      '+1',
-      '+86',
-      '+12',
-      '+91',
-    ];
+    const { registerStore, countDown, register, sendCode, getCode } =
+      useRegister();
+    const { errorNotify } = useNotify();
+    // const arealist = ['+84', '+1', '+86', '+12', '+91'];
     const onSubmit = () => {
       myForm.value.validate().then(async (success: any) => {
         if (success) {
-          await register()
-          emit('registerSuccess')
+          await register();
+          emit('registerSuccess');
         }
       });
     };
 
-    const sendSmsCode = async () => {
-      if (!registerStore.form.mobile) {
-        errorNotify('请输入手机号码');
-        return;
-      }
+    // const sendSmsCode = async () => {
+    //   if (!registerStore.form.mobile) {
+    //     errorNotify('请输入手机号码');
+    //     return;
+    //   }
 
-      await sendCode(registerStore.form.mobile)
-    }
+    //   await sendCode(registerStore.form.mobile);
+    // };
+
+    getCode();
 
     return {
       myForm,
-      arealist,
       onSubmit,
       registerStore,
-      sendSmsCode,
-      countDown
+      countDown,
+      getCode,
     };
   },
 });
@@ -117,7 +166,7 @@ export default defineComponent({
   }
 
   &-item {
-    >h2 {
+    > h2 {
       font-family: inter-medium;
       margin-bottom: 8px;
       color: #333;
@@ -130,6 +179,10 @@ export default defineComponent({
         padding: 0 !important;
       }
     }
+  }
+
+  .code {
+    width: 100px;
   }
 
   .send {
@@ -178,7 +231,7 @@ export default defineComponent({
       color: #1c2a51;
       padding-left: 10px !important;
 
-      &>span {
+      & > span {
         width: 44px;
         font-size: 18px;
         font-family: inter-bold;
@@ -190,7 +243,7 @@ export default defineComponent({
 
     .q-field__native::placeholder {
       font-size: 16px;
-      color: #1C2A51;
+      color: #1c2a51;
       font-family: Inter V-Regular, Inter V;
     }
 

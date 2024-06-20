@@ -1,14 +1,21 @@
 <template>
-  <q-dialog :model-value="modelShow" @update:model-value="dialogModelValueChange">
+  <q-dialog
+    :model-value="modelShow"
+    @update:model-value="dialogModelValueChange"
+  >
     <div class="dialog-container">
       <div class="dialog-content">
         <h1>{{ title }}</h1>
         <p v-html="content"></p>
         <div class="row justify-between items-center">
-          <q-btn flat color="primary" :label="cancelText" @click="cancelEvent" />
+          <q-btn
+            flat
+            color="primary"
+            :label="cancelText"
+            @click="cancelEvent"
+          />
           <q-btn color="primary" :label="confirmText" @click="confirmEvent" />
         </div>
-
       </div>
       <div class="close" @click="modelShow = false">
         <q-icon name="close" class="material-icons" size="20" />
@@ -18,7 +25,8 @@
 </template>
 
 <script lang="ts">
-import { PropType, defineComponent, ref } from 'vue'
+import { PropType, defineComponent, ref } from 'vue';
+
 export default defineComponent({
   props: {
     // show: {
@@ -26,62 +34,67 @@ export default defineComponent({
     // },
     title: {
       type: String as PropType<string>,
-      default: '提示'
+      default: 'INFO',
     },
     content: {
       type: String as PropType<string>,
-      default: ''
+      default: '',
     },
     cancelText: {
       type: String as PropType<string>,
-      default: '取消'
+      default: 'Cancel',
     },
     confirmText: {
       type: String as PropType<string>,
-      default: '确定'
+      default: 'Confirm',
     },
     cancel: {
       type: Function as PropType<() => void>,
     },
     confirm: {
       type: Function as PropType<() => void>,
-    }
+    },
   },
   emits: ['update:show'],
   setup(props, { emit }) {
-    const modelShow = ref(false)
+    const modelShow = ref(false);
     const dialogModelValueChange = (v: boolean) => {
-      emit('update:show', v)
-    }
+      emit('update:show', v);
+    };
 
     const show = () => {
-      modelShow.value = true
-    }
+      modelShow.value = true;
+    };
 
     const hide = () => {
-      modelShow.value = false
-    }
+      modelShow.value = false;
+    };
 
     const cancelEvent = () => {
       if (props.cancel) {
-        props.cancel()
-
+        props.cancel();
       }
 
-      hide()
-    }
+      hide();
+    };
 
     const confirmEvent = () => {
       if (props.confirm) {
-        props.confirm()
-
+        props.confirm();
       }
 
-      hide()
-    }
-    return { dialogModelValueChange, modelShow, show, hide, cancelEvent, confirmEvent }
-  }
-})
+      hide();
+    };
+    return {
+      dialogModelValueChange,
+      modelShow,
+      show,
+      hide,
+      cancelEvent,
+      confirmEvent,
+    };
+  },
+});
 </script>
 
 <style lang="scss" scoped>
@@ -108,13 +121,13 @@ export default defineComponent({
   border-radius: 0 24px 24px 24px;
   padding: 25px 20px;
 
-  >h1 {
+  > h1 {
     font-size: 20px;
     font-family: inter-bold;
     color: $title;
   }
 
-  >p {
+  > p {
     font-size: 16px;
     color: #333;
     margin: 25px 0;
@@ -135,7 +148,5 @@ export default defineComponent({
       margin-right: 10px;
     }
   }
-
-
 }
 </style>

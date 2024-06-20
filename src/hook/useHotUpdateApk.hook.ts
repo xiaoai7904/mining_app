@@ -11,7 +11,7 @@ export function useHotUpdateApk() {
     const currentAppVersion: any = await AppVersionRequest();
 
     console.log('versionInfo', versionInfo);
-    console.log('downloadUrl', currentAppVersion.downloadUrl);
+    console.log('downloadUrl', currentAppVersion.url);
 
     const version = versionInfo.version.name;
 
@@ -28,7 +28,7 @@ export function useHotUpdateApk() {
         title: 'INFO',
         content: `New version found v${currentAppVersion.version}, please confirm installation`,
         confirm() {
-          downloadApk(currentAppVersion.downloadUrl);
+          downloadApk(currentAppVersion.url);
         },
       });
     }

@@ -23,6 +23,8 @@ export enum RouterNameEnum {
   KYC = 'kyc',
   // team
   TEAM = 'team',
+  // agent
+  AGENT = 'agent',
   // about
   ABOUT = 'about',
   // pool

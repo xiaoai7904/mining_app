@@ -3,16 +3,16 @@
     <MainHeader title="About us" />
     <div class="about-us-content">
       <div class="about-us-wrap pt-34 px-32">
-        <img src="https://h5.cuckooger.com/logo.png" alt="" class="logo">
+        <img src="./assets/logo.png" alt="" class="logo" />
         <div class="text-40 text-center mb-140 title">Cuckoo</div>
         <section class="about-us-content">
-          <div class="flex-between">
+          <!-- <div class="flex-between">
             <div class="text-28">{{ $t('about_official_website') }}</div>
             <div class="flex-center">
               <div class="text-link text-24">www.cuckooger.com</div><img src="~assets/icons/arrow.svg" alt=""
                 class="icon-arrow" />
             </div>
-          </div>
+          </div> -->
 
           <div class="flex-between" @click="gotoLink('twitter')">
             <div class="text-28">Twitter</div>
@@ -22,11 +22,14 @@
             </div>
           </div>
 
-          <div class="flex items-center justify-between" @click="gotoLink('telegram')">
+          <div
+            class="flex items-center justify-between"
+            @click="gotoLink('telegram')"
+          >
             <div class="text-28">Telegram</div>
             <div class="flex-center">
-              <div class="text-link text-24">@cuckooger</div><img src="~assets/icons/arrow.svg" alt=""
-                class="icon-arrow" />
+              <div class="text-link text-24">@cuckooger</div>
+              <img src="~assets/icons/arrow.svg" alt="" class="icon-arrow" />
             </div>
           </div>
         </section>
@@ -36,7 +39,7 @@
 </template>
 
 <script lang="ts" setup>
-import { useCommon } from 'src/hook'
+import { useCommon } from 'src/hook';
 import MainHeader from 'src/layouts/Header/MainHeader.vue';
 import { onBeforeMount } from 'vue';
 
@@ -44,17 +47,18 @@ const { commonStroe, getThreePartyConfig } = useCommon();
 
 const gotoLink = (code: string) => {
   if (commonStroe.threePartyConfigList.length) {
-    const current = commonStroe.threePartyConfigList.find((item: any) => item.code === code)
+    const current = commonStroe.threePartyConfigList.find(
+      (item: any) => item.code === code
+    );
     if (current) {
-      window.open(current.mark)
+      window.open(current.mark);
     }
   }
-}
+};
 
 onBeforeMount(() => {
   getThreePartyConfig();
-})
-
+});
 </script>
 
 <style scoped lang="scss">
@@ -65,7 +69,7 @@ onBeforeMount(() => {
   &-content {
     // padding: 20px 20px 0 20px;
 
-    >div {
+    > div {
       margin-bottom: 30px;
     }
 

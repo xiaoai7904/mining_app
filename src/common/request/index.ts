@@ -171,10 +171,28 @@ export function MyTeamRequest<T, R>(params = {} as T) {
 }
 
 /**
+ * 我的代理
+ * @param params {}
+ * @returns
+ */
+export function UserIncomeRequest<T, R>(params = {} as T) {
+  return api.post<T, R>('/api/v1/report/userIncome', params);
+}
+
+/**
+ * 获取验证码
+ * @param params {}
+ * @returns Promise<any>
+ */
+export function GetCodeRequest<T, R>(params = {} as T) {
+  return api.get<T, R>('/api/v1/get', { params });
+}
+
+/**
  * app版本号
  * @param params {}
  * @returns Promise<any>
  */
 export function AppVersionRequest<T, R>(params = {} as T) {
-  return api.get<T, R>('/tools/app_version', { params });
+  return api.get<T, R>('/api/v1/config/getVersion', { params });
 }

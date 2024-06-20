@@ -1,7 +1,11 @@
 <template>
   <div class="entry">
     <div class="logoCon">
-      <img src="https://h5.cuckooger.com/logo.png" alt="" class="w-162 mb-28 mx-auto logo">
+      <img
+        src="https://h5.cuckooger.com/logo.png"
+        alt=""
+        class="w-162 mb-28 mx-auto logo"
+      />
       <div class="title inter-bold">Cuckoo</div>
     </div>
 
@@ -9,8 +13,18 @@
       <div class="q-gutter-y-md">
         <q-card>
           <q-tabs v-model="tab" align="justify" narrow-indicator>
-            <q-tab class="login-tab" name="Login" label="登录" :ripple="false" />
-            <q-tab class="register-tab" name="Register" label="注册" :ripple="false" />
+            <q-tab
+              class="login-tab"
+              name="Login"
+              :label="$t('login')"
+              :ripple="false"
+            />
+            <q-tab
+              class="register-tab"
+              name="Register"
+              :label="$t('register')"
+              :ripple="false"
+            />
           </q-tabs>
 
           <q-tab-panels v-model="tab" animated>
@@ -55,13 +69,13 @@ export default defineComponent({
     };
 
     const registerSuccess = () => {
-      tab.value = RouterNameEnum.LOGIN
-    }
+      tab.value = RouterNameEnum.LOGIN;
+    };
 
     return {
       tab,
       goHome,
-      registerSuccess
+      registerSuccess,
     };
   },
 });
@@ -123,7 +137,6 @@ export default defineComponent({
       &[aria-selected='true'] {
         // background: #fff;
 
-
         .q-tab__label {
           font-size: 16px !important;
           font-family: inter-bold;
@@ -134,7 +147,11 @@ export default defineComponent({
 
     .q-tab--active {
       .q-tab__indicator {
-        background: linear-gradient(90deg, rgb(65, 167, 250) 0%, rgb(180, 145, 250) 100%);
+        background: linear-gradient(
+          90deg,
+          rgb(65, 167, 250) 0%,
+          rgb(180, 145, 250) 100%
+        );
         height: 4px;
         bottom: 8px;
       }
@@ -144,7 +161,7 @@ export default defineComponent({
       position: relative;
 
       &::before {
-        content: "";
+        content: '';
         position: absolute;
         top: -40px;
         left: 0;
@@ -164,7 +181,7 @@ export default defineComponent({
       position: relative;
 
       &::before {
-        content: "";
+        content: '';
         position: absolute;
         top: -40px;
         left: -30px;

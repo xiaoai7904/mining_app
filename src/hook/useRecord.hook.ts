@@ -1,5 +1,5 @@
-import { reactive } from 'vue';
-import { MyTeamRequest } from 'src/common';
+import { reactive, ref } from 'vue';
+import { MyTeamRequest, UserIncomeRequest } from 'src/common';
 
 export function useRecord() {
   const teamStore = reactive({
@@ -11,6 +11,8 @@ export function useRecord() {
     list: [] as any[],
     isLoadEnd: false,
   });
+
+  const agentStore = ref({});
 
   /**
    * 团队列表
@@ -27,15 +29,26 @@ export function useRecord() {
       );
 
       if (teamStore.pageNum === 1) {
-        teamStore.list = [...data.records];
-      } else {
-        teamStore.list = [...teamStore.list, ...data.records];
+        teamStore.list = [data.data.data];
       }
 
-      teamStore.total = data.total;
-      teamStore.isLoadEnd = teamStore.list.length >= data.total;
-      teamStore.pageSize = data.pageSize;
-      teamStore.pages = data.pages;
+      teamStore.total = 1;
+      teamStore.isLoadEnd = teamStore.list.length >= 1;
+      teamStore.pageSize = 1;
+      teamStore.pages = 1;
+    } finally {
+      teamStore.loading = false;
+    }
+  };
+
+  /**
+   * 代理
+   * @param params {}
+   */
+  const getAgentList = async (params = {}) => {
+    try {
+      const data = await UserIncomeRequest<any, any>();
+      agentStore.value = data.data;
     } finally {
       teamStore.loading = false;
     }
@@ -43,6 +56,8 @@ export function useRecord() {
 
   return {
     teamStore,
+    agentStore,
     getTeamList,
+    getAgentList,
   };
 }

@@ -26,7 +26,7 @@ export function useMining() {
   const { t } = useI18n();
   const { showComfirmDialog, showDownloadDialog } = useNotify();
   const router = useCustomRouter();
-  const isMining = computed(() => miningStroe.info?.isMining === 0);
+  const isMining = computed(() => miningStroe.info?.isMining === 1);
 
   const getMiningInfoConfig = async () => {
     try {

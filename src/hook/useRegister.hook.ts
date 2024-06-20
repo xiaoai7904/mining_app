@@ -6,6 +6,7 @@ import {
   RegisterRequest,
   SendCodeRequest,
   GetIdentityStatusRequest,
+  GetCodeRequest,
 } from 'src/common';
 import { useCustomRouter, useNotify } from 'src/hook';
 /**
@@ -25,22 +26,24 @@ export function useRegister() {
   const registerStore = reactive<any>({
     registerLoading: false,
     form: {
-      userName: '',
-      mobile: '',
+      // userName: '',
+      // mobile: '',
       password: '',
-      userSalt: '',
+      // userSalt: '',
       email: '',
-      realName: '',
+      // realName: '',
       inviteCode: '',
       remark: '',
       code: '',
-      areacode: '+84',
+      // areacode: '+84',
     },
     check: false,
     checkError: false,
     codeCountEnd: true,
     identityStatus: 0,
     sendCodeLoading: false,
+    codeSrc: '',
+    codeKey: '',
   });
   const { t } = useI18n();
   const router = useCustomRouter();
@@ -67,10 +70,11 @@ export function useRegister() {
       await RegisterRequest({
         ...registerStore.form,
         ...{
-          mobile:
-            registerStore.form.areacode.replace('+', '') +
-            registerStore.form.mobile,
+          // mobile:
+          //   registerStore.form.areacode.replace('+', '') +
+          //   registerStore.form.mobile,
           // userName: '84' + registerStore.form.mobile,
+          verifyKey: registerStore.codeKey,
         },
       });
       successNotify(t('register_success'));
@@ -101,6 +105,12 @@ export function useRegister() {
     }
   };
 
+  const getCode = async () => {
+    const { data } = await GetCodeRequest<any, any>();
+    registerStore.codeSrc = data.img;
+    registerStore.codeKey = data.key;
+  };
+
   const getIdentityStatus = async () => {
     try {
       const { data } = await GetIdentityStatusRequest<any, any>();
@@ -116,5 +126,6 @@ export function useRegister() {
     register,
     checkField,
     sendCode,
+    getCode,
   };
 }

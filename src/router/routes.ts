@@ -107,6 +107,16 @@ const routes: RouteRecordRaw[] = [
     },
   },
   {
+    path: '/agent',
+    name: RouterNameEnum.AGENT,
+    component: () => import('pages/my/MyAgent.vue'),
+    meta: {
+      title: '代理',
+      depth: 2,
+      isFooter: false,
+    },
+  },
+  {
     path: '/changeLang',
     name: RouterNameEnum.CHANGELANG,
     component: () => import('pages/my/MyLang.vue'),

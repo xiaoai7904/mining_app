@@ -1,8 +1,8 @@
 {
   "name": "cordova-lottery-app",
   "version": "0.2.8",
-  "description": "如意助手",
-  "productName": "如意助手",
+  "description": "Cuckoo",
+  "productName": "Cuckoo",
   "author": "major <major@gmail.com>",
   "private": true,
   "scripts": {

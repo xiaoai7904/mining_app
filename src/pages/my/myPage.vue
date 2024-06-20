@@ -106,7 +106,7 @@
               />
             </div>
           </div>
-          <div class="info-item">
+          <div class="info-item" @click="gotoAgent">
             <div>
               <img
                 src="data:image/png;base64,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"
@@ -160,7 +160,9 @@
             </div>
           </div>
         </section>
-        <button class="quit-btn">{{ $t('logout') }}</button>
+        <button class="quit-btn" @click="logoutClick">
+          {{ $t('logout') }}
+        </button>
       </main>
     </div>
   </div>
@@ -169,13 +171,21 @@
 <script lang="ts" setup>
 import { useI18n } from 'vue-i18n';
 import { RouterNameEnum } from 'src/common';
-import { useCustomRouter, useUser, useRegister } from 'src/hook';
+import {
+  useCustomRouter,
+  useUser,
+  useRegister,
+  useLogin,
+  useNotify,
+} from 'src/hook';
 import { onBeforeMount } from 'vue';
 
 const { t } = useI18n();
 const router = useCustomRouter();
 const { userInfo, getUserInfo } = useUser();
 const { registerStore, getIdentityStatus } = useRegister();
+const { showComfirmDialog } = useNotify();
+const { logout } = useLogin();
 
 const gotoKyc = () => {
   if (userInfo.value.identityStatus === 1) return;
@@ -194,12 +204,26 @@ const gotoInvite = () => {
   router.push({ name: RouterNameEnum.SHARE });
 };
 
+const gotoAgent = () => {
+  router.push({ name: RouterNameEnum.AGENT });
+};
+
 const gotoChangePassword = () => {
   router.push({ name: RouterNameEnum.CHANGEPASSWORD });
 };
 
 const gotoLang = () => {
   router.push({ name: RouterNameEnum.CHANGELANG });
+};
+
+const logoutClick = () => {
+  showComfirmDialog({
+    title: t('INFO'),
+    content: t('logout_tips'),
+    confirm() {
+      logout();
+    },
+  });
 };
 
 const kycStatusText = {
