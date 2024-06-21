@@ -39,19 +39,19 @@
 </template>
 
 <script lang="ts" setup>
-import { useCommon } from 'src/hook';
+import { useCommon, useInAppBrowser } from 'src/hook';
 import MainHeader from 'src/layouts/Header/MainHeader.vue';
 import { onBeforeMount } from 'vue';
 
 const { commonStroe, getThreePartyConfig } = useCommon();
-
+const { open } = useInAppBrowser();
 const gotoLink = (code: string) => {
   if (commonStroe.threePartyConfigList.length) {
     const current = commonStroe.threePartyConfigList.find(
       (item: any) => item.code === code
     );
     if (current) {
-      window.open(current.mark);
+      open(current.mark);
     }
   }
 };

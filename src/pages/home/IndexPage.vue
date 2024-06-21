@@ -167,11 +167,10 @@ import {
   useMining,
   useRegister,
   useNotify,
+  useInAppBrowser,
 } from 'src/hook';
 import { RouterNameEnum, Utils, dayjs } from 'src/common';
-import { onBeforeMount } from 'vue';
-import { reactive } from 'vue';
-import { computed } from 'vue';
+import { reactive, computed, onBeforeMount } from 'vue';
 
 const iconMap: Record<string, string> = {
   telegram:
@@ -179,6 +178,7 @@ const iconMap: Record<string, string> = {
   twitter:
     'data:image/png;base64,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',
 };
+const { open } = useInAppBrowser();
 const { t } = useI18n();
 const { showComfirmDialog } = useNotify();
 const { commonStroe, getThreePartyConfig } = useCommon();
@@ -263,7 +263,7 @@ const gotoPoolDetails = () => {
 };
 
 const openWindow = (item: any) => {
-  window.open(item.mark);
+  open(item.mark);
 };
 
 onBeforeMount(() => {
