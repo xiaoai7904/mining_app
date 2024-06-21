@@ -102,7 +102,7 @@ const { commonStroe, rateMap } = useCommon();
 const { showComfirmDialog } = useNotify();
 const totalAmount = computed(() => {
   let total = 0;
-  commonStroe.currencyRateList.forEach((item: any) => {
+  store.userBalanceList.forEach((item: any) => {
     total += Utils.mathTimes(item.balance || 0, rateMap.value[item.currency]);
   });
 

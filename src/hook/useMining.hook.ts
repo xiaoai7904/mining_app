@@ -63,7 +63,7 @@ export function useMining() {
   const getMiningList = async (params = {}) => {
     try {
       miningStroe.loading = true;
-      const data = await GetMiningListRequest<any, any>(
+      const { data } = await GetMiningListRequest<any, any>(
         Object.assign({
           pageNum: miningStroe.miningDetails.pageNum,
           ...params,
@@ -83,7 +83,7 @@ export function useMining() {
       miningStroe.miningDetails.isLoadEnd =
         miningStroe.miningDetails.list.length >= data.total;
       miningStroe.miningDetails.pageSize = data.pageSize;
-      miningStroe.miningDetails.pages = data.pages;
+      miningStroe.miningDetails.pages = Math.ceil(data.total / 10);
     } finally {
       miningStroe.loading = false;
     }

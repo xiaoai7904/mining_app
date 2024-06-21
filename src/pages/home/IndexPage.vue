@@ -222,9 +222,12 @@ const time = computed(() => {
   ); // 输出结果
 
   return (
-    targetTime.valueOf() -
-    dayjs(miningStroe.info?.startDate).valueOf() -
-    miningStroe.info?.speedTime * 60 * 1000
+    ((targetTime.valueOf() -
+      dayjs(miningStroe.info?.startDate).valueOf() -
+      miningStroe.info?.speedTime * 60 * 1000) %
+      60) *
+    60 *
+    1000
   );
 });
 

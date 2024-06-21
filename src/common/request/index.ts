@@ -104,7 +104,7 @@ export function AddIdentityRequest<T, R>(params = {} as T) {
  * 绑定推广码
  */
 export function UpdateUserRequest<T, R>(params = {} as T) {
-  return api.post<T, R>('/api/v1/user/updateUser', params);
+  return api.post<T, R>('/api/v1/user/updateAgent', params);
 }
 
 /**
