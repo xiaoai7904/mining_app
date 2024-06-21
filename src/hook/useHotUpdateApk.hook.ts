@@ -34,7 +34,7 @@ export function useHotUpdateApk() {
     }
   };
 
-  // url = https://www.eeindo.com/download/eed_release_{版本号}.apk
+  // url = https://www.dippern.com/download/eed_release_{版本号}.apk
   const downloadApk = (url: string) => {
     if (!window.ApkUpdater) return false;
     showDownloadDialog();

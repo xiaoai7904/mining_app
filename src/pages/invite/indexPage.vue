@@ -8,7 +8,7 @@
       </div>
       <div class="text-32 flex-center mt-24">
         <div>{{ userInfo.inviteCode }}</div>
-        <!-- <img data-clipboard-text="TH8m2a5K" src="https://h5.cuckooger.com/assets/icon-cpy-9bf641d9.svg" alt=""
+        <!-- <img data-clipboard-text="TH8m2a5K" src="https://h5.Dipperger.com/assets/icon-cpy-9bf641d9.svg" alt=""
           class="copy-btn w-28 ml-10" /> -->
       </div>
       <section class="w-full px-32 mt-84" form-wrap="inviteForm">

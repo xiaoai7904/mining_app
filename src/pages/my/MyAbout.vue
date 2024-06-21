@@ -3,13 +3,13 @@
     <MainHeader title="About us" />
     <div class="about-us-content">
       <div class="about-us-wrap pt-34 px-32">
-        <img src="./assets/logo.png" alt="" class="logo" />
-        <div class="text-40 text-center mb-140 title">Cuckoo</div>
+        <img src="~assets/logo.png" alt="" class="logo" />
+        <div class="text-40 text-center mb-140 title">Dipper</div>
         <section class="about-us-content">
           <!-- <div class="flex-between">
             <div class="text-28">{{ $t('about_official_website') }}</div>
             <div class="flex-center">
-              <div class="text-link text-24">www.cuckooger.com</div><img src="~assets/icons/arrow.svg" alt=""
+              <div class="text-link text-24">www.Dipperger.com</div><img src="~assets/icons/arrow.svg" alt=""
                 class="icon-arrow" />
             </div>
           </div> -->
@@ -17,7 +17,7 @@
           <div class="flex-between" @click="gotoLink('twitter')">
             <div class="text-28">Twitter</div>
             <div class="flex-center">
-              <div class="text-link text-24">@cuckooger</div>
+              <div class="text-link text-24">@Dipperger</div>
               <img src="~assets/icons/arrow.svg" alt="" class="icon-arrow" />
             </div>
           </div>
@@ -28,7 +28,7 @@
           >
             <div class="text-28">Telegram</div>
             <div class="flex-center">
-              <div class="text-link text-24">@cuckooger</div>
+              <div class="text-link text-24">@Dipperger</div>
               <img src="~assets/icons/arrow.svg" alt="" class="icon-arrow" />
             </div>
           </div>

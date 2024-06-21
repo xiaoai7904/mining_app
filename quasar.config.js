@@ -147,8 +147,8 @@ module.exports = configure(function (ctx) {
       // chainWebpackCustomSW (/* chain */) {},
 
       manifest: {
-        name: 'Cuckoo',
-        short_name: 'Cuckoo',
+        name: 'Dipper',
+        short_name: 'Dipper',
         description: '',
         display: 'standalone',
         orientation: 'portrait',

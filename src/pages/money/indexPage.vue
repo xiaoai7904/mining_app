@@ -27,7 +27,7 @@
               alt="" class="w-64 mr-28">
             <div>
               <div class="font-bold">CK</div>
-              <div class="text-gray mt-8">Cuckoo</div>
+              <div class="text-gray mt-8">Dipper</div>
             </div>
           </div>
           <div class="text-right">

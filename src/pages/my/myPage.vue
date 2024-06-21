@@ -3,10 +3,7 @@
     <div class="mine-wrap">
       <div class="flex-start">
         <div class="avatar-wrap">
-          <img
-            src="https://app.cuckooger.com/static/avatar/default.jpg"
-            alt=""
-          />
+          <img src="~assets/logo.png" alt="" />
         </div>
         <div>
           <div class="text-32 email">{{ userInfo.userName }}</div>
@@ -31,11 +28,7 @@
                   $t('user_unverified')
                 }}
               </div>
-              <img
-                src="https://h5.cuckooger.com/assets/icon-arrow-996d073d.svg"
-                alt=""
-                class="icon-arrow"
-              />
+              <img src="~assets/icons/arrow.svg" alt="" class="icon-arrow" />
             </div>
           </div>
           <div
@@ -52,11 +45,7 @@
               <div class="text-#333">{{ $t('user_change_password') }}</div>
             </div>
             <div>
-              <img
-                src="https://h5.cuckooger.com/assets/icon-arrow-996d073d.svg"
-                alt=""
-                class="icon-arrow"
-              />
+              <img src="~assets/icons/arrow.svg" alt="" class="icon-arrow" />
             </div>
             <div
               class="bp-load-wrapper light"
@@ -81,11 +70,7 @@
               <div class="text-#333">{{ $t('user_infvite_friends') }}</div>
             </div>
             <div>
-              <img
-                src="https://h5.cuckooger.com/assets/icon-arrow-996d073d.svg"
-                alt=""
-                class="icon-arrow"
-              />
+              <img src="~assets/icons/arrow.svg" alt="" class="icon-arrow" />
             </div>
           </div>
           <div class="info-item" @click="gotoTeam">
@@ -98,11 +83,7 @@
               <div class="text-#333">{{ $t('user_my_team') }}</div>
             </div>
             <div>
-              <img
-                src="https://h5.cuckooger.com/assets/icon-arrow-996d073d.svg"
-                alt=""
-                class="icon-arrow"
-              />
+              <img src="~assets/icons/arrow.svg" alt="" class="icon-arrow" />
             </div>
           </div>
           <div class="info-item" @click="gotoAgent">
@@ -115,11 +96,7 @@
               <div class="text-#333">{{ $t('user_agent') }}</div>
             </div>
             <div>
-              <img
-                src="https://h5.cuckooger.com/assets/icon-arrow-996d073d.svg"
-                alt=""
-                class="icon-arrow"
-              />
+              <img src="~assets/icons/arrow.svg" alt="" class="icon-arrow" />
             </div>
           </div>
         </section>
@@ -134,11 +111,7 @@
               <div class="text-#333">{{ $t('user_lange_setting') }}</div>
             </div>
             <div>
-              <img
-                src="https://h5.cuckooger.com/assets/icon-arrow-996d073d.svg"
-                alt=""
-                class="icon-arrow"
-              />
+              <img src="~assets/icons/arrow.svg" alt="" class="icon-arrow" />
             </div>
           </div>
           <div class="info-item" @click="gotoAbout">
@@ -151,11 +124,7 @@
               <div class="text-#333">{{ $t('user_about_us') }}</div>
             </div>
             <div>
-              <img
-                src="https://h5.cuckooger.com/assets/icon-arrow-996d073d.svg"
-                alt=""
-                class="icon-arrow"
-              />
+              <img src="~assets/icons/arrow.svg" alt="" class="icon-arrow" />
             </div>
           </div>
         </section>

@@ -1,12 +1,8 @@
 <template>
   <div class="entry">
     <div class="logoCon">
-      <img
-        src="https://h5.cuckooger.com/logo.png"
-        alt=""
-        class="w-162 mb-28 mx-auto logo"
-      />
-      <div class="title inter-bold">Cuckoo</div>
+      <img src="~assets/logo.png" alt="" class="w-162 mb-28 mx-auto logo" />
+      <div class="title inter-bold">Dipper</div>
     </div>
 
     <div class="q-pa-md">
