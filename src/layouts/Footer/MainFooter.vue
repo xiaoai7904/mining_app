@@ -1,8 +1,18 @@
 <template>
   <div class="footer">
-    <q-tabs v-model="routerActive" active-class="routerActive" indicator-color="transparent">
-      <q-tab v-for="(item, key) in footer" :key="key" :name="item.path"
-        :icon="routerActive === item.path ? item.activeIcon : item.icon" :label="item.name" @click="handleClick(item)">
+    <q-tabs
+      v-model="routerActive"
+      active-class="routerActive"
+      indicator-color="transparent"
+    >
+      <q-tab
+        v-for="(item, key) in footer"
+        :key="key"
+        :name="item.path"
+        :icon="routerActive === item.path ? item.activeIcon : item.icon"
+        :label="item.name"
+        @click="handleClick(item)"
+      >
       </q-tab>
     </q-tabs>
   </div>
@@ -71,13 +81,14 @@ onMounted(() => {
   border-radius: 24px;
   display: flex;
   justify-content: space-between;
-  // position: fixed;
-  // bottom: 0;
-  // left: 50%;
-  // transform: translateX(-50%);
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
   background: #fff;
   padding: 0 30px;
-  margin: 30px auto 0 auto;
+  // margin: 30px auto 0 auto;
+  z-index: 1000;
 
   .q-tabs {
     width: 100%;
@@ -98,7 +109,6 @@ onMounted(() => {
         padding: 8px;
         border-radius: 8px;
         background: rgb(245, 249, 254);
-
       }
     }
 

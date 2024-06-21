@@ -82,7 +82,7 @@ const inviteCode = ref('');
 <style lang="scss">
 .invite {
   font-size: 14px;
-  padding-bottom: 20px !important;
+  padding-bottom: 65px !important;
 
   .title {
     font-size: 18px;

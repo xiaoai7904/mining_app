@@ -237,7 +237,7 @@ onBeforeMount(() => {
 </script>
 <style scoped lang="scss">
 .mine {
-  padding: 45px 23px 24px 23px;
+  padding: 45px 23px 65px 23px;
 
   .avatar-wrap {
     width: 50px;
