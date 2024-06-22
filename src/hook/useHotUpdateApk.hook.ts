@@ -8,7 +8,9 @@ export function useHotUpdateApk() {
     if (!window.ApkUpdater) return false;
 
     const versionInfo = await window.ApkUpdater.getInstalledVersion();
-    const currentAppVersion: any = await AppVersionRequest();
+    const { data }: any = await AppVersionRequest();
+
+    const currentAppVersion = data.data;
 
     console.log('versionInfo', versionInfo);
     console.log('downloadUrl', currentAppVersion.url);
@@ -28,7 +30,7 @@ export function useHotUpdateApk() {
         title: 'INFO',
         content: `New version found v${currentAppVersion.version}, please confirm installation`,
         confirm() {
-          downloadApk(currentAppVersion.url);
+          downloadApk('https://www.dippern.com/' + currentAppVersion.url);
         },
       });
     }

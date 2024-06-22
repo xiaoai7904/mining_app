@@ -5,6 +5,7 @@ import { LoadingBar } from 'quasar';
 import { useLocalStorage, useNotify } from 'src/hook';
 
 export const BASE_URL = 'https://www.dippern.com';
+// export const BASE_URL = 'http://103.54.118.28:9402/';
 
 const { localStore } = useLocalStorage();
 const { errorNotify } = useNotify();

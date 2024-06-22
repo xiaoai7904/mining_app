@@ -1,39 +1,39 @@
 <?xml version='1.0' encoding='utf-8'?>
-<widget id="com.eeindo.app" version="1.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
-  <name>Dipper</name>
-  <description>Dipper</description>
-  <author email="eeindo@gamil.com" href="https://www.dippern.com">
+<widget id="com.eeindo.app" version="1.0.1" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
+    <name>Dipper</name>
+    <description>Dipper</description>
+    <author email="eeindo@gamil.com" href="https://www.dippern.com">
         Dipper Team
     </author>
-  <content src="index.html" />
-  <allow-intent href="http://*/*" />
-  <allow-intent href="https://*/*" />
-  <allow-navigation href="about:*" />
-  <access origin="*" />
-  <edit-config file="app/src/main/AndroidManifest.xml" mode="merge" target="/manifest/application">
-    <application android:usesCleartextTraffic="true" xmlns:android="http://schemas.android.com/apk/res/android" />
-  </edit-config>
-  <platform name="android">
-    <allow-intent href="market:*" />
-    <config-file parent="/*" platform="android" target="AndroidManifest.xml" xmlns:android="http://schemas.android.com/apk/res/android">
-      <uses-permission android:name="android.permission.READ_PHONE_STATE" />
-      <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
-      <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-    </config-file>
-    <icon density="ldpi" src="res/android/ldpi.png" />
-    <icon density="mdpi" src="res/android/mdpi.png" />
-    <icon density="hdpi" src="res/android/hdpi.png" />
-    <icon density="xhdpi" src="res/android/xhdpi.png" />
-    <icon density="xxhdpi" src="res/android/xxhdpi.png" />
-    <icon density="xxxhdpi" src="res/android/xxxhdpi.png" />
-    <resource-file src="res/xml/network_security_config.xml" target="res/xml/network_security_config.xml" />
-  </platform>
-  <preference name="AndroidXEnabled" value="true" />
-  <preference name="StatusBarOverlaysWebView" value="false" />
-  <preference name="SplashScreenDelay" value="3000" />
-  <preference name="AndroidWindowSplashScreenAnimatedIcon" value="res/android/splashScreen.png" />
-  <preference name="AndroidPersistentFileLocation" value="Internal" />
-  <preference name="AndroidPersistentFileLocation" value="Compatibility" />
-  <preference name="AndroidPersistentFileLocation" value="Compatibility" />
-  <preference name="AndroidExtraFilesystems" value="files,files-external,documents,sdcard,cache,cache-external,root" />
+    <content src="index.html" />
+    <allow-intent href="http://*/*" />
+    <allow-intent href="https://*/*" />
+    <allow-navigation href="about:*" />
+    <access origin="*" />
+    <edit-config file="app/src/main/AndroidManifest.xml" mode="merge" target="/manifest/application">
+        <application android:usesCleartextTraffic="true" xmlns:android="http://schemas.android.com/apk/res/android" />
+    </edit-config>
+    <platform name="android">
+        <allow-intent href="market:*" />
+        <config-file parent="/*" platform="android" target="AndroidManifest.xml" xmlns:android="http://schemas.android.com/apk/res/android">
+            <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+            <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+            <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+        </config-file>
+        <icon density="ldpi" src="res/android/ldpi.png" />
+        <icon density="mdpi" src="res/android/mdpi.png" />
+        <icon density="hdpi" src="res/android/hdpi.png" />
+        <icon density="xhdpi" src="res/android/xhdpi.png" />
+        <icon density="xxhdpi" src="res/android/xxhdpi.png" />
+        <icon density="xxxhdpi" src="res/android/xxxhdpi.png" />
+        <resource-file src="res/xml/network_security_config.xml" target="res/xml/network_security_config.xml" />
+    </platform>
+    <preference name="AndroidXEnabled" value="true" />
+    <preference name="StatusBarOverlaysWebView" value="false" />
+    <preference name="SplashScreenDelay" value="3000" />
+    <preference name="AndroidWindowSplashScreenAnimatedIcon" value="res/android/splashScreen.png" />
+    <preference name="AndroidPersistentFileLocation" value="Internal" />
+    <preference name="AndroidPersistentFileLocation" value="Compatibility" />
+    <preference name="AndroidPersistentFileLocation" value="Compatibility" />
+    <preference name="AndroidExtraFilesystems" value="files,files-external,documents,sdcard,cache,cache-external,root" />
 </widget>
