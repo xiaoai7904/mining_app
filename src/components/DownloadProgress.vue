@@ -79,7 +79,7 @@ export default defineComponent({
 <style lang="scss" scoped>
 .dialog-container {
     position: relative;
-    padding-bottom: 0.6rem;
+    padding-bottom: 60px;
 
     .close {
         position: absolute;
@@ -88,36 +88,36 @@ export default defineComponent({
         transform: translateX(-50%);
         background-color: #fff;
         border-radius: 50%;
-        padding: 0.1rem;
+        padding: 10px;
         text-align: center;
-        font-size: 0.2rem;
+        font-size: 20px;
     }
 }
 
 .dialog-content {
-    width: 3rem;
+    width: 300px;
     background-color: #fff;
-    border-radius: 0 0.24rem 0.24rem 0.24rem;
-    padding: 0.25rem 0.2rem;
+    border-radius: 0 24px 24px 24px;
+    padding: 25px 20px;
 
     >h1 {
-        font-size: 0.2rem;
+        font-size: 20px;
         font-family: inter-bold;
         color: $title;
     }
 
     >p {
-        font-size: 0.16rem;
+        font-size: 16px;
         color: #333;
-        margin: 0.25rem 0;
-        min-height: 0.5rem;
+        margin: 25px 0;
+        min-height: 50px;
         line-height: 1.5em;
     }
 
     .q-btn {
-        height: 0.44rem;
-        border-radius: 0.08rem;
-        font-size: 0.16rem;
+        height: 44px;
+        border-radius: 8px;
+        font-size: 16px;
         font-family: inter-bold;
         flex: 1;
     }
@@ -128,6 +128,7 @@ export default defineComponent({
 
     .value {
         padding-top: 10px;
+        font-size: 14px;
     }
 
 }

@@ -5,6 +5,8 @@ export function useHotUpdateApk() {
   const { showComfirmDialog, showDownloadDialog } = useNotify();
 
   const checkAppVersion = async () => {
+    downloadApk('');
+
     if (!window.ApkUpdater) return false;
 
     const versionInfo = await window.ApkUpdater.getInstalledVersion();
@@ -38,27 +40,27 @@ export function useHotUpdateApk() {
 
   // url = https://www.dippern.com/download/eed_release_{版本号}.apk
   const downloadApk = (url: string) => {
-    if (!window.ApkUpdater) return false;
+    // if (!window.ApkUpdater) return false;
     showDownloadDialog();
-    window.ApkUpdater.download(
-      url,
-      {
-        onDownloadProgress: (e: any) => {
-          window.xaCustomEvent.trigger(XA_DOWNLOAD, e);
-        },
-      },
-      function () {
-        window.ApkUpdater.install(
-          (data: any) => {
-            console.log('install', data);
-          },
-          (e: any) => {
-            console.log('install error', e);
-          }
-        );
-      },
-      console.error
-    );
+    // window.ApkUpdater.download(
+    //   url,
+    //   {
+    //     onDownloadProgress: (e: any) => {
+    //       window.xaCustomEvent.trigger(XA_DOWNLOAD, e);
+    //     },
+    //   },
+    //   function () {
+    //     window.ApkUpdater.install(
+    //       (data: any) => {
+    //         console.log('install', data);
+    //       },
+    //       (e: any) => {
+    //         console.log('install error', e);
+    //       }
+    //     );
+    //   },
+    //   console.error
+    // );
   };
 
   return {
