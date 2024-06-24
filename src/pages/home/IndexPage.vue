@@ -3,9 +3,9 @@
     <van-pull-refresh
       v-model="state.refreshLoading"
       @Refresh="refreshList"
-      loosingText="释放即可刷新"
-      pullingText="松开刷新..."
-      loadingText="加载中"
+      :loosing-text="$t('loosing_refresh')"
+      :pulling-text="$t('pull_refresh')"
+      :loading-text="$t('loading')"
     >
       <div class="home-message">
         <van-notice-bar scrollable :text="hotText" />

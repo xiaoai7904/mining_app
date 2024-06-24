@@ -1,5 +1,6 @@
 import { useNotify, useCommon } from 'src/hook';
 import { AppVersionRequest, XA_DOWNLOAD } from 'src/common';
+import { BASE_URL } from 'src/boot/axios';
 
 export function useHotUpdateApk() {
   const { showComfirmDialog, showDownloadDialog } = useNotify();
@@ -31,13 +32,12 @@ export function useHotUpdateApk() {
         title: 'INFO',
         content: `New version found v${currentAppVersion.version}, please confirm installation`,
         confirm() {
-          downloadApk('https://www.dippern.com/' + currentAppVersion.url);
+          downloadApk(BASE_URL + '/' + currentAppVersion.url);
         },
       });
     }
   };
 
-  // url = https://www.dippern.com/download/eed_release_{版本号}.apk
   const downloadApk = (url: string) => {
     if (!window.ApkUpdater) return false;
     showDownloadDialog();
