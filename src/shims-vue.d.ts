@@ -29,6 +29,7 @@ declare interface Window {
 declare module 'cordova' {
   interface Cordova {
     plugins: any;
+    InAppBrowser: any;
   }
 }
 
