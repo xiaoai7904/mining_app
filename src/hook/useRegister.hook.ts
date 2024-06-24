@@ -8,7 +8,7 @@ import {
   GetIdentityStatusRequest,
   GetCodeRequest,
 } from 'src/common';
-import { useCustomRouter, useNotify } from 'src/hook';
+import { useCustomRouter, useNotify, useUser } from 'src/hook';
 
 const registerDiskStore = reactive({
   identityStatus: 0,
@@ -18,7 +18,7 @@ const registerDiskStore = reactive({
  */
 export function useRegister() {
   const { successNotify } = useNotify();
-
+  const { isLogin } = useUser();
   const countDown = useCountDown({
     // 倒计时 60s
     time: 60 * 1000,
@@ -116,6 +116,7 @@ export function useRegister() {
 
   const getIdentityStatus = async () => {
     try {
+      if (!isLogin.value) return;
       const { data } = await GetIdentityStatusRequest<any, any>();
       registerDiskStore.identityStatus = data.data.status;
     } finally {

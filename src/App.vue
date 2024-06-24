@@ -13,10 +13,10 @@ import {
   useCommon,
   useRegister,
 } from 'src/hook';
-import VConsole from 'vconsole';
+// import VConsole from 'vconsole';
 
-const vConsole = new VConsole({ theme: 'dark' });
-vConsole.setSwitchPosition(10, 80);
+// const vConsole = new VConsole({ theme: 'dark' });
+// vConsole.setSwitchPosition(10, 80);
 
 const { getCurrencyRate } = useCommon();
 const { getUserInfo } = useUser();

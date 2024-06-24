@@ -4,7 +4,11 @@
     <div class="about-us-content">
       <div class="about-us-wrap pt-34 px-32">
         <img src="~assets/logo.png" alt="" class="logo" />
-        <div class="text-40 text-center mb-140 title">Dipper</div>
+        <div class="text-40 text-center mb-140 title">
+          Dipper
+          <p class="version">v{{ commonStroe.version || '1.0.0' }}</p>
+        </div>
+
         <section class="about-us-content">
           <!-- <div class="flex-between">
             <div class="text-28">{{ $t('about_official_website') }}</div>
@@ -57,7 +61,7 @@ const gotoLink = (code: string) => {
 };
 
 onBeforeMount(() => {
-  getThreePartyConfig();
+  // getThreePartyConfig();
 });
 </script>
 
@@ -100,6 +104,13 @@ onBeforeMount(() => {
     .text-link {
       color: #878b94;
     }
+  }
+
+  .version {
+    text-align: center;
+    font-size: 14px;
+    color: #878b94;
+    margin-top: 5px;
   }
 }
 </style>

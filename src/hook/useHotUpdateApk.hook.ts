@@ -1,12 +1,10 @@
-import { useNotify } from 'src/hook';
+import { useNotify, useCommon } from 'src/hook';
 import { AppVersionRequest, XA_DOWNLOAD } from 'src/common';
 
 export function useHotUpdateApk() {
   const { showComfirmDialog, showDownloadDialog } = useNotify();
-
+  const { commonStroe } = useCommon();
   const checkAppVersion = async () => {
-    downloadApk('');
-
     if (!window.ApkUpdater) return false;
 
     const versionInfo = await window.ApkUpdater.getInstalledVersion();
@@ -18,6 +16,7 @@ export function useHotUpdateApk() {
     console.log('downloadUrl', currentAppVersion.url);
 
     const version = versionInfo.version.name;
+    commonStroe.version = version;
 
     const oldVersionNum = Number(version?.split('.').join(''));
     const newVersionNum = Number(
@@ -40,27 +39,27 @@ export function useHotUpdateApk() {
 
   // url = https://www.dippern.com/download/eed_release_{版本号}.apk
   const downloadApk = (url: string) => {
-    // if (!window.ApkUpdater) return false;
+    if (!window.ApkUpdater) return false;
     showDownloadDialog();
-    // window.ApkUpdater.download(
-    //   url,
-    //   {
-    //     onDownloadProgress: (e: any) => {
-    //       window.xaCustomEvent.trigger(XA_DOWNLOAD, e);
-    //     },
-    //   },
-    //   function () {
-    //     window.ApkUpdater.install(
-    //       (data: any) => {
-    //         console.log('install', data);
-    //       },
-    //       (e: any) => {
-    //         console.log('install error', e);
-    //       }
-    //     );
-    //   },
-    //   console.error
-    // );
+    window.ApkUpdater.download(
+      url,
+      {
+        onDownloadProgress: (e: any) => {
+          window.xaCustomEvent.trigger(XA_DOWNLOAD, e);
+        },
+      },
+      function () {
+        window.ApkUpdater.install(
+          (data: any) => {
+            console.log('install', data);
+          },
+          (e: any) => {
+            console.log('install error', e);
+          }
+        );
+      },
+      console.error
+    );
   };
 
   return {

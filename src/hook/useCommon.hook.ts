@@ -5,6 +5,7 @@ const commonStroe = reactive({
   commonLoading: false,
   threePartyConfigList: [] as any,
   currencyRateList: [] as any,
+  version: '',
 });
 
 export function useCommon() {
