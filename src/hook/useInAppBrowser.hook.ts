@@ -9,7 +9,7 @@ export function useInAppBrowser() {
       return;
     }
     if ($q.cordova && cordova.platformId == 'android') {
-      cordova.InAppBrowser?.open(url, '_system');
+      (cordova as any).InAppBrowser?.open(url, '_system');
     } else {
       window.open(url);
     }
