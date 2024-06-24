@@ -18,6 +18,7 @@ export default {
   kyc_upload_tips:
     'jpg、jpeg、png形式の画像のみをサポートし、画像サイズは10MB以内です',
   kyc_unverified_tips: 'KYCが未確認です。今すぐ確認しますか？',
+  kyc_verified_ing_tips: '審査のために送信されました',
   pool_details_title: 'プールの詳細',
   sms_code_success: '確認コードが正常に送信されました',
   register_success: '登録に成功しました',

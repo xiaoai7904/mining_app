@@ -19,6 +19,7 @@ export default {
     'Chỉ hỗ trợ tải lên hình ảnh định dạng jpg, jpeg, png, kích thước hình ảnh trong vòng 10MB',
   kyc_unverified_tips:
     'KYC chưa được xác minh, bạn có muốn xác minh ngay bây giờ không?',
+  kyc_verified_ing_tips: 'Đã gửi để xem xét',
   pool_details_title: 'Chi tiết hồ bơi',
   sms_code_success: 'Mã xác minh đã được gửi thành công',
   register_success: 'Đăng ký thành công',

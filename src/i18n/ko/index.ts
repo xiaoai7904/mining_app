@@ -18,6 +18,7 @@ export default {
   kyc_upload_tips:
     'jpg, jpeg, png 형식의 이미지만 지원하며, 이미지 크기는 10MB 이내여야 합니다',
   kyc_unverified_tips: 'KYC가 확인되지 않았습니다. 지금 확인하시겠습니까?',
+  kyc_verified_ing_tips: '검토를 위해 제출됨',
   pool_details_title: '풀 세부 정보',
   sms_code_success: '인증 코드가 성공적으로 전송되었습니다',
   register_success: '등록 성공',

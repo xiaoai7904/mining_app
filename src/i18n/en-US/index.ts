@@ -18,6 +18,7 @@ export default {
   kyc_upload_tips:
     'Only supports uploading jpg, jpeg, png format images, image size within 10M',
   kyc_unverified_tips: 'KYC not verified, do you want to verify it now?',
+  kyc_verified_ing_tips: 'Submitted and awaiting review',
   pool_details_title: 'Pool details',
   sms_code_success: 'Verification code sent successfully',
   register_success: 'Successful registration',

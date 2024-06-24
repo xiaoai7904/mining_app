@@ -17,6 +17,7 @@ export default {
   key_id_number_placeholder: '請輸入身份證號碼',
   kyc_upload_tips: '僅支持上傳 jpg、jpeg、png 格式的圖片，圖片大小在 10M 以內',
   kyc_unverified_tips: 'KYC 未驗證，是否現在驗證？',
+  kyc_verified_ing_tips: '已提交等待審核',
   pool_details_title: '礦池詳情',
   sms_code_success: '驗證碼發送成功',
   register_success: '註冊成功',

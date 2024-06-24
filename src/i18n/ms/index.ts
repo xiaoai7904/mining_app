@@ -19,6 +19,7 @@ export default {
     'Hanya menyokong muat naik imej dalam format jpg, jpeg, png, saiz imej dalam 10MB',
   kyc_unverified_tips:
     'KYC belum disahkan, adakah anda mahu mengesahkannya sekarang?',
+  kyc_verified_ing_tips: 'Diserahkan untuk semakan',
   pool_details_title: 'Butiran Kolam',
   sms_code_success: 'Kod pengesahan berjaya dihantar',
   register_success: 'Pendaftaran berjaya',
