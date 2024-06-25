@@ -241,6 +241,14 @@ cordova.define('cordova/plugin_list', function(require, exports, module) {
       "clobbers": [
         "window.FilePath"
       ]
+    },
+    {
+      "id": "cordova-plugin-splashscreen.SplashScreen",
+      "file": "plugins/cordova-plugin-splashscreen/www/splashscreen.js",
+      "pluginId": "cordova-plugin-splashscreen",
+      "clobbers": [
+        "navigator.splashscreen"
+      ]
     }
   ];
   module.exports.metadata = {
@@ -251,6 +259,7 @@ cordova.define('cordova/plugin_list', function(require, exports, module) {
     "cordova-plugin-apkupdater": "4.0.3",
     "cordova-plugin-file": "8.0.0",
     "cordova-plugin-inappbrowser": "5.0.0",
-    "cordova-plugin-filepath": "1.6.0"
+    "cordova-plugin-filepath": "1.6.0",
+    "cordova-plugin-splashscreen": "6.0.1"
   };
 });
