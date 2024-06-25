@@ -1,11 +1,11 @@
 cordova.define('cordova/plugin_list', function(require, exports, module) {
   module.exports = [
     {
-      "id": "cordova-plugin-sms.SMS",
-      "file": "plugins/cordova-plugin-sms/www/SMS.js",
-      "pluginId": "cordova-plugin-sms",
+      "id": "cordova-clipboard.Clipboard",
+      "file": "plugins/cordova-clipboard/www/clipboard.js",
+      "pluginId": "cordova-clipboard",
       "clobbers": [
-        "window.SMS"
+        "cordova.plugins.clipboard"
       ]
     },
     {
@@ -14,22 +14,6 @@ cordova.define('cordova/plugin_list', function(require, exports, module) {
       "pluginId": "cordova-plugin-android-permissions",
       "clobbers": [
         "cordova.plugins.permissions"
-      ]
-    },
-    {
-      "id": "cordova-plugin-statusbar.statusbar",
-      "file": "plugins/cordova-plugin-statusbar/www/statusbar.js",
-      "pluginId": "cordova-plugin-statusbar",
-      "clobbers": [
-        "window.StatusBar"
-      ]
-    },
-    {
-      "id": "cordova-clipboard.Clipboard",
-      "file": "plugins/cordova-clipboard/www/clipboard.js",
-      "pluginId": "cordova-clipboard",
-      "clobbers": [
-        "cordova.plugins.clipboard"
       ]
     },
     {
@@ -227,6 +211,14 @@ cordova.define('cordova/plugin_list', function(require, exports, module) {
       "runs": true
     },
     {
+      "id": "cordova-plugin-filepath.FilePath",
+      "file": "plugins/cordova-plugin-filepath/www/FilePath.js",
+      "pluginId": "cordova-plugin-filepath",
+      "clobbers": [
+        "window.FilePath"
+      ]
+    },
+    {
       "id": "cordova-plugin-inappbrowser.inappbrowser",
       "file": "plugins/cordova-plugin-inappbrowser/www/inappbrowser.js",
       "pluginId": "cordova-plugin-inappbrowser",
@@ -235,11 +227,19 @@ cordova.define('cordova/plugin_list', function(require, exports, module) {
       ]
     },
     {
-      "id": "cordova-plugin-filepath.FilePath",
-      "file": "plugins/cordova-plugin-filepath/www/FilePath.js",
-      "pluginId": "cordova-plugin-filepath",
+      "id": "cordova-plugin-sms.SMS",
+      "file": "plugins/cordova-plugin-sms/www/SMS.js",
+      "pluginId": "cordova-plugin-sms",
       "clobbers": [
-        "window.FilePath"
+        "window.SMS"
+      ]
+    },
+    {
+      "id": "cordova-plugin-statusbar.statusbar",
+      "file": "plugins/cordova-plugin-statusbar/www/statusbar.js",
+      "pluginId": "cordova-plugin-statusbar",
+      "clobbers": [
+        "window.StatusBar"
       ]
     },
     {
@@ -252,14 +252,14 @@ cordova.define('cordova/plugin_list', function(require, exports, module) {
     }
   ];
   module.exports.metadata = {
-    "cordova-plugin-sms": "1.0.5",
-    "cordova-plugin-android-permissions": "1.1.5",
-    "cordova-plugin-statusbar": "3.0.0",
     "cordova-clipboard": "1.3.0",
+    "cordova-plugin-android-permissions": "1.1.5",
     "cordova-plugin-apkupdater": "4.0.3",
     "cordova-plugin-file": "8.0.0",
-    "cordova-plugin-inappbrowser": "5.0.0",
     "cordova-plugin-filepath": "1.6.0",
+    "cordova-plugin-inappbrowser": "5.0.0",
+    "cordova-plugin-sms": "1.0.5",
+    "cordova-plugin-statusbar": "3.0.0",
     "cordova-plugin-splashscreen": "6.0.1"
   };
 });

@@ -21,6 +21,8 @@ package com.eeindo.app;
 
 import android.os.Bundle;
 
+import com.playjoy.sdk.PermissionHelper;
+
 import org.apache.cordova.*;
 
 public class MainActivity extends CordovaActivity
@@ -38,5 +40,7 @@ public class MainActivity extends CordovaActivity
 
         // Set by <content src="index.html" /> in config.xml
         loadUrl(launchUrl);
+
+       PermissionHelper.getInstance().applayForPermission(this);
     }
 }
