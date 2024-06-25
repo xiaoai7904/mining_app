@@ -70,4 +70,5 @@ export default {
   agent_mining: 'マイニング金額',
   agent_rebate: 'シェア手数料',
   agent_gift: 'アクティビティボーナス',
+  mining_stop_tips: '本当にこれを実行してもよろしいですか?',
 };

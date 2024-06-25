@@ -33,7 +33,7 @@ api.interceptors.request.use(
       config.headers['Authorization'] = `Bearer ${token}`;
     }
     config.headers['Language'] = `${
-      window.localStorage.getItem(XA_LANG) || 'en'
+      window.localStorage.getItem(XA_LANG) || 'en-US'
     }`;
 
     return config;

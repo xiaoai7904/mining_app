@@ -18,7 +18,7 @@
       </div>
 
       <div class="home-circle">
-        <div class="circle-wrap">
+        <div class="circle-wrap" @click="stopMiningEvent">
           <button
             v-show="!isMining"
             class="deposit-btn"
@@ -108,7 +108,7 @@
               <div class="text-#4A4AFFFF">
                 <div class="text-28">Countdown</div>
                 <div class="text-32 font-bold ml-[-15rem]">
-                  <van-count-down :time="time" />
+                  <van-count-down :time="time" @finish="end" />
                 </div>
               </div>
             </div>
@@ -195,40 +195,11 @@ const state = reactive({
 const time = computed(() => {
   if (!isMining.value) return 0;
 
-  // 获取当前时间
-  const currentTime = Utils.getDayjs();
+  const current = new Date().getTime() / 1000;
+  const start = new Date(miningStroe.info?.startDate).getTime() / 1000;
+  const speed = miningStroe.info?.speedTime * 60;
 
-  // 根据当前时间动态计算出目标时间点：当前小时数加一，分钟和秒数置零
-  let targetTime = currentTime.minute(0).second(0);
-
-  // 如果当前分钟数大于 0，则将目标时间点的小时数再加一
-  if (currentTime.minute() > 0) {
-    targetTime = targetTime.add(1, 'hour');
-  }
-
-  // 如果当前时间已经超过目标时间点，则推迟到下一天的目标时间点
-  if (currentTime.isAfter(targetTime)) {
-    targetTime = targetTime.add(1, 'day');
-  }
-
-  // 计算当前时间到目标时间点的毫秒数差值
-  const diffMilliseconds = targetTime.diff(currentTime);
-
-  console.log(
-    'diffMilliseconds',
-    diffMilliseconds,
-    targetTime,
-    targetTime.valueOf()
-  ); // 输出结果
-
-  return (
-    ((targetTime.valueOf() -
-      dayjs(miningStroe.info?.startDate).valueOf() -
-      miningStroe.info?.speedTime * 60 * 1000) %
-      60) *
-    60 *
-    1000
-  );
+  return (3600 - ((current - start + speed) % 3600)) * 1000;
 });
 
 const startMiningEvent = () => {
@@ -238,12 +209,28 @@ const startMiningEvent = () => {
   }
 
   showComfirmDialog({
-    title: t('INFO'),
+    title: t('info'),
     content: t('kyc_unverified_tips'),
     confirm() {
       router.push({ name: RouterNameEnum.KYC });
     },
   });
+};
+
+const stopMiningEvent = () => {
+  if (isMining.value) {
+    showComfirmDialog({
+      title: t('info'),
+      content: t('mining_stop_tips'),
+      confirm() {
+        stopMining();
+      },
+    });
+  }
+};
+
+const end = () => {
+  getMiningInfoConfig();
 };
 
 const refreshList = async () => {

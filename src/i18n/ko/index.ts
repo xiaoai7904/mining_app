@@ -69,4 +69,5 @@ export default {
   agent_mining: '채굴량',
   agent_rebate: '공유 커미션',
   agent_gift: '활동 보너스',
+  mining_stop_tips: '정말로 이 작업을 수행하시겠습니까?',
 };

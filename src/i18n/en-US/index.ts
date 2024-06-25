@@ -70,4 +70,5 @@ export default {
   agent_mining: 'Mining Amount',
   agent_gift: 'Activity bonus',
   agent_rebate: 'Share Commission',
+  mining_stop_tips: 'Are you sure you want to perform this operation?',
 };

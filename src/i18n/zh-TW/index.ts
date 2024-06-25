@@ -68,4 +68,5 @@ export default {
   agent_mining: '挖礦數量',
   agent_rebate: '分享佣金',
   agent_gift: '活動獎勵',
+  mining_stop_tips: '您確定要進行該操作嗎？',
 };

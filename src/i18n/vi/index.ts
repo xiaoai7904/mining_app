@@ -71,4 +71,5 @@ export default {
   agent_mining: 'Số lượng khai thác',
   agent_rebate: 'Hoa hồng cổ phiếu',
   agent_gift: 'Tiền thưởng hoạt động',
+  mining_stop_tips: 'Bạn có chắc chắn muốn làm điều này?',
 };

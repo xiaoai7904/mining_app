@@ -71,4 +71,5 @@ export default {
   agent_mining: 'Amaun Perlombongan',
   agent_rebate: 'Komisen Saham',
   agent_gift: 'Bonus aktiviti',
+  mining_stop_tips: 'Are you sure you want to perform this operation?',
 };
