@@ -225,6 +225,7 @@ const kycStatusText: Record<number, string> = {
 
 onBeforeMount(() => {
   getUserInfo();
+  getIdentityStatus();
 });
 </script>
 <style scoped lang="scss">

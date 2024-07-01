@@ -185,7 +185,6 @@ const { commonStroe, getThreePartyConfig } = useCommon();
 const { hotText, getHotInfoList } = useInfoMessage();
 const { miningStroe, isMining, getMiningInfoConfig, startMining, stopMining } =
   useMining();
-const { registerDiskStore } = useRegister();
 const router = useCustomRouter();
 
 const state = reactive({
@@ -203,7 +202,7 @@ const time = computed(() => {
 });
 
 const startMiningEvent = () => {
-  if (registerDiskStore.identityStatus === 1) {
+  if (miningStroe.info?.identityStatus === 1) {
     startMining();
     return;
   }

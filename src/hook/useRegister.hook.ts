@@ -11,7 +11,7 @@ import {
 import { useCustomRouter, useNotify, useUser } from 'src/hook';
 
 const registerDiskStore = reactive({
-  identityStatus: 0,
+  identityStatus: '',
 });
 /**
  * 注册逻辑
