@@ -118,7 +118,7 @@ export function useRegister() {
     try {
       if (!isLogin.value) return;
       const { data } = await GetIdentityStatusRequest<any, any>();
-      registerDiskStore.identityStatus = data.data.status;
+      registerDiskStore.identityStatus = data?.data?.status;
     } finally {
     }
   };
