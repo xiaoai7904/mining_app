@@ -179,7 +179,7 @@ const refreshList = async () => {
 };
 
 const gotoKyc = () => {
-  if (registerDiskStore.identityStatus === 1) return;
+  if (+registerDiskStore.identityStatus === 1) return;
   router.push({ name: RouterNameEnum.KYC });
 };
 
@@ -217,7 +217,7 @@ const logoutClick = () => {
   });
 };
 
-const kycStatusText: Record<number, string> = {
+const kycStatusText: any = {
   0: t('user_unverified'),
   1: t('user_verified'),
   2: t('user_unverified'),
