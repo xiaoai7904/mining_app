@@ -67,6 +67,7 @@ export default {
   pool_type_121: 'Hantar',
   pool_type_122: 'Pertukaran',
   pool_type_124: 'Perlombongan',
+  pool_type_125: 'Bahagian ganjaran perlombongan',
   agent_send: 'Hantar Amaun',
   agent_mining: 'Amaun Perlombongan',
   agent_rebate: 'Komisen Saham',

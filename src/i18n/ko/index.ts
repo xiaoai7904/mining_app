@@ -65,6 +65,7 @@ export default {
   pool_type_121: '보내기',
   pool_type_122: '교환',
   pool_type_124: '채굴',
+  pool_type_125: '채굴 보상 공유',
   agent_send: '송금 금액',
   agent_mining: '채굴량',
   agent_rebate: '공유 커미션',

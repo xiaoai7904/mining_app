@@ -66,6 +66,7 @@ export default {
   pool_type_121: 'Send',
   pool_type_122: 'Exchange',
   pool_type_124: 'Mining',
+  pool_type_125: 'Mining Reward Sharing',
   agent_send: 'Send Amount',
   agent_mining: 'Mining Amount',
   agent_gift: 'Activity bonus',

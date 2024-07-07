@@ -66,6 +66,7 @@ export default {
   pool_type_121: '送信',
   pool_type_122: '交換',
   pool_type_124: 'マイニング',
+  pool_type_125: 'マイニング報酬シェア',
   agent_send: '送金金額',
   agent_mining: 'マイニング金額',
   agent_rebate: 'シェア手数料',

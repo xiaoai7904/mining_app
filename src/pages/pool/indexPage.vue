@@ -44,6 +44,7 @@ const typeMap: any = {
   121: t('pool_type_121'),
   122: t('pool_type_122'),
   124: t('pool_type_124'),
+  125: t('pool_type_125')
 }
 
 </script>
