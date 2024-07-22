@@ -30,15 +30,15 @@
           "/*": [
             {
               "xml": "<uses-permission android:name=\"android.permission.READ_PHONE_STATE\" />",
-              "count": 25
+              "count": 40
             },
             {
               "xml": "<uses-permission android:name=\"android.permission.WRITE_EXTERNAL_STORAGE\" />",
-              "count": 25
+              "count": 40
             },
             {
               "xml": "<uses-permission android:name=\"android.permission.READ_EXTERNAL_STORAGE\" />",
-              "count": 26
+              "count": 41
             },
             {
               "xml": "<uses-permission android:name=\"android.permission.INTERNET\" />",
