@@ -29,11 +29,11 @@ export function useRecord() {
       );
 
       if (teamStore.pageNum === 1) {
-        teamStore.list = [data.data.data];
+        teamStore.list = [...data.data.list];
       }
 
       teamStore.total = 1;
-      teamStore.isLoadEnd = teamStore.list.length >= 1;
+      teamStore.isLoadEnd = true;
       teamStore.pageSize = 1;
       teamStore.pages = 1;
     } finally {

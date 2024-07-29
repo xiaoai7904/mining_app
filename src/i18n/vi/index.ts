@@ -61,7 +61,7 @@ export default {
   invite_bind_code: 'Liên kết mã giới thiệu',
   invite_input_placehoder: 'Vui lòng nhập mã giới thiệu',
   invite_tips1:
-    'Khi bạn mời 1 người dùng KYC thực, thời gian khai thác của bạn sẽ được tăng thêm 10 phút.',
+    'Khi bạn mời 1 người dùng KYC thực, thời gian khai thác của bạn sẽ được tăng thêm {minutes} phút.',
   invite_tips2: 'Cơ chế phần thưởng khai thác:',
   pool_type_120: 'Đăng ký miễn phí',
   pool_type_121: 'Gửi',

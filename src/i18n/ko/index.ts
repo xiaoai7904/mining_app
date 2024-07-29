@@ -59,7 +59,8 @@ export default {
   invite_title: '친구 초대',
   invite_bind_code: '추천 코드 연결',
   invite_input_placehoder: '추천 코드를 입력하세요',
-  invite_tips1: '실제 KYC 사용자를 1명 초대하면 채굴 시간이 10분 빨라집니다.',
+  invite_tips1:
+    '실제 KYC 사용자를 1명 초대하면 채굴 시간이 {minutes}10분 빨라집니다.',
   invite_tips2: '채굴 보상 메커니즘:',
   pool_type_120: '무료로 등록',
   pool_type_121: '보내기',

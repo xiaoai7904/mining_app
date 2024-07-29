@@ -61,7 +61,7 @@ export default {
   invite_bind_code: 'Pautkan kod rujukan',
   invite_input_placehoder: 'Sila masukkan kod rujukan',
   invite_tips1:
-    'Apabila anda menjemput 1 pengguna KYC sebenar, masa perlombongan anda akan dipercepatkan sebanyak 10 minit.',
+    'Apabila anda menjemput 1 pengguna KYC sebenar, masa perlombongan anda akan dipercepatkan sebanyak {minutes} minit.',
   invite_tips2: 'Mekanisme ganjaran perlombongan:',
   pool_type_120: 'Daftar percuma',
   pool_type_121: 'Hantar',

@@ -58,7 +58,7 @@ export default {
   invite_title: '邀請朋友',
   invite_bind_code: '綁定推薦碼',
   invite_input_placehoder: '請輸入推薦碼',
-  invite_tips1: '當您邀請1位真實KYC用戶時，您的挖礦時間將加快10分鐘。',
+  invite_tips1: '當您邀請1位真實KYC用戶時，您的挖礦時間將加快{minutes}分鐘。',
   invite_tips2: '挖礦獎勵機制：',
   pool_type_120: '免費註冊',
   pool_type_121: '發送',

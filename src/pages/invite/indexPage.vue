@@ -59,12 +59,16 @@
       </section>
       <div class="tips px-58 text-24 text-red mt-68">
         <li>
-          {{ $t('invite_tips1') }}
+          {{
+            $t('invite_tips1', {
+              minutes: commonStroe.miningConfig?.speedTime ?? 0,
+            })
+          }}
         </li>
         <li>{{ $t('invite_tips2') }}</li>
-        <li><span class="mr-10">V1</span> 7%</li>
-        <li><span class="mr-10">V2</span> 6%</li>
-        <li><span class="mr-10">V3</span> 5%</li>
+        <li v-for="(item, index) of commonStroe.agentConfigList" :key="index">
+          <span class="mr-10">V{{ index + 1 }}</span> {{ item.ratio }}%
+        </li>
       </div>
     </div>
   </div>
@@ -73,10 +77,14 @@
 <script lang="ts" setup>
 import { ref } from 'vue';
 import QrcodeVue from 'qrcode.vue';
-import { useUser } from 'src/hook';
+import { useUser, useCommon } from 'src/hook';
 
 const { userInfo, store, bindUserCode } = useUser();
+const { commonStroe, getAgentConfig, getMiningConfig } = useCommon();
+
 const inviteCode = ref('');
+getAgentConfig();
+getMiningConfig();
 </script>
 
 <style lang="scss">

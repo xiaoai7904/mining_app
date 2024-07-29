@@ -60,7 +60,7 @@ export default {
   invite_bind_code: 'Bind referral code',
   invite_input_placehoder: 'Please enter referral code',
   invite_tips1:
-    'When you invite 1 real KYC user, accelerate your mining time by 10 minutes.',
+    'When you invite 1 real KYC user, accelerate your mining time by {minutes} minutes.',
   invite_tips2: 'Mining reward mechanism:',
   mining_stop_tips: 'Are you sure you want to perform this operation?',
 };

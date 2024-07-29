@@ -180,12 +180,28 @@ export function UserIncomeRequest<T, R>(params = {} as T) {
 }
 
 /**
+ * 代理配置
+ * @param params {}
+ * @returns
+ */
+export function AgentConfigRequest<T, R>(params = {} as T) {
+  return api.post<T, R>('/api/v1/agent/getAgentConfig', params);
+}
+
+/**
  * 获取验证码
  * @param params {}
  * @returns Promise<any>
  */
 export function GetCodeRequest<T, R>(params = {} as T) {
   return api.get<T, R>('/api/v1/get', { params });
+}
+
+/**
+ * 获取加速配置
+ */
+export function GetMiningConfigRequest<T, R>(params = {} as T) {
+  return api.get<T, R>('/api/v1/home/getMiningConfig', { params });
 }
 
 /**

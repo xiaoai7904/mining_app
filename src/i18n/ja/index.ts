@@ -60,7 +60,7 @@ export default {
   invite_bind_code: '紹介コードをバインドする',
   invite_input_placehoder: '紹介コードを入力してください',
   invite_tips1:
-    '1人の実際のKYCユーザーを招待すると、マイニング時間が10分短縮されます。',
+    '1人の実際のKYCユーザーを招待すると、マイニング時間が{minutes}分短縮されます。',
   invite_tips2: 'マイニング報酬メカニズム:',
   pool_type_120: '無料で登録',
   pool_type_121: '送信',
