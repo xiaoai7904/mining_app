@@ -4,8 +4,8 @@ import { XA_TOKEN, XA_LOGIN_EXPIRED, XA_LANG } from 'src/common';
 import { LoadingBar } from 'quasar';
 import { useLocalStorage, useNotify } from 'src/hook';
 
-// export const BASE_URL = 'https://app.dippern.com';
-export const BASE_URL = 'http://103.54.118.28:9402/';
+export const BASE_URL = 'https://app.dippern.com';
+// export const BASE_URL = 'http://103.54.118.28:9402/';
 
 const { localStore } = useLocalStorage();
 const { errorNotify } = useNotify();
