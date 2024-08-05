@@ -21,7 +21,7 @@
           <div class="flex-between" @click="gotoLink('twitter')">
             <div class="text-28">Twitter</div>
             <div class="flex-center">
-              <div class="text-link text-24">@Dipperger</div>
+              <div class="text-link text-24">@Dipper</div>
               <img src="~assets/icons/arrow.svg" alt="" class="icon-arrow" />
             </div>
           </div>
@@ -32,7 +32,7 @@
           >
             <div class="text-28">Telegram</div>
             <div class="flex-center">
-              <div class="text-link text-24">@Dipperger</div>
+              <div class="text-link text-24">@Dipper</div>
               <img src="~assets/icons/arrow.svg" alt="" class="icon-arrow" />
             </div>
           </div>

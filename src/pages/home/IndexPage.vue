@@ -144,7 +144,7 @@
                 <span class="font-bold">Follow</span
                 ><span>&nbsp;{{ item.code }}</span>
               </div>
-              <div class="text-24 text">Gift10000CK</div>
+              <div class="text-24 text">Gift10000DD</div>
             </div>
           </div>
           <img
