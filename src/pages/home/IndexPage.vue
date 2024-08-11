@@ -47,7 +47,7 @@
 
           <div class="shadow-ring"></div>
 
-          <div class="ring-wrap">
+          <div :class="isMining ? 'ring-wrap doing' : 'ring-wrap'">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -144,7 +144,7 @@
                 <span class="font-bold">Follow</span
                 ><span>&nbsp;{{ item.code }}</span>
               </div>
-              <div class="text-24 text">Gift10000DD</div>
+              <!-- <div class="text-24 text">Gift10000DD</div> -->
             </div>
           </div>
           <img
@@ -385,6 +385,10 @@ onBeforeMount(() => {
       }
     }
 
+    .doing {
+      animation: rotation 10s linear infinite;
+    }
+
     .dot {
       width: 25px;
       height: 25px;
@@ -472,6 +476,16 @@ onBeforeMount(() => {
     .rotate-90deg {
       transform: rotate(-90deg);
     }
+  }
+}
+
+@keyframes rotation {
+  0% {
+    transform: scale(0.92) rotate(0);
+  }
+
+  to {
+    transform: scale(0.92) rotate(360deg);
   }
 }
 </style>

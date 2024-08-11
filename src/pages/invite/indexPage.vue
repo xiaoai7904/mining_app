@@ -24,7 +24,7 @@
               />
             </div>
           </div>
-          <svg
+          <!-- <svg
             xmlns="http://www.w3.org/2000/svg"
             xmlns:xlink="http://www.w3.org/1999/xlink"
             width="16"
@@ -38,7 +38,7 @@
               fill-rule="evenodd"
               fill="#242831"
             ></path>
-          </svg>
+          </svg> -->
         </div>
         <!-- <button class="btn w-full mt-121" style="position: relative;">Confirm
           <div class="bp-load-wrapper light" data-v-app="" style="border-radius: 50px; display: none;">
