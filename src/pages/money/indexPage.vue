@@ -1,7 +1,7 @@
 <template>
   <div class="money">
     <div class="wallet-wrap px-32 pt-80">
-      <div class="text-72">${{ totalAmount }}</div>
+      <!-- <div class="text-72">${{ totalAmount }}</div> -->
       <div class="mt-121 flex-around">
         <div class="flex-center flex-col" @click="dev">
           <img
@@ -63,7 +63,7 @@
           </div>
           <div class="text-right">
             <div>{{ item.balance }}</div>
-            <div class="text-gray mt-8">$ {{ getUAmount(item) }}</div>
+            <!-- <div class="text-gray mt-8">$ {{ getUAmount(item) }}</div> -->
           </div>
         </div>
         <!-- <div class="coin-info-wrap mt-70">
